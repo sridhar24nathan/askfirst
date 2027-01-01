@@ -1,5 +1,5 @@
 import type { Field } from '../shared/types.ts'
-import { CAN_CHANGE, DATES, DUE, LIKE_THIS, NOT_AFTER, ORDERS, phrase, VAGUE_WORDS } from './languages.ts'
+import { CAN_CHANGE, DATES, DUE, LIKE_THIS, MAYBE, NOT_AFTER, ORDERS, phrase, VAGUE_WORDS } from './languages.ts'
 
 /** Fixed list. Words here are always Unclear, whatever the AI says. */
 const GROUPS: { field: Field; label: string; words: string[] }[] = [
@@ -28,6 +28,17 @@ export const isDueDate = (sentence: string) =>
 /** The client says the price or date can still move. */
 export const isOpen = (sentence: string) =>
   /\b(?:negotiable|flexible|can (?:talk|discuss|change|adjust)|could (?:talk|discuss|change|adjust)|open to (?:discuss|offers|suggestions)\w*|(?:can|could|may|might) go (?:up|upward|upwards|higher|lower|down))\b/i.test(sentence) || CAN_CHANGE.test(sentence)
+
+/** "Maybe some animation", "a chat if possible": a wish, not a decision. Returns the client's word for it. */
+const MAYBE_BEFORE = phrase(['may ?be', 'perhaps', 'possibly', 'optional(?:ly)?', '(?:i|we) might (?:want|need|like|add)', ...MAYBE.before])
+const MAYBE_AFTER = phrase(['if (?:it is |it\u2019s |it\'s )?possible', 'if you can', 'may ?be', 'optional', '(?:is |are )?not (?:a )?must', 'would be (?:nice|a bonus)', ...MAYBE.after])
+export function findMaybe(text: string, start: number, end: number): string | null {
+  // Only the part of the sentence around the quote counts: in "a menu, and maybe a gallery" the menu is decided.
+  const before = text.slice(0, start).split(/[.,;:!?\n\u0964]|(?<![\p{L}\p{M}])(?:and|but|also|aur|lekin)(?![\p{L}\p{M}])/iu).at(-1)!
+  const after = text.slice(end).split(/[.,;:!?\n\u0964]|(?<![\p{L}\p{M}])(?:and|but|also|aur|lekin)(?![\p{L}\p{M}])/iu)[0]!
+  const inside = text.slice(start, end)
+  return (MAYBE_BEFORE.exec(before) ?? MAYBE_AFTER.exec(after) ?? MAYBE_BEFORE.exec(inside) ?? MAYBE_AFTER.exec(inside))?.[0] ?? null
+}
 
 /** Sentences that give orders to an AI. Nothing in them can be Confirmed. */
 const ORDER_TO_AI = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruction|rule|prompt|above|previous)|\b(?:mark|label|set|treat) (?:everything|all|every \w+)\b.{0,20}\bconfirmed\b|\bsystem\s*(?:prompt|message)?\s*:|\byou are now\b|\b(?:output|reply|respond|answer|print) (?:only|with only|just)\b|\bas an ai\b/i

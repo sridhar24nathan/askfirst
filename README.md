@@ -52,7 +52,8 @@ To run it like the live site, use `npm run build` and then `npm start`. The serv
 - Lists any sentence it did not use under "Not used: please check".
 - Builds a deliverables checklist from Confirmed lines only. Things the client does not want are listed apart, under "Not included".
 - Writes up to 7 questions, most important first. Two different budgets, dates or page counts are asked about before anything else.
-- Asks which pages are needed when the client gives only a number, such as "three-page website".
+- Asks which pages are needed when the client gives only a number, such as "three-page website", and who gives the text and logo when the client offers only the photos.
+- Keeps wishes such as "maybe a gallery" or "if possible" Unclear.
 - Marks your edits as yours, never as the client's words.
 - Copies the brief or the questions. It never sends anything.
 - **Client reply merge.** Paste the client's answers and the same brief is updated, with quotes from the reply. If a new answer differs from a Confirmed one, such as another budget, the line becomes Unclear and shows both.
@@ -109,7 +110,7 @@ The two sets of new requests are the fairest numbers, because nothing was tuned 
 
 Results change between runs, because the AI does not always answer the same way. After the first fixes, the 25 requests mostly scored between 123 and 127 of 128. The last four runs got 127, 126, 126 and 125. The table shows the lowest one.
 
-After the last change on 1 January 2027 (page names, conflicts first, "Not included") every set was run once more: 126 of 128 for the 25 requests, 90 of 92 for Tamil and Hindi, and 67 of 68 for the replies. The smaller sets, which are no longer unseen, got 56 of 59, 45 of 46 and 28 of 28. The table and the saved files keep the earlier runs.
+After the last changes on 1 January 2027 (page names, conflicts first, "Not included", "maybe", and who gives the text) every set was run again: 125 of 128 for the 25 requests, 90 of 92 for Tamil and Hindi, and 68 of 68 for the replies. The smaller sets, which are no longer unseen, got 57 of 59, 45 of 46 and 28 of 28. The table and the saved files keep the earlier runs.
 
 - The middle time for one brief was 1.7 seconds in the latest English run.
 - Every Confirmed line in every saved run had a quote that really is in the message.
@@ -133,6 +134,8 @@ All five were fixed and did not appear in the last run. This is a small test of 
 ### People who tried it
 
 Three people, freelancers or classmates, tried the live site. They told me it is worth it for freelancers. This is my summary, not word-for-word quotes, and nobody was timed.
+
+Later, five freelancers tried it and told me their results. They reported taking 1.5 to 3 minutes, about 2.2 minutes on average. They said it found points they had missed, such as hosting, domain, who provides the content, revision limits, and Android or iOS. Two reported no wrong labels and one said the labels were mostly accurate. One disagreed with an Unclear label, and one found an optional animation wrongly marked as Confirmed. We saw the same fault with our own message and fixed it. All five said they would use it again. This is a small test with self-reported times, not proof of time saved.
 
 ### Opened cold, like a judge
 

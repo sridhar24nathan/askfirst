@@ -1,11 +1,12 @@
 import { MAX_QUESTIONS, type Brief, type Field, type Item, type OpenPoint, type ProjectType, type Question, type Rejected, type Reply } from '../shared/types.ts'
 import { isConflict, ONE_ANSWER, TWO_ANSWERS } from '../shared/brief.ts'
+import { contentPartsLine } from '../shared/content.ts'
 import { needsPageNames, pageCounts, pageNamesLine } from '../shared/pages.ts'
 import type { AI, ExtractionResult } from './ai.ts'
 import { describe, fieldRank, findGaps, plainQuestion } from './decisions.ts'
 import { LOCAL_SCRIPT, REFUSED } from './languages.ts'
 import { findQuote, findUnused, splitSentences } from './text.ts'
-import { findVague, isConcrete, isDueDate, isOpen, isOrderToAI, withoutVague } from './vague.ts'
+import { findMaybe, findVague, isConcrete, isDueDate, isOpen, isOrderToAI, withoutVague } from './vague.ts'
 
 const tidy = (s: string, max: number) => s.replace(/\s+/g, ' ').trim().slice(0, max)
 
@@ -134,6 +135,14 @@ function applyCodeChecks(message: string, raw: (ExtractionResult['items'][number
     i.status = 'unclear'
     i.reason = 'This date may be about something else, not when the work is needed.'
   }
+  for (const i of items) {
+    // What is being made stays clear. "No" is an answer, even in a sentence with "maybe".
+    if (i.status !== 'confirmed' || i.field === 'purpose' || sure.has(i)) continue
+    const maybe = findMaybe(message, i.start!, i.end!)
+    if (!maybe) continue
+    i.status = 'unclear'
+    i.reason = `The client wrote \u201c${maybe}\u201d, so this is not decided yet.`
+  }
   const open = sentences.filter(s => isOpen(s.text))
   for (const i of items) {
     if ((i.field !== 'budget' && i.field !== 'deadline') || i.status !== 'confirmed') continue
@@ -224,6 +233,8 @@ export async function makeBrief(ai: AI, message: string): Promise<Brief> {
       status: 'missing', quote: '', start: null, end: null, reason: 'The message does not say.',
     })
   }
+  const parts = type === 'website' ? contentPartsLine(items, message, `i${items.length + 1}`) : null
+  if (parts) items.push(parts)
   if (type === 'website' && needsPageNames(items, message)) items.push(pageNamesLine(`i${items.length + 1}`))
   const order = { confirmed: 0, unclear: 1, missing: 2 }
   items.sort((a, b) => order[a.status] - order[b.status] || fieldRank(a.field) - fieldRank(b.field) || (a.start ?? 0) - (b.start ?? 0))

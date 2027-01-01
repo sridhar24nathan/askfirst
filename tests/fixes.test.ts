@@ -61,6 +61,51 @@ describe('page names', () => {
   })
 })
 
+describe('content parts', () => {
+  const site = (text: string, ...items: Raw[]) => makeBrief(ai([raw('purpose', 'a website'), ...items]), `I need a website. ${text}`)
+  const line = (b: Awaited<ReturnType<typeof site>>) => b.items.find(i => i.field === 'content' && i.status === 'missing')
+  it('asks about the parts nobody spoke about', async () => {
+    const b = await site('I will send the photos.', raw('content', 'I will send the photos', 'Client gives the photos'))
+    expect(line(b)).toMatchObject({ label: 'Text and logo' })
+    expect(b.questions.find(q => q.itemId === line(b)!.id)?.text).toBe('Who will give the text and logo?')
+    expect(line(await site('I have a logo.', raw('content', 'I have a logo', 'Client has a logo')))?.label).toBe('Text and photos')
+    expect(line(await site('We write the text. Our logo is ready.', raw('content', 'We write the text')))?.label).toBe('Photos')
+  })
+  it('does not ask when the text and photos are covered', async () => {
+    for (const t of ['We will send the text and photos', 'We will give all content', 'I will send photos and details', 'I will send everything, also photos'])
+      expect(line(await site(`${t}.`, raw('content', t)))).toBeUndefined()
+  })
+  it('is not filled by the same part again, and is filled by the right one', async () => {
+    const b = await site('I will send the photos.', raw('content', 'I will send the photos')), id = line(b)!.id
+    expect(merge(b, 'Photos tomorrow', item('r', 'content', 'confirmed', 'Photos tomorrow')).items.find(i => i.id === id)?.status).toBe('missing')
+    const done = merge(b, 'I will write the text, logo is ready', item('r', 'content', 'confirmed', 'I will write the text, logo is ready'))
+    expect(done.items.find(i => i.id === id)?.status).toBe('confirmed')
+    expect(done.items.filter(i => i.field === 'content')).toHaveLength(2)
+  })
+  it('asks after a reply that gives only the photos', async () => {
+    const after = merge(await site(''), 'I will send the photos', item('r', 'content', 'confirmed', 'I will send the photos'))
+    expect(after.items.filter(i => i.field === 'content').map(i => [i.status, i.label])).toEqual([['confirmed', 'Content'], ['missing', 'Text and logo']])
+    expect(after.questions.at(-1)!.text).toBe('Who will give the text and logo?')
+  })
+})
+
+describe('maybe', () => {
+  const status = async (text: string, quote: string, field: Field = 'features') => (await makeBrief(ai([raw(field, quote)]), text)).items.find(i => i.quote === quote)?.status
+  it('never confirms a wish', async () => {
+    for (const [t, q] of [['Edit a promo video. Maybe some animation if possible.', 'some animation'], ['I want a chat button if possible.', 'a chat button'], ['A menu, and maybe a gallery.', 'a gallery'], ['We might need a blog.', 'a blog'], ['ஒருவேளை சாட் பட்டன் வேண்டும்.', 'சாட் பட்டன்'], ['Shayad gallery bhi chahiye.', 'gallery']] as const)
+      expect([t, await status(t, q)]).toEqual([t, 'unclear'])
+  })
+  it('leaves the decided parts of the same sentence alone', async () => {
+    expect(await status('I need a menu, and maybe a gallery.', 'a menu')).toBe('confirmed')
+    expect(await status('I need a menu and maybe a gallery.', 'a menu')).toBe('confirmed')
+    expect(await status('Maybe a gallery, but we need a booking form.', 'a booking form')).toBe('confirmed')
+    expect(await status('I need it by 5 May.', 'by 5 May', 'deadline')).toBe('confirmed')
+  })
+  it('keeps what is being made Confirmed', async () => {
+    expect(await status('I need a website, maybe soon.', 'a website', 'purpose')).toBe('confirmed')
+  })
+})
+
 describe('conflicts are asked first', () => {
   it('in the first message, with one question for both answers', async () => {
     const b = await makeBrief(ai([raw('purpose', 'a website'), raw('budget', 'Rs. 5000'), raw('budget', '20000 max'), raw('pages', 'three pages'), raw('pages', '5 pages')]), 'I need a website. Budget Rs. 5000. Actually 20000 max. Make three pages. No, 5 pages.')

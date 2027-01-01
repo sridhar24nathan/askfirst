@@ -1,4 +1,5 @@
 import { DIFFERS, isConflict, ONE_ANSWER, TWO_ANSWERS } from './brief.ts'
+import { contentPartsAsk, contentPartsLine, otherPart } from './content.ts'
 import { givesCount, givesNames, isNamesLine, needsPageNames, PAGE_NAMES_ASK, pageCounts, pageNamesLine } from './pages.ts'
 import type { Brief, Item, OpenPoint, Question, Reply } from './types.ts'
 
@@ -34,7 +35,7 @@ export function mergeReply(brief: Brief, text: string, reply: Reply, at: number,
     const counted = givesCount(r) ? items.find(i => i.status === 'confirmed' && givesCount(i)) : undefined
     // "5 pages" says how many, so it cannot fill the line that asks which pages.
     const wrongLine = (i: Item) => isNamesLine(i) && givesCount(r) && (!givesNames(r) || (!!counted && !sameFacts(facts(counted), facts(r))))
-    const open = (i: Item) => i.status !== 'confirmed' && !filled.has(i.id) && !wrongLine(i)
+    const open = (i: Item) => i.status !== 'confirmed' && !filled.has(i.id) && !wrongLine(i) && !otherPart(i, r)
     const target = items.find(i => i.id === answers && open(i))
       ?? (answers && filled.has(answers) ? undefined : items.find(i => i.field === r.field && open(i) && (i.status === 'missing' || (ONE_ANSWER.includes(r.field) && r.status === 'confirmed'))))
     if (target) {
@@ -71,6 +72,10 @@ export function mergeReply(brief: Brief, text: string, reply: Reply, at: number,
     const id = newId()
     items.push(pageNamesLine(id))
     questions.push({ id: newId(), itemId: id, text: PAGE_NAMES_ASK })
+  }
+  if (brief.projectType === 'website' && reply.items.some(i => i.field === 'content')) {
+    const parts = contentPartsLine(items, [brief.message, ...(brief.replies ?? []).map(r => r.text), text].join('\n'), newId())
+    if (parts) { items.push(parts); questions.push({ id: newId(), itemId: parts.id, text: contentPartsAsk(parts) }) }
   }
   // Conflicts first: nobody can give a price or a date before these are settled.
   const first = (q: Question) => { const i = items.find(x => x.id === q.itemId); return i && isConflict(i) ? ONE_ANSWER.indexOf(i.field) : ONE_ANSWER.length }

@@ -1,4 +1,5 @@
 import { PAY_WORDS, SELL_WORDS } from './languages.ts'
+import { contentPartsAsk, isPartsLine } from '../shared/content.ts'
 import { isNamesLine, PAGE_NAMES_ASK } from '../shared/pages.ts'
 import type { Field, Item, ProjectType } from '../shared/types.ts'
 
@@ -50,7 +51,7 @@ export function findGaps(type: ProjectType, message: string, items: Item[]): Fie
 
 /** A safe question for an item, used when the AI gives none or a poor one. */
 export function plainQuestion(item: Item, type: ProjectType): string {
-  if (item.status === 'missing') return isNamesLine(item) ? PAGE_NAMES_ASK : describe(item.field, type).ask
+  if (item.status === 'missing') return isNamesLine(item) ? PAGE_NAMES_ASK : isPartsLine(item) ? contentPartsAsk(item) : describe(item.field, type).ask
   const words = item.quote.length > 60 ? item.quote.slice(0, 57).trimEnd() + '...' : item.quote
   const extra: Partial<Record<Field, string>> = {
     deadline: 'By which date do you need it ready?',

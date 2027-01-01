@@ -54,6 +54,12 @@ export const DUE = new RegExp([
     'तक', 'पहले', 'चाहिए', 'चाहिये', 'तैयार', 'आख़?िरी तारीख', 'tak', 'pehle', 'pahle', 'chah?iye', 'taiyaa?r', 'aakhri (?:date|tareekh)',
   ]).source].join('|').normalize('NFC'), 'iu')
 
+/** "Maybe" and "if possible". */
+export const MAYBE = {
+  before: ['ஒருவேளை', 'முடிந்தால்', 'முடிஞ்சா', 'oruvelai', 'mudin(?:ja|jal|jaal|thal|dhal)', 'शायद', 'हो सके तो', 'shay?ad', 'ho sake to(?:h)?'],
+  after: ['முடிந்தால்', 'முடிஞ்சா', 'mudin(?:ja|jal|jaal|thal|dhal)', 'हो सके तो', 'अगर हो सके', 'ho sake to(?:h)?', 'agar ho sake'],
+}
+
 /** The client says the price or date can still move. */
 export const CAN_CHANGE = phrase([
   'பேசலாம்', 'பேசிக்கலாம்', 'பேசிக்கொள்ளலாம்', 'மாற்றலாம்', 'மாத்தலாம்', 'pes(?:alam|alaam|ikalam|ikkalam|ikalaam)', 'maath?alam',
