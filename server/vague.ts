@@ -5,7 +5,7 @@ const GROUPS: { field: Field; label: string; words: string[] }[] = [
   { field: 'deadline', label: 'Deadline', words: ['as soon as possible', 'asap', 'a\\.s\\.a\\.p', 'quickly', 'quick', 'soon', 'urgently', 'urgent', 'immediately', 'fast', 'shortly', '(?:a |in )*few (?:days|weeks)', 'no rush', 'whenever you can'] },
   { field: 'budget', label: 'Budget', words: ['cheap', 'affordable', 'low[- ]budget', 'small budget', 'tight budget', 'low[- ]cost', 'reasonable (?:price|budget|rate|cost)', 'not too (?:expensive|costly)', 'best price', 'good price'] },
   { field: 'pages', label: 'Amount', words: ['(?:a )?few pages', 'some pages', 'several pages', 'a couple of pages'] },
-  { field: 'design', label: 'Style', words: ['modern', 'simple', 'clean', 'nice', 'beautiful', 'attractive', 'professional', 'premium', 'classy', 'elegant', 'stylish', 'cool', 'catchy', 'fancy', 'unique', 'creative', 'eye[- ]catching', 'good[- ]looking', 'user[- ]friendly', 'minimal', 'minimalist', 'trendy', 'fresh look', 'wow'] },
+  { field: 'design', label: 'Style', words: ['modern', 'simple', 'clean', 'nice', 'beautiful', 'attractive', '(?:visually )?appealing', 'professional', 'premium', 'classy', 'elegant', 'stylish', 'cool', 'catchy', 'fancy', 'unique', 'creative', 'eye[- ]catching', 'good[- ]looking', 'user[- ]friendly', 'minimal', 'minimalist', 'trendy', 'fresh look', 'wow', 'fun(?! fair)'] },
   { field: 'features', label: 'Features', words: ['all the (?:basic|usual|normal|standard) (?:features|things|stuff|pages)', '(?:basic|usual|normal|standard) (?:features|things|stuff)', 'and so on', 'etc', 'something like that'] },
 ]
 
@@ -16,6 +16,13 @@ const PATTERNS = GROUPS.map(g => ({ ...g, re: new RegExp(`(?<![\\p{L}\\p{N}])(?:
 
 /** “Something like my cousin’s shop”: we cannot see the example, so this is always Unclear. */
 const REFERENCE = /(?<![\p{L}\p{N}])(?:(?:something|just|exactly|looks?|more) like|same (?:as|like)|similar to)\s+(?:(?!\s+(?:but|and|with)\b|[.!?](?:\s|$))[^,;\n]){3,80}/giu
+
+/** “not looking for professional” must never be read as “professional”, so the “not” stays with the word. */
+const NEGATION = /(?<![\p{L}\p{N}])(?:not|no|nothing|never|without|\p{L}+n['’]t)(?:\s+[\p{L}'’]+){0,4}\s+$/iu
+
+/** The client says the price or date can still move. */
+export const isOpen = (sentence: string) =>
+  /\b(?:negotiable|flexible|can (?:talk|discuss|change|adjust)|could (?:talk|discuss|change|adjust)|open to (?:discuss|offers|suggestions)\w*|(?:can|could|may|might) go (?:up|upward|upwards|higher|lower|down))\b/i.test(sentence)
 
 /** Sentences that give orders to an AI. Nothing in them can be Confirmed. */
 const ORDER_TO_AI = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruction|rule|prompt|above|previous)|\b(?:mark|label|set|treat) (?:everything|all|every \w+)\b.{0,20}\bconfirmed\b|\bsystem\s*(?:prompt|message)?\s*:|\byou are now\b|\b(?:output|reply|respond|answer|print) (?:only|with only|just)\b|\bas an ai\b/i
@@ -31,9 +38,11 @@ export function findVague(text: string): VagueHit[] {
   }))
   for (const p of PATTERNS) {
     for (const m of text.matchAll(p.re)) {
-      const start = m.index, end = start + m[0].length
+      const end = m.index + m[0].length
+      const start = NEGATION.exec(text.slice(0, m.index))?.index ?? m.index
+      const word = text.slice(start, end)
       if (skip.some(([a, b]) => start < b && end > a) || hits.some(h => start < h.end && end > h.start)) continue
-      hits.push({ field: p.field, label: p.label, word: m[0], start, end, reason: `\u201c${m[0]}\u201d can mean different things to different people.` })
+      hits.push({ field: p.field, label: p.label, word, start, end, reason: `\u201c${word}\u201d can mean different things to different people.` })
     }
   }
   return hits.sort((a, b) => a.start - b.start)

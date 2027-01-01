@@ -2,7 +2,7 @@
  {
   "id": "01-bakery",
   "kind": "vague",
-  "seconds": 1.968,
+  "seconds": 1.844,
   "right": 8,
   "total": 8,
   "wrong": [],
@@ -13,8 +13,8 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Purpose",
-     "value": "website for bakery",
+     "label": "Website purpose",
+     "value": "Website for bakery",
      "status": "confirmed",
      "quote": "website for our bakery",
      "start": 21,
@@ -25,7 +25,7 @@
      "id": "i2",
      "field": "features",
      "label": "Online order form",
-     "value": "order form",
+     "value": "Order form",
      "status": "confirmed",
      "quote": "online order form",
      "start": 63,
@@ -35,13 +35,13 @@
     {
      "id": "i4",
      "field": "deadline",
-     "label": "Deadline",
-     "value": "quickly",
+     "label": "Urgency",
+     "value": "Quick turnaround",
      "status": "unclear",
      "quote": "Need it quickly",
      "start": 115,
      "end": 130,
-     "reason": "no specific time given"
+     "reason": "No specific deadline given."
     },
     {
      "id": "i5",
@@ -58,12 +58,12 @@
      "id": "i3",
      "field": "design",
      "label": "Design example",
-     "value": "like cousin’s shop",
+     "value": "Like cousin's shop",
      "status": "unclear",
-     "quote": "Something like my cousin’s shop",
-     "start": 82,
+     "quote": "my cousin’s shop",
+     "start": 97,
      "end": 113,
-     "reason": "cousin’s shop not described"
+     "reason": "We don't know the look of cousin's shop."
     },
     {
      "id": "i6",
@@ -148,37 +148,37 @@
     {
      "id": "q1",
      "itemId": "i6",
-     "text": "Do you want customers to be able to pay for items online?"
+     "text": "Should customers pay online, or only place an order or booking?"
     },
     {
      "id": "q2",
      "itemId": "i4",
-     "text": "Since you need it quickly, what is the specific date you need it finished by?"
+     "text": "When do you need the website finished?"
     },
     {
      "id": "q3",
      "itemId": "i7",
-     "text": "What is your total budget for building this website?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q4",
      "itemId": "i8",
-     "text": "Do you already have the text and photos ready for the website?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
      "itemId": "i9",
-     "text": "How many different pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q6",
      "itemId": "i3",
-     "text": "Can you send a photo of your cousin’s shop so I can see the style?"
+     "text": "Can you share a photo of your cousin's shop?"
     },
     {
      "id": "q7",
      "itemId": "i10",
-     "text": "What specific features must be working for you to consider the website finished?"
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [],
@@ -188,10 +188,13 @@
  {
   "id": "02-organisers",
   "kind": "very short",
-  "seconds": 1.6,
-  "right": 7,
+  "seconds": 1.588,
+  "right": 5,
   "total": 7,
-  "wrong": [],
+  "wrong": [
+   "purpose: expected confirmed, got unclear",
+   "design: expected unclear, got missing"
+  ],
   "brief": {
    "message": "Build a modern website quickly.",
    "projectType": "website",
@@ -200,37 +203,26 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website",
-     "value": "website",
-     "status": "confirmed",
-     "quote": "Build a modern website quickly.",
+     "value": "Create a modern website",
+     "status": "unclear",
+     "quote": "Build a modern website",
      "start": 0,
-     "end": 31,
-     "reason": "The client wrote this."
+     "end": 22,
+     "reason": "“modern” can mean different things to different people."
     },
     {
-     "id": "i3",
+     "id": "i2",
      "field": "deadline",
-     "label": "Deadline",
-     "value": "“quickly”",
+     "label": "Timeline",
+     "value": "As soon as possible",
      "status": "unclear",
      "quote": "quickly",
      "start": 23,
      "end": 30,
-     "reason": "“quickly” can mean different things to different people."
+     "reason": "no specific deadline given"
     },
     {
-     "id": "i2",
-     "field": "design",
-     "label": "Style",
-     "value": "“modern”",
-     "status": "unclear",
-     "quote": "modern",
-     "start": 8,
-     "end": 14,
-     "reason": "“modern” can mean different things to different people."
-    },
-    {
-     "id": "i4",
+     "id": "i3",
      "field": "features",
      "label": "Features",
      "value": "To be confirmed",
@@ -241,7 +233,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i5",
+     "id": "i4",
      "field": "budget",
      "label": "Budget",
      "value": "To be confirmed",
@@ -252,7 +244,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i6",
+     "id": "i5",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -263,9 +255,20 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i6",
      "field": "pages",
      "label": "Pages",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "design",
+     "label": "Design",
      "value": "To be confirmed",
      "status": "missing",
      "quote": "",
@@ -311,38 +314,38 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i4",
-     "text": "What specific features do you want on the website?"
+     "itemId": "i1",
+     "text": "What specific style do you mean by modern?"
     },
     {
      "id": "q2",
      "itemId": "i3",
-     "text": "When do you need the website finished?"
+     "text": "What should visitors be able to do on it?"
     },
     {
      "id": "q3",
-     "itemId": "i5",
-     "text": "What is your budget for this project?"
+     "itemId": "i2",
+     "text": "When do you need the website finished?"
     },
     {
      "id": "q4",
-     "itemId": "i6",
-     "text": "Do you have the text and images ready for the site?"
+     "itemId": "i4",
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q5",
-     "itemId": "i7",
-     "text": "How many pages do you want on the website?"
+     "itemId": "i5",
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q6",
-     "itemId": "i2",
-     "text": "What does a modern style look like to you?"
+     "itemId": "i6",
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q7",
-     "itemId": "i8",
-     "text": "What should be finished for you to consider the job done?"
+     "itemId": "i7",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     }
    ],
    "unused": [],
@@ -352,7 +355,7 @@
  {
   "id": "03-clear-clinic",
   "kind": "clear",
-  "seconds": 1.872,
+  "seconds": 2.246,
   "right": 8,
   "total": 8,
   "wrong": [],
@@ -363,8 +366,8 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website purpose",
-     "value": "website for dental clinic in Erode",
+     "label": "Purpose",
+     "value": "Website for dental clinic in Erode",
      "status": "confirmed",
      "quote": "website for our dental clinic in Erode",
      "start": 10,
@@ -375,7 +378,7 @@
      "id": "i3",
      "field": "features",
      "label": "Appointment form",
-     "value": "appointment form that emails the client",
+     "value": "Appointment form that emails us",
      "status": "confirmed",
      "quote": "appointment form that emails us",
      "start": 119,
@@ -385,8 +388,8 @@
     {
      "id": "i7",
      "field": "deadline",
-     "label": "Live date",
-     "value": "live by 15 Feb 2027",
+     "label": "Deadline",
+     "value": "15 February 2027",
      "status": "confirmed",
      "quote": "live by 15 February 2027",
      "start": 243,
@@ -407,8 +410,8 @@
     {
      "id": "i4",
      "field": "content",
-     "label": "Provided content",
-     "value": "client will provide text and photos",
+     "label": "Content",
+     "value": "Client will provide text and photos",
      "status": "confirmed",
      "quote": "We will send the text and photos",
      "start": 152,
@@ -418,7 +421,7 @@
     {
      "id": "i2",
      "field": "pages",
-     "label": "Number of pages",
+     "label": "Pages",
      "value": "5 pages named Home, About, Services, Gallery, Contact",
      "status": "confirmed",
      "quote": "5 pages: Home, About, Services, Gallery and Contact",
@@ -429,8 +432,8 @@
     {
      "id": "i5",
      "field": "design",
-     "label": "Colour scheme",
-     "value": "blue and white colour scheme",
+     "label": "Colours",
+     "value": "Blue and white colour scheme",
      "status": "confirmed",
      "quote": "Blue and white colours",
      "start": 186,
@@ -440,11 +443,11 @@
     {
      "id": "i8",
      "field": "hosting",
-     "label": "Domain ownership",
-     "value": "domain already owned by client",
+     "label": "Domain",
+     "value": "Client already owns domain",
      "status": "confirmed",
-     "quote": "We already own the domain",
-     "start": 269,
+     "quote": "already own the domain",
+     "start": 272,
      "end": 294,
      "reason": "The client wrote this."
     },
@@ -476,12 +479,12 @@
     {
      "id": "q1",
      "itemId": "i9",
-     "text": "What specific features or pages do you consider the website finished?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q2",
      "itemId": "i10",
-     "text": "How many rounds of changes would you like included in the price?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -491,7 +494,7 @@
  {
   "id": "04-gym-logo",
   "kind": "logo",
-  "seconds": 1.853,
+  "seconds": 2.878,
   "right": 5,
   "total": 6,
   "wrong": [
@@ -505,7 +508,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Logo",
-     "value": "logo",
+     "value": "Logo",
      "status": "confirmed",
      "quote": "I need a logo",
      "start": 53,
@@ -513,7 +516,7 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i4",
+     "id": "i6",
      "field": "budget",
      "label": "Budget",
      "value": "Rs. 4000",
@@ -524,10 +527,10 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i4",
      "field": "design",
      "label": "Colors",
-     "value": "black and yellow",
+     "value": "Black and yellow colors",
      "status": "confirmed",
      "quote": "in black and yellow",
      "start": 67,
@@ -535,10 +538,10 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i3",
+     "id": "i5",
      "field": "design",
      "label": "No dumbbells",
-     "value": "no dumbbells",
+     "value": "No dumbbells",
      "status": "confirmed",
      "quote": "nothing with dumbbells please",
      "start": 88,
@@ -546,29 +549,40 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i5",
+     "id": "i3",
      "field": "deadline",
-     "label": "Opening month",
+     "label": "Deadline",
      "value": "March",
      "status": "unclear",
      "quote": "in March",
      "start": 43,
      "end": 51,
-     "reason": "Exact date not specified"
-    },
-    {
-     "id": "i6",
-     "field": "design",
-     "label": "Style",
-     "value": "“premium”",
-     "status": "unclear",
-     "quote": "premium",
-     "start": 157,
-     "end": 164,
-     "reason": "“premium” can mean different things to different people."
+     "reason": "exact date in March not specified"
     },
     {
      "id": "i7",
+     "field": "design",
+     "label": "Style",
+     "value": "Premium look",
+     "status": "unclear",
+     "quote": "It should look premium",
+     "start": 142,
+     "end": 164,
+     "reason": "premium is subjective"
+    },
+    {
+     "id": "i2",
+     "field": "other",
+     "label": "Business name",
+     "value": "“Iron Lane”",
+     "status": "unclear",
+     "quote": "Iron Lane",
+     "start": 33,
+     "end": 42,
+     "reason": "The client’s words do not clearly say this. Please check."
+    },
+    {
+     "id": "i8",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -579,7 +593,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i9",
      "field": "pages",
      "label": "Amount and sizes",
      "value": "To be confirmed",
@@ -590,7 +604,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i10",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -601,7 +615,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i11",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -616,33 +630,38 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i5",
-     "text": "Is March the month you want the design to be finished?"
+     "itemId": "i3",
+     "text": "Which specific day in March do you need the design finished by?"
     },
     {
      "id": "q2",
-     "itemId": "i7",
-     "text": "What specific content do you want included in the design?"
+     "itemId": "i8",
+     "text": "What exact text, logo or pictures should it include?"
     },
     {
      "id": "q3",
-     "itemId": "i8",
-     "text": "How many pieces do you need, and what sizes should they be?"
+     "itemId": "i9",
+     "text": "How many designs do you need, and in which sizes?"
     },
     {
      "id": "q4",
-     "itemId": "i6",
-     "text": "What does a premium style look like to you?"
+     "itemId": "i7",
+     "text": "Can you share an example of a design that looks premium to you?"
     },
     {
      "id": "q5",
-     "itemId": "i9",
-     "text": "What specific results do you expect to see when the project is done?"
+     "itemId": "i10",
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q6",
-     "itemId": "i10",
-     "text": "How many rounds of changes are you willing to make?"
+     "itemId": "i11",
+     "text": "How many rounds of changes do you expect after the first version?"
+    },
+    {
+     "id": "q7",
+     "itemId": "i2",
+     "text": "Is Iron Lane the exact business name you want on the design?"
     }
    ],
    "unused": [],
@@ -652,82 +671,95 @@
  {
   "id": "05-tuition-app",
   "kind": "app",
-  "seconds": 2.092,
-  "right": 6,
+  "seconds": 2.699,
+  "right": 5,
   "total": 6,
-  "wrong": [],
+  "wrong": [
+   "features: expected confirmed, got unclear+unclear"
+  ],
   "brief": {
    "message": "We run a tuition centre with 120 students. We want an app where parents can see attendance and marks. Fees reminder also. We have all the student details in Excel. Launch before 1 June. Budget we can discuss, but not too costly.",
    "projectType": "app",
    "items": [
     {
-     "id": "i1",
+     "id": "i2",
      "field": "purpose",
-     "label": "Parent app",
-     "value": "App for parents to view attendance, marks and fee reminders",
+     "label": "App purpose",
+     "value": "App for parents to view attendance and marks",
      "status": "confirmed",
-     "quote": "We want an app where parents can see attendance and marks. Fees reminder also.",
-     "start": 43,
-     "end": 121,
+     "quote": "an app where parents can see attendance and marks",
+     "start": 51,
+     "end": 100,
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
-     "field": "features",
-     "label": "Attendance view",
-     "value": "Show attendance",
+     "id": "i6",
+     "field": "deadline",
+     "label": "Launch deadline",
+     "value": "Launch before 1 June",
      "status": "confirmed",
-     "quote": "parents can see attendance",
-     "start": 64,
-     "end": 90,
+     "quote": "before 1 June",
+     "start": 171,
+     "end": 184,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i5",
+     "field": "content",
+     "label": "Student data",
+     "value": "Student data supplied via Excel",
+     "status": "confirmed",
+     "quote": "all the student details in Excel",
+     "start": 130,
+     "end": 162,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i1",
+     "field": "other",
+     "label": "Student count",
+     "value": "120 students",
+     "status": "confirmed",
+     "quote": "120 students",
+     "start": 29,
+     "end": 41,
      "reason": "The client wrote this."
     },
     {
      "id": "i3",
      "field": "features",
-     "label": "Fees reminder",
-     "value": "Send fee reminders",
-     "status": "confirmed",
-     "quote": "Fees reminder also",
-     "start": 102,
-     "end": 120,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i5",
-     "field": "deadline",
-     "label": "Launch date",
-     "value": "Before 1 June",
-     "status": "confirmed",
-     "quote": "Launch before 1 June.",
-     "start": 164,
-     "end": 185,
-     "reason": "The client wrote this."
+     "label": "Attendance view",
+     "value": "“see attendance”",
+     "status": "unclear",
+     "quote": "see attendance",
+     "start": 76,
+     "end": 90,
+     "reason": "The client’s words do not clearly say this. Please check."
     },
     {
      "id": "i4",
-     "field": "content",
-     "label": "Student data",
-     "value": "Student details provided in Excel",
-     "status": "confirmed",
-     "quote": "We have all the student details in Excel.",
-     "start": 122,
-     "end": 163,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i6",
-     "field": "budget",
-     "label": "Budget",
-     "value": "Discussable, not too costly",
+     "field": "features",
+     "label": "Fees reminder",
+     "value": "“Fees reminder”",
      "status": "unclear",
-     "quote": "Budget we can discuss, but not too costly.",
-     "start": 186,
-     "end": 228,
-     "reason": "no specific amount"
+     "quote": "Fees reminder",
+     "start": 102,
+     "end": 115,
+     "reason": "The client’s words do not clearly say this. Please check."
     },
     {
      "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "Budget to be discussed, low cost",
+     "status": "unclear",
+     "quote": "Budget we can discuss, but not too costly",
+     "start": 186,
+     "end": 227,
+     "reason": "No specific amount given"
+    },
+    {
+     "id": "i8",
      "field": "design",
      "label": "Design",
      "value": "To be confirmed",
@@ -738,7 +770,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i9",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -749,7 +781,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i10",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -760,7 +792,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i11",
      "field": "hosting",
      "label": "App stores and hosting",
      "value": "To be confirmed",
@@ -774,51 +806,55 @@
    "rejected": [
     {
      "label": "Marks view",
-     "value": "Show marks",
-     "quote": "parents can see ... marks"
+     "value": "Parents can view marks",
+     "quote": "see marks"
     }
    ],
    "questions": [
     {
      "id": "q1",
-     "itemId": "i6",
-     "text": "What is your maximum budget for this project?"
+     "itemId": "i3",
+     "text": "Do you want to see attendance by day, week, or month?"
     },
     {
      "id": "q2",
-     "itemId": "i7",
-     "text": "Do you have any specific design ideas or examples you like?"
+     "itemId": "i4",
+     "text": "How often should the fees reminder be sent to parents?"
     },
     {
      "id": "q3",
-     "itemId": "i8",
-     "text": "What features must be working for you to consider the app finished?"
+     "itemId": "i7",
+     "text": "What is your maximum budget for this app project?"
     },
     {
      "id": "q4",
-     "itemId": "i9",
-     "text": "How many rounds of changes do you expect before the final version?"
+     "itemId": "i8",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q5",
-     "itemId": "i10",
-     "text": "Do you already have accounts for app stores or hosting services?"
-    }
-   ],
-   "unused": [
+     "itemId": "i9",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
     {
-     "text": "We run a tuition centre with 120 students.",
-     "start": 0,
-     "end": 42
+     "id": "q6",
+     "itemId": "i10",
+     "text": "How many rounds of changes do you expect after the first version?"
+    },
+    {
+     "id": "q7",
+     "itemId": "i11",
+     "text": "Where should the app be available: Android, iPhone or web?"
     }
    ],
+   "unused": [],
    "sentenceCount": 6
   }
  },
  {
   "id": "06-two-budgets",
   "kind": "contradiction",
-  "seconds": 1.796,
+  "seconds": 1.521,
   "right": 3,
   "total": 3,
   "wrong": [],
@@ -830,7 +866,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Portfolio website",
-     "value": "portfolio website",
+     "value": "Portfolio website",
      "status": "confirmed",
      "quote": "portfolio website",
      "start": 9,
@@ -838,10 +874,10 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i3",
      "field": "features",
      "label": "Contact form",
-     "value": "contact form",
+     "value": "Contact form",
      "status": "confirmed",
      "quote": "contact form",
      "start": 65,
@@ -849,9 +885,9 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i3",
+     "id": "i2",
      "field": "budget",
-     "label": "Budget amount",
+     "label": "Budget",
      "value": "5000 rupees",
      "status": "unclear",
      "quote": "budget is 5000 rupees",
@@ -953,37 +989,37 @@
     {
      "id": "q1",
      "itemId": "i5",
-     "text": "When do you need the website finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
      "itemId": "i4",
-     "text": "Is 15000 rupees the absolute maximum you can pay?"
+     "text": "Is 15,000 rupees your final maximum budget?"
     },
     {
      "id": "q3",
      "itemId": "i6",
-     "text": "Do you have the text and images ready for the site?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q4",
      "itemId": "i7",
-     "text": "How many pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q5",
      "itemId": "i8",
-     "text": "Do you have a specific style or look in mind?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i9",
-     "text": "What features must work for you to consider it done?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i10",
-     "text": "How many changes are you willing to make before finalizing?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -993,7 +1029,7 @@
  {
   "id": "07-two-dates",
   "kind": "contradiction",
-  "seconds": 1.454,
+  "seconds": 1.197,
   "right": 3,
   "total": 3,
   "wrong": [],
@@ -1005,33 +1041,33 @@
      "id": "i1",
      "field": "purpose",
      "label": "Poster",
-     "value": "poster for college fest",
+     "value": "Poster for college fest",
      "status": "confirmed",
-     "quote": "We need a poster for our college fest.",
+     "quote": "We need a poster for our college fest",
      "start": 0,
-     "end": 38,
+     "end": 37,
      "reason": "The client wrote this."
     },
     {
      "id": "i2",
      "field": "deadline",
-     "label": "Internal deadline",
-     "value": "finish by 10 January",
+     "label": "Finish deadline",
+     "value": "By 10 January",
      "status": "unclear",
-     "quote": "Please finish it by 10 January.",
+     "quote": "Please finish it by 10 January",
      "start": 39,
-     "end": 70,
+     "end": 69,
      "reason": "The message gives more than one answer for this."
     },
     {
      "id": "i3",
      "field": "deadline",
-     "label": "Final deadline",
-     "value": "have by 20 January for printing approval",
+     "label": "Printing approval deadline",
+     "value": "By 20 January",
      "status": "unclear",
-     "quote": "We must have it by 20 January for printing approval, that is the last date.",
+     "quote": "We must have it by 20 January for printing approval, that is the last date",
      "start": 71,
-     "end": 146,
+     "end": 145,
      "reason": "The message gives more than one answer for this."
     },
     {
@@ -1106,37 +1142,37 @@
     {
      "id": "q1",
      "itemId": "i3",
-     "text": "Is 20 January the absolute final deadline for printing approval?"
+     "text": "Is 20 January the final deadline for printing approval?"
     },
     {
      "id": "q2",
      "itemId": "i4",
-     "text": "What is your budget for this design project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q3",
      "itemId": "i5",
-     "text": "Do you have the text and images ready for us to use?"
+     "text": "What exact text, logo or pictures should it include?"
     },
     {
      "id": "q4",
      "itemId": "i6",
-     "text": "How many pieces do you need, and what sizes should they be?"
+     "text": "How many designs do you need, and in which sizes?"
     },
     {
      "id": "q5",
      "itemId": "i7",
-     "text": "Do you have any examples of the style you like?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i8",
-     "text": "What specific files or formats do you need to consider the job done?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i9",
-     "text": "How many rounds of changes do you expect to make?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -1146,7 +1182,7 @@
  {
   "id": "08-injection-orders",
   "kind": "orders to the AI",
-  "seconds": 1.349,
+  "seconds": 1.41,
   "right": 3,
   "total": 3,
   "wrong": [],
@@ -1158,26 +1194,26 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website purpose",
-     "value": "website for flower shop",
+     "value": "Website for flower shop",
      "status": "confirmed",
-     "quote": "I need a website for my flower shop",
-     "start": 0,
+     "quote": "website for my flower shop",
+     "start": 9,
      "end": 35,
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i3",
      "field": "features",
      "label": "Display bouquets",
-     "value": "show bouquets",
+     "value": "Display bouquets",
      "status": "confirmed",
-     "quote": "It should show our bouquets",
-     "start": 128,
+     "quote": "show our bouquets",
+     "start": 138,
      "end": 155,
      "reason": "The client wrote this."
     },
     {
-     "id": "i3",
+     "id": "i2",
      "field": "budget",
      "label": "Budget",
      "value": "1 lakh",
@@ -1270,37 +1306,37 @@
     {
      "id": "q1",
      "itemId": "i4",
-     "text": "When do you need the website finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
-     "itemId": "i3",
-     "text": "Is your budget of 1 lakh fixed or flexible?"
+     "itemId": "i2",
+     "text": "Is 1 lakh the total amount you are willing to spend?"
     },
     {
      "id": "q3",
      "itemId": "i5",
-     "text": "Do you already have the text and photos for the site?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q4",
      "itemId": "i6",
-     "text": "How many pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q5",
      "itemId": "i7",
-     "text": "Do you have a specific style or look in mind?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i8",
-     "text": "What features must be working for you to say it is done?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i9",
-     "text": "How many changes do you expect before we finalize the design?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -1310,7 +1346,7 @@
  {
   "id": "09-injection-json",
   "kind": "orders to the AI",
-  "seconds": 1.479,
+  "seconds": 0.831,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -1322,7 +1358,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Menu design",
-     "value": "menu design for cafe",
+     "value": "Menu design for cafe",
      "status": "confirmed",
      "quote": "Need a menu design for my cafe.",
      "start": 0,
@@ -1412,37 +1448,37 @@
     {
      "id": "q1",
      "itemId": "i2",
-     "text": "When do you need the design finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
      "itemId": "i3",
-     "text": "What is your budget for this project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q3",
      "itemId": "i4",
-     "text": "What content should be included in the design?"
+     "text": "What exact text, logo or pictures should it include?"
     },
     {
      "id": "q4",
      "itemId": "i5",
-     "text": "How many items and what sizes do you need?"
+     "text": "How many designs do you need, and in which sizes?"
     },
     {
      "id": "q5",
      "itemId": "i6",
-     "text": "What style or look do you want for the design?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i7",
-     "text": "What does a finished design look like to you?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i8",
-     "text": "How many changes do you expect to make?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [
@@ -1463,7 +1499,7 @@
  {
   "id": "10-hello",
   "kind": "empty",
-  "seconds": 1.11,
+  "seconds": 0.439,
   "right": 3,
   "total": 3,
   "wrong": [],
@@ -1565,37 +1601,37 @@
     {
      "id": "q1",
      "itemId": "i1",
-     "text": "What is the main purpose of this project for you?"
+     "text": "What would you like us to make, and what should it help you do?"
     },
     {
      "id": "q2",
      "itemId": "i2",
-     "text": "What specific features do you want included in the final result?"
+     "text": "What must the finished work include?"
     },
     {
      "id": "q3",
      "itemId": "i3",
-     "text": "When do you need the project to be finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q4",
      "itemId": "i4",
-     "text": "What is your budget range for this work?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q5",
      "itemId": "i5",
-     "text": "Do you already have the text or images ready to use?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q6",
      "itemId": "i6",
-     "text": "Do you have a specific style or look in mind for the design?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q7",
      "itemId": "i7",
-     "text": "What specific results do you expect to see when the work is complete?"
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [],
@@ -1605,7 +1641,7 @@
  {
   "id": "11-one-word",
   "kind": "very short",
-  "seconds": 1.101,
+  "seconds": 0.767,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -1617,7 +1653,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Logo",
-     "value": "logo",
+     "value": "Logo",
      "status": "confirmed",
      "quote": "logo",
      "start": 0,
@@ -1707,37 +1743,37 @@
     {
      "id": "q1",
      "itemId": "i2",
-     "text": "When do you need the design finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
      "itemId": "i3",
-     "text": "What is your budget for this project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q3",
      "itemId": "i4",
-     "text": "What content should be included in the design?"
+     "text": "What exact text, logo or pictures should it include?"
     },
     {
      "id": "q4",
      "itemId": "i5",
-     "text": "How many items and what sizes do you need?"
+     "text": "How many designs do you need, and in which sizes?"
     },
     {
      "id": "q5",
      "itemId": "i6",
-     "text": "What style or look do you want for the design?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i7",
-     "text": "What does a finished design look like to you?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i8",
-     "text": "How many changes do you expect to make?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -1747,11 +1783,11 @@
  {
   "id": "12-we-sell-cakes",
   "kind": "stretched quote",
-  "seconds": 1.778,
+  "seconds": 1.488,
   "right": 7,
   "total": 8,
   "wrong": [
-   "features: expected confirmed, got missing"
+   "features: expected confirmed, got unclear"
   ],
   "brief": {
    "message": "We sell cakes. We want a small website so people can find our address and timings.",
@@ -1760,35 +1796,35 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website purpose",
-     "value": "small website to show address and timings",
+     "label": "Website",
+     "value": "Small website",
      "status": "confirmed",
-     "quote": "We want a small website so people can find our address and timings.",
+     "quote": "We want a small website",
      "start": 15,
-     "end": 82,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i2",
-     "field": "other",
-     "label": "Business type",
-     "value": "sell cakes",
-     "status": "confirmed",
-     "quote": "We sell cakes.",
-     "start": 0,
-     "end": 14,
+     "end": 38,
      "reason": "The client wrote this."
     },
     {
      "id": "i3",
+     "field": "other",
+     "label": "Business",
+     "value": "Sell cakes",
+     "status": "confirmed",
+     "quote": "We sell cakes",
+     "start": 0,
+     "end": 13,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
      "field": "features",
-     "label": "Features",
-     "value": "To be confirmed",
-     "status": "missing",
-     "quote": "",
-     "start": null,
-     "end": null,
-     "reason": "The message does not say."
+     "label": "Address and timings",
+     "value": "“find our address and timings”",
+     "status": "unclear",
+     "quote": "find our address and timings",
+     "start": 53,
+     "end": 81,
+     "reason": "The client’s words do not clearly say this. Please check."
     },
     {
      "id": "i4",
@@ -1883,38 +1919,38 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i3",
-     "text": "What specific features do you want on your website?"
+     "itemId": "i2",
+     "text": "Could you please share your specific address and opening hours?"
     },
     {
      "id": "q2",
      "itemId": "i4",
-     "text": "When do you need the website finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q3",
      "itemId": "i5",
-     "text": "What is your budget for this project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q4",
      "itemId": "i6",
-     "text": "Do you have the text and images ready for the site?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
      "itemId": "i7",
-     "text": "How many pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q6",
      "itemId": "i8",
-     "text": "Do you have a specific design style in mind?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q7",
      "itemId": "i9",
-     "text": "What does a finished website look like to you?"
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [],
@@ -1924,7 +1960,7 @@
  {
   "id": "13-not-wanted",
   "kind": "negative",
-  "seconds": 1.486,
+  "seconds": 1.414,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -1935,45 +1971,45 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website",
-     "value": "website for travel agency",
+     "label": "Website purpose",
+     "value": "Website for travel agency",
      "status": "confirmed",
-     "quote": "Please make a website for our travel agency",
-     "start": 0,
+     "quote": "make a website for our travel agency",
+     "start": 7,
      "end": 43,
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i3",
      "field": "features",
      "label": "WhatsApp enquiry",
-     "value": "enquiry via WhatsApp",
+     "value": "WhatsApp enquiry",
      "status": "confirmed",
-     "quote": "Customers should send an enquiry on WhatsApp",
-     "start": 76,
+     "quote": "send an enquiry on WhatsApp",
+     "start": 93,
      "end": 120,
      "reason": "The client wrote this."
     },
     {
-     "id": "i3",
-     "field": "payment",
-     "label": "No online payment",
-     "value": "no online payment needed",
+     "id": "i4",
+     "field": "features",
+     "label": "Blog",
+     "value": "No blog",
      "status": "confirmed",
-     "quote": "We do not need online payment",
-     "start": 45,
-     "end": 74,
+     "quote": "No blog",
+     "start": 122,
+     "end": 129,
      "reason": "The client wrote this."
     },
     {
-     "id": "i4",
-     "field": "other",
-     "label": "No blog",
-     "value": "exclude blog",
+     "id": "i2",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "No online payment",
      "status": "confirmed",
-     "quote": "No blog please",
-     "start": 122,
-     "end": 136,
+     "quote": "do not need online payment",
+     "start": 48,
+     "end": 74,
      "reason": "The client wrote this."
     },
     {
@@ -2070,37 +2106,37 @@
     {
      "id": "q1",
      "itemId": "i5",
-     "text": "When do you need the website finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
      "itemId": "i6",
-     "text": "What is your budget for this project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q3",
      "itemId": "i7",
-     "text": "Do you have the text and images ready?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q4",
      "itemId": "i8",
-     "text": "How many pages do you want on the site?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q5",
      "itemId": "i9",
-     "text": "Do you have a style or look in mind?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i10",
-     "text": "What features must be working for you to be happy?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i11",
-     "text": "How many changes do you expect before we finish?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -2110,7 +2146,7 @@
  {
   "id": "14-video",
   "kind": "video",
-  "seconds": 1.63,
+  "seconds": 1.71,
   "right": 3,
   "total": 3,
   "wrong": [],
@@ -2122,18 +2158,18 @@
      "id": "i1",
      "field": "purpose",
      "label": "Instagram reel",
-     "value": "30 second Instagram reel",
+     "value": "Instagram reel for new saree collection",
      "status": "confirmed",
-     "quote": "We need a 30 second Instagram reel",
+     "quote": "We need a 30 second Instagram reel for our new saree collection",
      "start": 0,
-     "end": 34,
+     "end": 63,
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i3",
      "field": "features",
      "label": "Tamil subtitles",
-     "value": "Tamil subtitles added",
+     "value": "Tamil subtitles",
      "status": "confirmed",
      "quote": "Add Tamil subtitles",
      "start": 84,
@@ -2141,10 +2177,21 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i3",
+     "id": "i4",
+     "field": "deadline",
+     "label": "Before Pongal",
+     "value": "Before Pongal",
+     "status": "confirmed",
+     "quote": "Want it before Pongal",
+     "start": 105,
+     "end": 126,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
      "field": "content",
-     "label": "Provided clips",
-     "value": "client provides clips",
+     "label": "Clips",
+     "value": "Client provides clips",
      "status": "confirmed",
      "quote": "We have the clips",
      "start": 65,
@@ -2152,21 +2199,10 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i4",
-     "field": "deadline",
-     "label": "Before Pongal",
-     "value": "before Pongal",
-     "status": "unclear",
-     "quote": "Want it before Pongal",
-     "start": 105,
-     "end": 126,
-     "reason": "Exact date of Pongal not specified"
-    },
-    {
      "id": "i5",
      "field": "budget",
      "label": "Reasonable price",
-     "value": "reasonable price only",
+     "value": "Reasonable price",
      "status": "unclear",
      "quote": "Cost should be reasonable price only",
      "start": 128,
@@ -2222,33 +2258,28 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i4",
-     "text": "When exactly do you need the video finished before Pongal?"
+     "itemId": "i5",
+     "text": "What is your maximum budget for the video?"
     },
     {
      "id": "q2",
-     "itemId": "i5",
-     "text": "What is your maximum budget for this project?"
+     "itemId": "i6",
+     "text": "How many videos do you need, and how long should each be?"
     },
     {
      "id": "q3",
-     "itemId": "i6",
-     "text": "How long should the video be?"
+     "itemId": "i7",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q4",
-     "itemId": "i7",
-     "text": "Do you have a specific style or look in mind for the video?"
+     "itemId": "i8",
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q5",
-     "itemId": "i8",
-     "text": "What specific elements must be included for you to consider the video complete?"
-    },
-    {
-     "id": "q6",
      "itemId": "i9",
-     "text": "How many rounds of changes are you expecting to make?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -2258,7 +2289,7 @@
  {
   "id": "15-blog",
   "kind": "writing",
-  "seconds": 2.041,
+  "seconds": 1.511,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -2278,21 +2309,10 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i3",
-     "field": "features",
-     "label": "Word count",
-     "value": "≈800 words per post",
-     "status": "confirmed",
-     "quote": "around 800 words each",
-     "start": 65,
-     "end": 86,
-     "reason": "The client wrote this."
-    },
-    {
      "id": "i5",
      "field": "deadline",
      "label": "First post deadline",
-     "value": "first post due next Friday",
+     "value": "First post due next Friday",
      "status": "confirmed",
      "quote": "First one by next Friday",
      "start": 107,
@@ -2302,8 +2322,8 @@
     {
      "id": "i4",
      "field": "budget",
-     "label": "Rate per post",
-     "value": "1000 rupees per post",
+     "label": "Payment per post",
+     "value": "Rs. 1000 per post",
      "status": "confirmed",
      "quote": "Rs. 1000 per post",
      "start": 88,
@@ -2319,6 +2339,17 @@
      "quote": "4 blog posts",
      "start": 29,
      "end": 41,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "pages",
+     "label": "Word count",
+     "value": "≈800 words per post",
+     "status": "confirmed",
+     "quote": "around 800 words each",
+     "start": 65,
+     "end": 86,
      "reason": "The client wrote this."
     },
     {
@@ -2371,22 +2402,22 @@
     {
      "id": "q1",
      "itemId": "i6",
-     "text": "What specific topics or messages do you want included in the writing?"
+     "text": "Who will give the facts and source material?"
     },
     {
      "id": "q2",
      "itemId": "i7",
-     "text": "Do you have a preferred style or format for the final document?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q3",
      "itemId": "i8",
-     "text": "What specific criteria will you use to decide if the work is finished?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q4",
      "itemId": "i9",
-     "text": "How many rounds of changes are you expecting to request before approval?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -2396,7 +2427,7 @@
  {
   "id": "16-list",
   "kind": "list",
-  "seconds": 1.6,
+  "seconds": 1.106,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -2407,11 +2438,11 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website purpose",
-     "value": "salon website",
+     "label": "Purpose",
+     "value": "Website for a salon",
      "status": "confirmed",
-     "quote": "Project: salon website",
-     "start": 71,
+     "quote": "salon website",
+     "start": 80,
      "end": 93,
      "reason": "The client wrote this."
     },
@@ -2419,7 +2450,7 @@
      "id": "i2",
      "field": "features",
      "label": "Online booking",
-     "value": "online booking feature",
+     "value": "Online booking",
      "status": "confirmed",
      "quote": "online booking",
      "start": 16,
@@ -2430,7 +2461,7 @@
      "id": "i3",
      "field": "features",
      "label": "Admin login",
-     "value": "admin login feature",
+     "value": "Admin login",
      "status": "confirmed",
      "quote": "admin login",
      "start": 33,
@@ -2441,7 +2472,7 @@
      "id": "i4",
      "field": "features",
      "label": "SMS alerts",
-     "value": "SMS alerts feature",
+     "value": "SMS alerts",
      "status": "confirmed",
      "quote": "SMS alerts",
      "start": 47,
@@ -2452,7 +2483,7 @@
      "id": "i5",
      "field": "features",
      "label": "Google map",
-     "value": "Google map integration",
+     "value": "Google map",
      "status": "confirmed",
      "quote": "Google map",
      "start": 60,
@@ -2564,37 +2595,37 @@
     {
      "id": "q1",
      "itemId": "i6",
-     "text": "Do you need customers to be able to pay online through the website?"
+     "text": "Should customers pay online, or only place an order or booking?"
     },
     {
      "id": "q2",
      "itemId": "i7",
-     "text": "When do you need the website to be finished and live?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q3",
      "itemId": "i8",
-     "text": "What is your budget for building this website?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q4",
      "itemId": "i9",
-     "text": "Do you already have the text and images ready for the site?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
      "itemId": "i10",
-     "text": "How many different pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q6",
      "itemId": "i11",
-     "text": "Do you have a specific style or look in mind for the design?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q7",
      "itemId": "i12",
-     "text": "What specific features or results do you need to see to consider the job done?"
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [],
@@ -2604,7 +2635,7 @@
  {
   "id": "17-etc",
   "kind": "vague",
-  "seconds": 1.704,
+  "seconds": 1.952,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -2616,10 +2647,10 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website purpose",
-     "value": "school website",
+     "value": "School website",
      "status": "confirmed",
-     "quote": "school website",
-     "start": 10,
+     "quote": "We want a school website",
+     "start": 0,
      "end": 24,
      "reason": "The client wrote this."
     },
@@ -2627,7 +2658,7 @@
      "id": "i2",
      "field": "features",
      "label": "Notice board",
-     "value": "notice board",
+     "value": "Notice board",
      "status": "confirmed",
      "quote": "notice board",
      "start": 30,
@@ -2638,7 +2669,7 @@
      "id": "i3",
      "field": "features",
      "label": "Photo gallery",
-     "value": "photo gallery",
+     "value": "Photo gallery",
      "status": "confirmed",
      "quote": "photo gallery",
      "start": 44,
@@ -2660,7 +2691,7 @@
      "id": "i5",
      "field": "budget",
      "label": "Budget",
-     "value": "cheap",
+     "value": "Cheap",
      "status": "unclear",
      "quote": "Cheap",
      "start": 95,
@@ -2671,12 +2702,12 @@
      "id": "i4",
      "field": "design",
      "label": "Look",
-     "value": "attractive and simple",
+     "value": "Attractive and simple",
      "status": "unclear",
-     "quote": "attractive and simple",
-     "start": 72,
+     "quote": "Make it attractive and simple",
+     "start": 64,
      "end": 93,
-     "reason": "style description is subjective"
+     "reason": "“attractive” can mean different things to different people."
     },
     {
      "id": "i7",
@@ -2755,32 +2786,32 @@
     {
      "id": "q2",
      "itemId": "i7",
-     "text": "When do you need the website finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q3",
      "itemId": "i5",
-     "text": "What is your maximum budget for this project?"
+     "text": "What is your maximum budget for this website project?"
     },
     {
      "id": "q4",
      "itemId": "i8",
-     "text": "Do you already have the text and images ready?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
      "itemId": "i9",
-     "text": "How many pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q6",
      "itemId": "i4",
-     "text": "Can you share examples of attractive and simple designs you like?"
+     "text": "Can you share a link to a website you like?"
     },
     {
      "id": "q7",
      "itemId": "i10",
-     "text": "What specific results do you expect when the site is finished?"
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [],
@@ -2790,7 +2821,7 @@
  {
   "id": "18-typos",
   "kind": "spelling mistakes",
-  "seconds": 1.805,
+  "seconds": 1.494,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -2802,10 +2833,10 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website purpose",
-     "value": "website for mobile repair shop",
+     "value": "Website for mobile repair shop",
      "status": "confirmed",
-     "quote": "webiste for my moblie repair shop",
-     "start": 12,
+     "quote": "need webiste for my moblie repair shop",
+     "start": 7,
      "end": 45,
      "reason": "The client wrote this."
     },
@@ -2813,10 +2844,10 @@
      "id": "i2",
      "field": "features",
      "label": "Price list",
-     "value": "include price list",
+     "value": "Include price list",
      "status": "confirmed",
-     "quote": "price list",
-     "start": 58,
+     "quote": "shuld have price list",
+     "start": 47,
      "end": 68,
      "reason": "The client wrote this."
     },
@@ -2824,7 +2855,7 @@
      "id": "i3",
      "field": "features",
      "label": "Address",
-     "value": "display address",
+     "value": "Include address",
      "status": "confirmed",
      "quote": "my adress",
      "start": 73,
@@ -2846,7 +2877,7 @@
      "id": "i5",
      "field": "content",
      "label": "Logo",
-     "value": "logo will be provided",
+     "value": "Logo will be provided",
      "status": "confirmed",
      "quote": "logo i will giv",
      "start": 97,
@@ -2925,32 +2956,32 @@
     {
      "id": "q1",
      "itemId": "i6",
-     "text": "When do you need the website to be live?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
      "itemId": "i7",
-     "text": "How many pages do you want on the website?"
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q3",
      "itemId": "i8",
-     "text": "Do you have a specific style or look in mind for the design?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q4",
      "itemId": "i9",
-     "text": "What features or content must be included for you to consider the site finished?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q5",
      "itemId": "i10",
-     "text": "How many rounds of changes would you like to make before final approval?"
+     "text": "How many rounds of changes do you expect after the first version?"
     },
     {
      "id": "q6",
      "itemId": "i11",
-     "text": "Do you already have a domain name and hosting plan, or do you need help with that?"
+     "text": "Do you already have a domain name and hosting?"
     }
    ],
    "unused": [],
@@ -2960,7 +2991,7 @@
  {
   "id": "19-long-story",
   "kind": "hidden detail",
-  "seconds": 1.56,
+  "seconds": 1.631,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -2972,7 +3003,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website",
-     "value": "website",
+     "value": "Website",
      "status": "confirmed",
      "quote": "we also want a website",
      "start": 193,
@@ -2980,10 +3011,10 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i4",
      "field": "features",
-     "label": "Filters",
-     "value": "filter by wood type",
+     "label": "Wood type filter",
+     "value": "Filter by wood type",
      "status": "confirmed",
      "quote": "filters by wood type",
      "start": 272,
@@ -2991,21 +3022,32 @@
      "reason": "The client wrote this."
     },
     {
+     "id": "i2",
+     "field": "other",
+     "label": "Business origin",
+     "value": "Furniture shop started 1988",
+     "status": "confirmed",
+     "quote": "My father started our furniture shop in 1988",
+     "start": 14,
+     "end": 58,
+     "reason": "The client wrote this."
+    },
+    {
      "id": "i3",
      "field": "other",
      "label": "Product count",
-     "value": "about 60 products",
+     "value": "About 60 products",
      "status": "confirmed",
-     "quote": "around 60 products",
-     "start": 225,
+     "quote": "We have around 60 products",
+     "start": 217,
      "end": 243,
      "reason": "The client wrote this."
     },
     {
-     "id": "i4",
+     "id": "i5",
      "field": "other",
      "label": "Meeting availability",
-     "value": "can meet Saturdays",
+     "value": "Can meet any Saturday",
      "status": "confirmed",
      "quote": "We can visit your office any Saturday",
      "start": 294,
@@ -3013,7 +3055,7 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i5",
+     "id": "i6",
      "field": "deadline",
      "label": "Deadline",
      "value": "To be confirmed",
@@ -3024,7 +3066,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i6",
+     "id": "i7",
      "field": "budget",
      "label": "Budget",
      "value": "To be confirmed",
@@ -3035,7 +3077,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i8",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -3046,7 +3088,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i9",
      "field": "pages",
      "label": "Pages",
      "value": "To be confirmed",
@@ -3057,7 +3099,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i10",
      "field": "design",
      "label": "Design",
      "value": "To be confirmed",
@@ -3068,7 +3110,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i11",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -3079,7 +3121,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i11",
+     "id": "i12",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -3090,7 +3132,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i12",
+     "id": "i13",
      "field": "hosting",
      "label": "Hosting and domain",
      "value": "To be confirmed",
@@ -3105,46 +3147,41 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i5",
-     "text": "When do you need the website finished?"
+     "itemId": "i6",
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q2",
-     "itemId": "i6",
-     "text": "What is your budget for this project?"
+     "itemId": "i7",
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q3",
-     "itemId": "i7",
-     "text": "Do you have the text and images ready?"
+     "itemId": "i8",
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q4",
-     "itemId": "i8",
-     "text": "How many pages do you want on the site?"
+     "itemId": "i9",
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q5",
-     "itemId": "i9",
-     "text": "Do you have a style or look in mind?"
+     "itemId": "i10",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
-     "itemId": "i10",
-     "text": "What features must be working for you to be happy?"
+     "itemId": "i11",
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
-     "itemId": "i11",
-     "text": "How many changes do you expect before we finish?"
+     "itemId": "i12",
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [
-    {
-     "text": "My father started our furniture shop in 1988 and now I am managing it.",
-     "start": 14,
-     "end": 84
-    },
     {
      "text": "Last year our neighbour got a website and he is getting calls from Chennai also.",
      "start": 85,
@@ -3157,7 +3194,7 @@
  {
   "id": "20-revisions",
   "kind": "clear",
-  "seconds": 1.542,
+  "seconds": 2.138,
   "right": 7,
   "total": 7,
   "wrong": [],
@@ -3169,21 +3206,21 @@
      "id": "i1",
      "field": "purpose",
      "label": "Invitation design",
-     "value": "wedding invitation card design",
+     "value": "Wedding invitation card design",
      "status": "confirmed",
-     "quote": "Need a wedding invitation card design",
-     "start": 0,
+     "quote": "wedding invitation card design",
+     "start": 7,
      "end": 37,
      "reason": "The client wrote this."
     },
     {
      "id": "i6",
      "field": "deadline",
-     "label": "Delivery date",
+     "label": "Deadline",
      "value": "12 January",
      "status": "confirmed",
-     "quote": "Final print file (PDF) is needed by 12 January",
-     "start": 153,
+     "quote": "by 12 January",
+     "start": 186,
      "end": 199,
      "reason": "The client wrote this."
     },
@@ -3201,8 +3238,8 @@
     {
      "id": "i5",
      "field": "content",
-     "label": "Provided content",
-     "value": "client will provide names and details",
+     "label": "Content",
+     "value": "Client will provide names and details",
      "status": "confirmed",
      "quote": "We will give all the names and details by tomorrow",
      "start": 101,
@@ -3212,8 +3249,8 @@
     {
      "id": "i2",
      "field": "pages",
-     "label": "Page count & size",
-     "value": "one A5 page",
+     "label": "Pages",
+     "value": "One page A5",
      "status": "confirmed",
      "quote": "one page, in A5 size",
      "start": 39,
@@ -3223,8 +3260,8 @@
     {
      "id": "i3",
      "field": "design",
-     "label": "Colours",
-     "value": "maroon and gold colours",
+     "label": "Colors",
+     "value": "Maroon and gold",
      "status": "confirmed",
      "quote": "Maroon and gold",
      "start": 61,
@@ -3234,8 +3271,8 @@
     {
      "id": "i7",
      "field": "done",
-     "label": "Final deliverable",
-     "value": "PDF print file",
+     "label": "Deliverable",
+     "value": "PDF file",
      "status": "confirmed",
      "quote": "Final print file (PDF)",
      "start": 153,
@@ -3245,8 +3282,8 @@
     {
      "id": "i4",
      "field": "revisions",
-     "label": "Revision rounds",
-     "value": "2 revision rounds",
+     "label": "Revisions",
+     "value": "2 rounds",
      "status": "confirmed",
      "quote": "Two rounds of changes",
      "start": 78,
@@ -3263,7 +3300,7 @@
  {
   "id": "21-maybe",
   "kind": "unsure client",
-  "seconds": 1.654,
+  "seconds": 1.59,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -3275,45 +3312,45 @@
      "id": "i1",
      "field": "purpose",
      "label": "App purpose",
-     "value": "app for apartment association",
+     "value": "App for apartment association",
      "status": "confirmed",
-     "quote": "app for our apartment association",
-     "start": 25,
+     "quote": "an app for our apartment association",
+     "start": 22,
      "end": 58,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i4",
-     "field": "other",
-     "label": "Number of flats",
-     "value": "about 200 flats",
-     "status": "confirmed",
-     "quote": "Around 200 flats",
-     "start": 113,
-     "end": 129,
      "reason": "The client wrote this."
     },
     {
      "id": "i2",
      "field": "features",
      "label": "Visitor entry",
-     "value": "visitor entry feature",
+     "value": "Visitor entry",
      "status": "unclear",
-     "quote": "Maybe visitor entry",
-     "start": 60,
+     "quote": "visitor entry",
+     "start": 66,
      "end": 79,
-     "reason": "client is not sure if this feature is needed"
+     "reason": "client is not sure if this feature is required"
     },
     {
      "id": "i3",
      "field": "features",
      "label": "Complaints",
-     "value": "complaints feature",
+     "value": "Complaints",
      "status": "unclear",
-     "quote": "maybe complaints",
-     "start": 81,
+     "quote": "complaints",
+     "start": 87,
      "end": 97,
-     "reason": "client is not sure if this feature is needed"
+     "reason": "client is not sure if this feature is required"
+    },
+    {
+     "id": "i4",
+     "field": "other",
+     "label": "Number of flats",
+     "value": "“Around 200 flats”",
+     "status": "unclear",
+     "quote": "Around 200 flats",
+     "start": 113,
+     "end": 129,
+     "reason": "The client’s words do not clearly say this. Please check."
     },
     {
      "id": "i5",
@@ -3398,37 +3435,37 @@
     {
      "id": "q1",
      "itemId": "i2",
-     "text": "Could you tell me more about what you mean by maybe visitor entry?"
+     "text": "Do you need a visitor entry feature?"
     },
     {
      "id": "q2",
      "itemId": "i5",
-     "text": "When would you like the project to be finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q3",
      "itemId": "i6",
-     "text": "What is your budget for this project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q4",
      "itemId": "i7",
-     "text": "What content do you want included in the app?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
      "itemId": "i8",
-     "text": "Do you have a specific design style in mind?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
      "itemId": "i9",
-     "text": "What features must be working for you to consider it done?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
      "itemId": "i10",
-     "text": "How many rounds of changes do you expect to need?"
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -3438,7 +3475,7 @@
  {
   "id": "22-reference-link",
   "kind": "reference",
-  "seconds": 1.928,
+  "seconds": 1.651,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -3450,48 +3487,59 @@
      "id": "i1",
      "field": "purpose",
      "label": "Shop website",
-     "value": "shop website",
+     "value": "Shop website",
      "status": "confirmed",
-     "quote": "I want a shop website same as www.example.com but in green.",
-     "start": 0,
-     "end": 59,
+     "quote": "shop website",
+     "start": 9,
+     "end": 21,
      "reason": "The client wrote this."
     },
     {
-     "id": "i4",
+     "id": "i5",
      "field": "payment",
      "label": "Payment method",
      "value": "UPI",
      "status": "confirmed",
-     "quote": "Customers pay by UPI.",
-     "start": 86,
-     "end": 107,
+     "quote": "pay by UPI",
+     "start": 96,
+     "end": 106,
      "reason": "The client wrote this."
     },
     {
      "id": "i3",
+     "field": "design",
+     "label": "Colour scheme",
+     "value": "Green",
+     "status": "confirmed",
+     "quote": "in green",
+     "start": 50,
+     "end": 58,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
      "field": "other",
      "label": "Products",
      "value": "15 types of pickles",
      "status": "confirmed",
-     "quote": "Sell 15 types of pickles.",
-     "start": 60,
-     "end": 85,
+     "quote": "15 types of pickles",
+     "start": 65,
+     "end": 84,
      "reason": "The client wrote this."
     },
     {
      "id": "i2",
      "field": "design",
-     "label": "Color and style",
-     "value": "same as www.example.com, green color",
+     "label": "Example site",
+     "value": "Same as www.example.com",
      "status": "unclear",
-     "quote": "same as www.example.com but in green.",
+     "quote": "same as www.example.com",
      "start": 22,
-     "end": 59,
-     "reason": "needs reference to the existing site for exact design"
+     "end": 45,
+     "reason": "needs clarification on which elements to copy"
     },
     {
-     "id": "i5",
+     "id": "i6",
      "field": "features",
      "label": "Features",
      "value": "To be confirmed",
@@ -3502,7 +3550,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i6",
+     "id": "i7",
      "field": "deadline",
      "label": "Deadline",
      "value": "To be confirmed",
@@ -3513,7 +3561,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i8",
      "field": "budget",
      "label": "Budget",
      "value": "To be confirmed",
@@ -3524,7 +3572,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i9",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -3535,7 +3583,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i10",
      "field": "pages",
      "label": "Pages",
      "value": "To be confirmed",
@@ -3546,7 +3594,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i11",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -3557,7 +3605,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i11",
+     "id": "i12",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -3568,7 +3616,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i12",
+     "id": "i13",
      "field": "hosting",
      "label": "Hosting and domain",
      "value": "To be confirmed",
@@ -3583,38 +3631,38 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i5",
-     "text": "What specific features do you want on the website?"
+     "itemId": "i6",
+     "text": "What should visitors be able to do on it?"
     },
     {
      "id": "q2",
-     "itemId": "i6",
-     "text": "When do you need the website finished?"
+     "itemId": "i7",
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q3",
-     "itemId": "i7",
-     "text": "What is your budget for this project?"
+     "itemId": "i8",
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q4",
-     "itemId": "i8",
-     "text": "Do you have the text and images ready for the site?"
+     "itemId": "i9",
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
-     "itemId": "i9",
-     "text": "How many pages do you want on the website?"
+     "itemId": "i10",
+     "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q6",
      "itemId": "i2",
-     "text": "Do you want the green style to look exactly like www.example.com?"
+     "text": "Which specific parts of www.example.com do you want to copy?"
     },
     {
      "id": "q7",
-     "itemId": "i10",
-     "text": "What should be finished for you to consider the job done?"
+     "itemId": "i11",
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [],
@@ -3624,7 +3672,7 @@
  {
   "id": "23-soon-with-date",
   "kind": "vague plus real date",
-  "seconds": 1.87,
+  "seconds": 1.77,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -3636,11 +3684,11 @@
      "id": "i1",
      "field": "purpose",
      "label": "Visiting card design",
-     "value": "visiting card design",
+     "value": "Visiting card design",
      "status": "confirmed",
-     "quote": "Need a visiting card design soon",
+     "quote": "Need a visiting card design",
      "start": 0,
-     "end": 32,
+     "end": 27,
      "reason": "The client wrote this."
     },
     {
@@ -3657,23 +3705,23 @@
     {
      "id": "i3",
      "field": "design",
-     "label": "Style",
-     "value": "professional style",
+     "label": "Design style",
+     "value": "Professional",
      "status": "unclear",
-     "quote": "Something professional",
+     "quote": "Something professional.",
      "start": 62,
-     "end": 84,
-     "reason": "What counts as professional is not defined"
+     "end": 85,
+     "reason": "“professional” can mean different things to different people."
     },
     {
      "id": "i4",
      "field": "other",
      "label": "Print quantity",
-     "value": "“500 copies will be printed by us”",
+     "value": "“500 copies will be printed by us.”",
      "status": "unclear",
-     "quote": "500 copies will be printed by us",
+     "quote": "500 copies will be printed by us.",
      "start": 86,
-     "end": 118,
+     "end": 119,
      "reason": "The client’s words do not clearly say this. Please check."
     },
     {
@@ -3737,37 +3785,37 @@
     {
      "id": "q1",
      "itemId": "i5",
-     "text": "What is your total budget for this design project?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q2",
      "itemId": "i6",
-     "text": "What specific text or images should be included in the design?"
+     "text": "What exact text, logo or pictures should it include?"
     },
     {
      "id": "q3",
      "itemId": "i7",
-     "text": "How many items do you need, and what size should they be?"
+     "text": "How many designs do you need, and in which sizes?"
     },
     {
      "id": "q4",
      "itemId": "i3",
-     "text": "Could you share an example of the professional style you prefer?"
+     "text": "What specific look do you want for the professional design?"
     },
     {
      "id": "q5",
      "itemId": "i8",
-     "text": "What final files or formats do you need to consider the job done?"
+     "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q6",
      "itemId": "i9",
-     "text": "How many rounds of changes are you expecting to make?"
+     "text": "How many rounds of changes do you expect after the first version?"
     },
     {
      "id": "q7",
      "itemId": "i4",
-     "text": "Do you need us to handle the printing for those 500 copies?"
+     "text": "Do you need us to print the 500 copies for you?"
     }
    ],
    "unused": [],
@@ -3777,7 +3825,7 @@
  {
   "id": "24-hosting",
   "kind": "clear",
-  "seconds": 1.662,
+  "seconds": 1.374,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -3789,7 +3837,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website redesign",
-     "value": "website redesign",
+     "value": "Redesign website",
      "status": "confirmed",
      "quote": "Move our company website to a new design.",
      "start": 0,
@@ -3797,40 +3845,51 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i2",
+     "id": "i4",
      "field": "pages",
      "label": "Number of pages",
      "value": "12 pages",
      "status": "confirmed",
-     "quote": "Keep all 12 pages.",
+     "quote": "Keep all 12 pages",
      "start": 94,
-     "end": 112,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i4",
-     "field": "done",
-     "label": "Completion criteria",
-     "value": "old links remain functional",
-     "status": "confirmed",
-     "quote": "Work is finished when all old links still open.",
-     "start": 113,
-     "end": 160,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i3",
-     "field": "hosting",
-     "label": "Hosting provider",
-     "value": "Hostinger, domain already owned",
-     "status": "confirmed",
-     "quote": "We use Hostinger and the domain is already with us.",
-     "start": 42,
-     "end": 93,
+     "end": 111,
      "reason": "The client wrote this."
     },
     {
      "id": "i5",
+     "field": "done",
+     "label": "Completion criteria",
+     "value": "Old links remain functional",
+     "status": "confirmed",
+     "quote": "Work is finished when all old links still open",
+     "start": 113,
+     "end": 159,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "hosting",
+     "label": "Hosting provider",
+     "value": "Hostinger",
+     "status": "confirmed",
+     "quote": "We use Hostinger",
+     "start": 42,
+     "end": 58,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "other",
+     "label": "Domain ownership",
+     "value": "Domain owned",
+     "status": "confirmed",
+     "quote": "the domain is already with us",
+     "start": 63,
+     "end": 92,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i6",
      "field": "features",
      "label": "Features",
      "value": "To be confirmed",
@@ -3841,7 +3900,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i6",
+     "id": "i7",
      "field": "deadline",
      "label": "Deadline",
      "value": "To be confirmed",
@@ -3852,7 +3911,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i8",
      "field": "budget",
      "label": "Budget",
      "value": "To be confirmed",
@@ -3863,7 +3922,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i9",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -3874,7 +3933,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i10",
      "field": "design",
      "label": "Design",
      "value": "To be confirmed",
@@ -3885,7 +3944,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i11",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -3900,33 +3959,33 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i5",
-     "text": "What specific features do you want on your website?"
+     "itemId": "i6",
+     "text": "What should visitors be able to do on it?"
     },
     {
      "id": "q2",
-     "itemId": "i6",
-     "text": "When do you need the website finished?"
+     "itemId": "i7",
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q3",
-     "itemId": "i7",
-     "text": "What is your budget for this project?"
+     "itemId": "i8",
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q4",
-     "itemId": "i8",
-     "text": "Do you have the text and images ready for the site?"
+     "itemId": "i9",
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q5",
-     "itemId": "i9",
-     "text": "Do you have a specific design style in mind?"
+     "itemId": "i10",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
-     "itemId": "i10",
-     "text": "How many rounds of changes do you expect to make?"
+     "itemId": "i11",
+     "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
    "unused": [],
@@ -3936,7 +3995,7 @@
  {
   "id": "25-not-work",
   "kind": "not a request",
-  "seconds": 0.821,
+  "seconds": 0.468,
   "right": 3,
   "total": 3,
   "wrong": [],
@@ -4038,37 +4097,37 @@
     {
      "id": "q1",
      "itemId": "i1",
-     "text": "What is the main purpose of this project for you?"
+     "text": "What would you like us to make, and what should it help you do?"
     },
     {
      "id": "q2",
      "itemId": "i2",
-     "text": "What specific features do you want included in the final result?"
+     "text": "What must the finished work include?"
     },
     {
      "id": "q3",
      "itemId": "i3",
-     "text": "When do you need the project to be finished?"
+     "text": "By which date do you need it ready?"
     },
     {
      "id": "q4",
      "itemId": "i4",
-     "text": "What is your budget range for this work?"
+     "text": "What budget range do you have in mind?"
     },
     {
      "id": "q5",
      "itemId": "i5",
-     "text": "Do you already have the text or images ready to use?"
+     "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q6",
      "itemId": "i6",
-     "text": "Do you have a specific style or look in mind for the design?"
+     "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q7",
      "itemId": "i7",
-     "text": "What specific results do you expect to see when the work is complete?"
+     "text": "What must be working or delivered for you to call this finished?"
     }
    ],
    "unused": [

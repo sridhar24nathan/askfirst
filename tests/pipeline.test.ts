@@ -51,7 +51,7 @@ describe('makeBrief', () => {
     const b = await makeBrief(fake([raw('features', 'We sell cakes')], { check: async () => ({ results: [] }) }), 'We sell cakes.')
     expect(b.items[0]!.status).toBe('unclear')
   })
-  it('sends only the quote and the claim to the meaning check', async () => {
+  it('sends only the quote, its sentence and the claim to the meaning check', async () => {
     let sent: unknown
     await makeBrief(fake([raw('features', 'contact form')], { check: async c => { sent = c; return { results: [] } } }), 'Secret plan. Add a contact form.')
     expect(JSON.stringify(sent)).not.toContain('Secret')
@@ -70,6 +70,23 @@ describe('makeBrief', () => {
     const b = await makeBrief(fake([raw('budget', 'budget of 1 lakh', '1 lakh')]), t)
     expect(b.items.find(i => i.field === 'budget')?.status).toBe('unclear')
   })
+  it('marks a budget that can still change as Unclear', async () => {
+    const b = await makeBrief(fake([raw('budget', '$20 per short')], {}, 'video'), 'I pay $20 per short, but we can talk about it.')
+    expect(b.items[0]).toMatchObject({ field: 'budget', status: 'unclear', reason: 'The client says this can still change.' })
+  })
+  it('asks the AI only about unclear lines, and shows a repeated vague word once', async () => {
+    let asked: { clientWords: string }[] = []
+    const b = await makeBrief(fake([raw('purpose', 'website')], { ask: async p => { asked = p; return { questions: [] } } }), 'A nice website. It must look nice.')
+    expect(asked.map(a => a.clientWords)).toEqual(['nice'])
+    expect(b.questions.length).toBe(7)
+  })
+  it('corrects topics the AI often files wrongly', async () => {
+    const field = async (q: string, type: 'video' | 'app' | 'website', clear = true) => (await makeBrief(fake([raw('other', q, q, clear)], {}, type), q + '.')).items.find(i => i.quote)!.field
+    expect(await field('2 shorts per week', 'video')).toBe('pages')
+    expect(await field('android app', 'app')).toBe('hosting')
+    expect(await field('Something professional', 'website', false)).toBe('design')
+    expect(await field('60 products', 'website')).toBe('other')
+  })
   it('files a rate for writing under budget, not online payment', async () => {
     const b = await makeBrief(fake([raw('payment', 'Rs. 1000 per post')], {}, 'writing'), 'Rs. 1000 per post.')
     expect(b.items[0]).toMatchObject({ field: 'budget', status: 'confirmed' })
@@ -78,6 +95,7 @@ describe('makeBrief', () => {
     const status = async (x: string, y: string) => (await makeBrief(fake([raw('pages', x), raw('pages', y)]), `We need ${x}. Also ${y}.`)).items.filter(i => i.field === 'pages').map(i => i.status)
     expect(await status('4 pages', '8 pages')).toEqual(['unclear', 'unclear'])
     expect(await status('a home page', 'a contact page')).toEqual(['confirmed', 'confirmed'])
+    expect(await status('4 blog posts', '800 words each')).toEqual(['confirmed', 'confirmed'])
   })
   it('drops several vague words from the start of a quote', async () => {
     const b = await makeBrief(fake([raw('purpose', 'clean and elegant website for albums')]), 'I want a clean and elegant website for albums.')

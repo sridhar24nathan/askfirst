@@ -188,7 +188,7 @@ function BriefView({ draft, change }: { draft: Draft; change: (b: Brief) => void
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-[1fr_1.45fr_1fr]">
         <div className="grid gap-4 xl:sticky xl:top-4">
-          <section className={card}><h2 className={h2}>Client&rsquo;s message</h2><div className="mt-2"><Message brief={brief} active={active} onPick={id => pick(id, true)} /></div></section>
+          <section className={card}><h2 className={h2}>Client&rsquo;s message</h2><div className="mt-2"><Message brief={brief} active={active} onPick={id => pick(id, true)} /></div><p className="mt-2 text-sm text-soft">Text without a colour was not used in the brief.</p></section>
           {brief.unused.length > 0 && <section className={`${card} border-2 border-pen`}>
             <h2 className={h2}>Not used: please check</h2>
             <p className="text-sm text-soft">No line uses these sentences. Add any that matter.</p>

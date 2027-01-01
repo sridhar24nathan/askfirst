@@ -2,7 +2,7 @@ import { MAX_QUESTIONS, type Brief, type Field, type Item, type ProjectType, typ
 import type { AI, ExtractionResult } from './ai.ts'
 import { describe, fieldRank, findGaps, plainQuestion } from './decisions.ts'
 import { findQuote, findUnused, splitSentences } from './text.ts'
-import { findVague, isConcrete, isOrderToAI, withoutVague } from './vague.ts'
+import { findVague, isConcrete, isOpen, isOrderToAI, withoutVague } from './vague.ts'
 
 /** Fields with one answer. Two different answers mean we must ask. */
 const ONE_ANSWER: Field[] = ['budget', 'deadline', 'pages']
@@ -11,6 +11,30 @@ const tidy = (s: string, max: number) => s.replace(/\s+/g, ' ').trim().slice(0, 
 
 /** Starts a line with a capital, but leaves names such as "iPhone" alone. */
 const capital = (s: string) => /^\p{Ll}+(?![\p{L}])/u.test(s) ? s[0]!.toUpperCase() + s.slice(1) : s
+
+const PIECES = /\b\d+\s+(?:[a-z]+\s+)?(?:shorts?|videos?|reels?|clips?|posts?|articles?|posters?|logos?|banners?|designs?|cards?|flyers?|words?)\b/i
+const PLATFORM = /\b(?:android|iphone|ios|play store|app store)\b/i
+
+/** "4 pages" and "8 pages" disagree. "4 posts" and "800 words", or two page names, do not. */
+function countsClash(quotes: string[]) {
+  const seen = new Map<string, string>()
+  for (const q of quotes) for (const m of q.toLowerCase().matchAll(/(\d+)\s+(?:[a-z]+\s+)?(pages?|shorts?|videos?|reels?|clips?|posts?|articles?|posters?|logos?|banners?|designs?|cards?|flyers?|words?)\b/g)) {
+    const unit = m[2]!.replace(/s$/, '')
+    if (seen.has(unit) && seen.get(unit) !== m[1]) return true
+    seen.set(unit, m[1]!)
+  }
+  return false
+}
+
+/** The AI often finds the right detail but files it under the wrong topic. These cases are safe to correct. */
+function rightField(field: Field, quote: string, type: ProjectType): Field {
+  const loose = field === 'features' || field === 'other'
+  // A logo or an article has no online payment of its own, so money in the message is the budget.
+  if (field === 'payment' && ['design', 'video', 'writing'].includes(type)) return 'budget'
+  if (loose && ['design', 'video', 'writing'].includes(type) && PIECES.test(quote)) return 'pages'
+  if (loose && type === 'app' && PLATFORM.test(quote)) return 'hosting'
+  return field
+}
 
 /** Gate 1 (do the words exist?) and gate 3 (are the words vague?). */
 function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
@@ -46,17 +70,21 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
         reason = vague[0]!.reason
       }
     }
+    // "Something professional" is about style, even if the AI filed it under features.
+    const field = status === 'unclear' && (r.field === 'features' || r.field === 'other') && vague[0] ? vague[0].field : r.field
     if (orders.some(o => start < o.end && end > o.start)) {
       status = 'unclear'
       reason = 'This sentence reads like an order to an AI, not a detail from the client.'
     }
-    if (items.some(i => i.start === start && i.end === end && i.field === r.field)) continue
-    items.push({ id: '', field: r.field, label: capital(label), value: capital(shown), status, quote, start, end, reason })
+    if (items.some(i => i.start === start && i.end === end && i.field === field)) continue
+    items.push({ id: '', field, label: capital(label), value: capital(shown), status, quote, start, end, reason })
   }
 
   // Every vague word in the message gets a line, even if the AI skipped it.
   for (const hit of findVague(message)) {
-    const covered = items.some(i => i.status === 'unclear' && i.start! < hit.end && i.end! > hit.start)
+    const covered = items.some(i => i.status === 'unclear' && (
+      (i.start! < hit.end && i.end! > hit.start) ||
+      (i.field === hit.field && i.quote.toLowerCase().includes(hit.word.toLowerCase())))) // the same word twice needs one line
     const answered = (hit.field === 'deadline' || hit.field === 'budget' || hit.field === 'pages') &&
       items.some(i => i.field === hit.field && i.status === 'confirmed')
     if (covered || answered) continue
@@ -66,12 +94,19 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
     })
   }
 
+  const open = splitSentences(message).filter(s => isOpen(s.text))
+  for (const i of items) {
+    if ((i.field !== 'budget' && i.field !== 'deadline') || i.status !== 'confirmed') continue
+    if (!open.some(s => s.start < i.end! && s.end > i.start!)) continue
+    i.status = 'unclear'
+    i.reason = 'The client says this can still change.'
+  }
+
   for (const field of ONE_ANSWER) {
     const same = items.filter(i => i.field === field && i.status === 'confirmed')
-    // "Home page" and "Contact page" do not disagree. "4 pages" and "8 pages" do.
-    const words = field === 'pages' ? /\p{N}+/gu : /[\p{L}\p{N}]+/gu
-    const numbers = new Set(same.map(i => (i.quote.toLowerCase().match(words) ?? []).join(' ')).filter(Boolean))
-    if (numbers.size > 1) for (const i of same) {
+    const clash = field === 'pages' ? countsClash(same.map(i => i.quote))
+      : new Set(same.map(i => (i.quote.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' '))).size > 1
+    if (clash) for (const i of same) {
       i.status = 'unclear'
       i.reason = 'The message gives more than one answer for this.'
     }
@@ -79,11 +114,15 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
   return { items, rejected }
 }
 
-/** Gate 2 (do the words say this?). The second AI sees only each quote and claim. */
-async function applyMeaningCheck(ai: AI, items: Item[]) {
+/** Gate 2 (do the words say this?). The second AI sees each claim with its quote and the sentence around it, and nothing else. */
+async function applyMeaningCheck(ai: AI, message: string, items: Item[]) {
+  const sentences = splitSentences(message)
   const toCheck = items.filter(i => i.status === 'confirmed')
   if (!toCheck.length) return
-  const { results } = await ai.check(toCheck.map(i => ({ id: i.id, quote: i.quote, claim: `${i.label}: ${i.value}` })))
+  const { results } = await ai.check(toCheck.map(i => ({
+    id: i.id, quote: i.quote,
+    sentence: sentences.filter(s => s.start < i.end! && s.end > i.start!).map(s => s.text).join(' '),
+    claim: `${i.label}: ${i.value}` })))
   for (const item of toCheck) {
     const r = results.find(x => x.id === item.id)
     if (r?.verdict === 'says_this') continue
@@ -106,10 +145,12 @@ async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise
   const chosen = [...firstOfTopic, ...open.filter(i => !firstOfTopic.includes(i))].slice(0, MAX_QUESTIONS)
     .sort((a, b) => open.indexOf(a) - open.indexOf(b))
   if (!chosen.length) return []
+  // Missing topics get a fixed question. Only unclear ones need the client's words worked in by the AI.
+  const unclear = chosen.filter(i => i.status === 'unclear')
   let written: { id: string; question: string }[] = []
   try {
-    written = (await ai.ask(chosen.map(i => ({
-      id: i.id, topic: i.label, state: i.status === 'missing' ? 'not mentioned' : 'mentioned but unclear', clientWords: i.quote,
+    if (unclear.length) written = (await ai.ask(unclear.map(i => ({
+      id: i.id, topic: i.label, whyUnclear: i.reason, clientWords: i.quote,
     })), type)).questions
   } catch {
     // The plain questions below are good enough, so a busy AI here does not stop the brief.
@@ -124,11 +165,10 @@ async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise
 export async function makeBrief(ai: AI, message: string): Promise<Brief> {
   const extracted = await ai.extract(message)
   const type = extracted.projectType
-  // A logo or an article has no online payment of its own, so money in the message is the budget.
-  const raw = extracted.items.map(i => i.field === 'payment' && ['design', 'video', 'writing'].includes(type) ? { ...i, field: 'budget' as const } : i)
+  const raw = extracted.items.map(i => ({ ...i, field: rightField(i.field, i.quote, type) }))
   const { items, rejected } = applyCodeChecks(message, raw)
   items.forEach((i, n) => { i.id = `i${n + 1}` })
-  await applyMeaningCheck(ai, items)
+  await applyMeaningCheck(ai, message, items)
 
   for (const field of findGaps(type, message, items)) {
     items.push({

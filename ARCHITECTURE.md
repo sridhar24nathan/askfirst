@@ -27,7 +27,7 @@ Browser (React)                      Server (Express)                    Groq
 ## Choices and reasons
 
 - **Code has the last word on facts.** An AI can invent a detail, but it cannot make a quote appear in the message.
-- **The meaning check sees only the quote and the claim.** With the whole message it could excuse a stretched claim.
+- **The meaning check sees only the quote, its sentence and the claim.** With the whole message it could excuse a stretched claim.
 - **Doubt always moves a line down**, from Confirmed to Unclear. Nothing moves up without a person.
 - **If extraction or the meaning check fails, there is no brief.** A half-checked brief could look finished. If only question writing fails, fixed plain questions are used.
 - **Each job starts on a different model.** Free limits are counted per model. If one is busy, the next is tried.

@@ -12,7 +12,7 @@ export const DECISIONS: Decision[] = [
   { field: 'payment', label: 'Online payment', ask: 'Should customers pay online, or only place an order or booking?', only: ['website', 'app'] },
   { field: 'deadline', label: 'Deadline', ask: 'By which date do you need it ready?' },
   { field: 'budget', label: 'Budget', ask: 'What budget range do you have in mind?' },
-  { field: 'content', label: 'Content', ask: 'Who will give the text, photos and logo?', byType: { video: { ask: 'Who will give the script, clips and music?' }, writing: { ask: 'Who will give the facts and source material?' } } },
+  { field: 'content', label: 'Content', ask: 'Who will give the text, photos and logo?', byType: { video: { ask: 'Who will give the script, clips and music?' }, writing: { ask: 'Who will give the facts and source material?' }, design: { ask: 'What exact text, logo or pictures should it include?' } } },
   { field: 'pages', label: 'Pages', ask: 'How many pages do you need, and which ones?', only: ['website', 'design', 'video', 'writing'], byType: { design: { label: 'Amount and sizes', ask: 'How many designs do you need, and in which sizes?' }, video: { label: 'Amount and length', ask: 'How many videos do you need, and how long should each be?' }, writing: { label: 'Amount and length', ask: 'How many pieces do you need, and how long should each be?' } } },
   { field: 'design', label: 'Design', ask: 'Can you share one or two examples you like, and say what you like in them?' },
   { field: 'done', label: 'What counts as done', ask: 'What must be working or delivered for you to call this finished?' },
