@@ -20,6 +20,10 @@ const REFERENCE = /(?<![\p{L}\p{N}])(?:(?:something|just|exactly|looks?|more) li
 /** “not looking for professional” must never be read as “professional”, so the “not” stays with the word. */
 const NEGATION = /(?<![\p{L}\p{N}])(?:not|no|nothing|never|without|\p{L}+n['’]t)(?:\s+[\p{L}'’]+){0,4}\s+$/iu
 
+/** Words showing that a date is about the work, not about something else such as a shop opening. */
+export const isDueDate = (sentence: string) =>
+  /\b(?:by|before|befor|within|until|till|latest|last date|deadline|due|need\w*|want\w*|required?|ready|finish\w*|finsh|complet\w*|deliver\w*|submit\w*|go(?:es)? live|be live|launch\w*)\b/i.test(sentence)
+
 /** The client says the price or date can still move. */
 export const isOpen = (sentence: string) =>
   /\b(?:negotiable|flexible|can (?:talk|discuss|change|adjust)|could (?:talk|discuss|change|adjust)|open to (?:discuss|offers|suggestions)\w*|(?:can|could|may|might) go (?:up|upward|upwards|higher|lower|down))\b/i.test(sentence)

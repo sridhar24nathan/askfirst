@@ -2,7 +2,7 @@ import { MAX_QUESTIONS, type Brief, type Field, type Item, type ProjectType, typ
 import type { AI, ExtractionResult } from './ai.ts'
 import { describe, fieldRank, findGaps, plainQuestion } from './decisions.ts'
 import { findQuote, findUnused, splitSentences } from './text.ts'
-import { findVague, isConcrete, isOpen, isOrderToAI, withoutVague } from './vague.ts'
+import { findVague, isConcrete, isDueDate, isOpen, isOrderToAI, withoutVague } from './vague.ts'
 
 /** Fields with one answer. Two different answers mean we must ask. */
 const ONE_ANSWER: Field[] = ['budget', 'deadline', 'pages']
@@ -97,7 +97,14 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
     })
   }
 
-  const open = splitSentences(message).filter(s => isOpen(s.text))
+  const sentences = splitSentences(message)
+  const around = (i: Item) => sentences.filter(s => s.start < i.end! && s.end > i.start!).map(s => s.text).join(' ')
+  for (const i of items) {
+    if (i.field !== 'deadline' || i.status !== 'confirmed' || isDueDate(around(i))) continue
+    i.status = 'unclear'
+    i.reason = 'This date may be about something else, not when the work is needed.'
+  }
+  const open = sentences.filter(s => isOpen(s.text))
   for (const i of items) {
     if ((i.field !== 'budget' && i.field !== 'deadline') || i.status !== 'confirmed') continue
     if (!open.some(s => s.start < i.end! && s.end > i.start!)) continue

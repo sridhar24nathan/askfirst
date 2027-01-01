@@ -91,6 +91,12 @@ describe('makeBrief', () => {
     const b = await makeBrief(fake([raw('other', 'Iron Lane', 'Gym name', true, 'Gym name')]), 'My gym is called Iron Lane.')
     expect(b.items.find(i => i.quote)!.value).toBe('Iron Lane')
   })
+  it('does not confirm a date that is about something else', async () => {
+    const status = async (m: string, q: string) => (await makeBrief(fake([raw('deadline', q)]), m)).items.find(i => i.quote === q)!.status
+    expect(await status('I am opening a gym in March. I need a logo.', 'in March')).toBe('unclear')
+    expect(await status('I need the logo in March.', 'in March')).toBe('confirmed')
+    expect(await status('First one by next Friday.', 'by next Friday')).toBe('confirmed')
+  })
   it('files a rate for writing under budget, not online payment', async () => {
     const b = await makeBrief(fake([raw('payment', 'Rs. 1000 per post')], {}, 'writing'), 'Rs. 1000 per post.')
     expect(b.items[0]).toMatchObject({ field: 'budget', status: 'confirmed' })
