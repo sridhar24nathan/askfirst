@@ -1,0 +1,55 @@
+import { useState } from 'react'
+import type { Status } from '../../shared/types.ts'
+import { MAX_DRAFTS, searchDrafts, type Draft } from './drafts.ts'
+
+const when = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+const LOOK: [Status, string, string][] = [
+  ['confirmed', 'Confirmed', 'bg-lime'],
+  ['unclear', 'Unclear', 'bg-orange'],
+  ['missing', 'Missing', 'border border-dashed border-[#d6336c] text-pink'],
+]
+
+interface Props { drafts: Draft[]; onOpen: (id: string) => void; onDelete: (d: Draft) => void; onDeleteAll: () => void; onNew: () => void }
+
+export function History({ drafts, onOpen, onDelete, onDeleteAll, onNew }: Props) {
+  const [query, setQuery] = useState('')
+  const found = searchDrafts(drafts, query)
+  return (
+    <section className="mx-auto max-w-4xl">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold sm:text-3xl">History</h1>
+          <p className="text-soft">Your past briefs, saved in this browser only. Clearing your browser data removes them. The newest {MAX_DRAFTS} are kept.</p>
+        </div>
+        {drafts.length > 0 && <button onClick={onDeleteAll} className="rounded-lg border border-[#d6336c] bg-white px-4 py-2 font-bold text-pink hover:bg-[#fff0f5]">Delete all</button>}
+      </div>
+
+      {drafts.length === 0
+        ? <div className="mt-6 rounded-xl border border-line bg-white p-8 text-center">
+            <p className="text-lg font-bold">No briefs yet</p>
+            <p className="mt-1 text-soft">Every brief you make will appear here.</p>
+            <button onClick={onNew} className="mt-4 rounded-lg bg-pen px-5 py-2.5 font-bold text-white hover:bg-[#0f37ab]">Make your first brief</button>
+          </div>
+        : <>
+            <label className="mt-5 block font-semibold">Search your briefs
+              <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Example: bakery, logo, Rs. 4000"
+                className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 font-normal placeholder:text-[#6b7b98]" />
+            </label>
+            <p role="status" className="mt-2 text-sm text-soft">{query.trim() ? `${found.length} of ${drafts.length} found` : `${drafts.length} ${drafts.length === 1 ? 'brief' : 'briefs'}`}</p>
+            <ul className="mt-2 grid gap-3">{found.map(d => (
+              <li key={d.id} className="flex items-start gap-2 rounded-xl border border-line bg-white p-4">
+                <button onClick={() => onOpen(d.id)} className="group min-w-0 flex-1 text-left">
+                  <span className="block text-lg font-bold text-pen group-hover:underline">{d.title}</span>
+                  <span className="block text-sm text-soft">{when.format(d.at)}</span>
+                  <span className="mt-1 line-clamp-2 break-words">{d.brief.message}</span>
+                  <span className="mt-2 flex flex-wrap gap-2 text-sm font-bold">{LOOK.map(([s, name, look]) =>
+                    <span key={s} className={`rounded px-2 py-0.5 ${look}`}>{d.brief.items.filter(i => i.status === s).length} {name}</span>)}</span>
+                </button>
+                <button onClick={() => onDelete(d)} aria-label={`Delete ${d.title}`} title="Delete" className="size-10 shrink-0 rounded-md text-xl text-soft hover:bg-paper hover:text-pink">&times;</button>
+              </li>))}
+            </ul>
+            {found.length === 0 && <p className="mt-4 text-soft">Nothing matches &ldquo;{query.trim()}&rdquo;. Try another word.</p>}
+          </>}
+    </section>
+  )
+}

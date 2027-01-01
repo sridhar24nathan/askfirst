@@ -50,7 +50,7 @@ To run it like the live site, use `npm run build` and then `npm start`. The serv
 - Writes up to 7 questions, most important first.
 - Marks your edits as yours, never as the client's words.
 - Copies the brief or the questions. It never sends anything.
-- Keeps drafts in your browser only.
+- Keeps a History of past briefs in your browser only. You can search, reopen and delete them.
 
 ## How a detail gets its label
 
@@ -70,7 +70,7 @@ npm run typecheck
 npm run eval
 ```
 
-- `npm test` runs 45 automatic tests with a stand-in AI. They need no key.
+- `npm test` runs 47 automatic tests with a stand-in AI. They need no key.
 - `npm run eval` sends 25 written requests to the real AI and saves every result in `eval/results.json`. It takes about 6 minutes, because it waits between requests to stay inside the free limits. With a paid key, `npm run eval -- --fast` takes under a minute.
 
 **Real AI results, 1 January 2027**
@@ -115,6 +115,7 @@ All 37 requests are invented. Their expected labels were drafted with AI help an
 - The vague-word list is English only. Other languages can be pasted but have not been tested with the real AI.
 - Free AI limits are small. When they run out, AskFirst says so and keeps your text.
 - The message goes to Groq to be read. Remove private details first.
+- There is no login, so History does not move between devices. Clearing your browser data removes it.
 - A draft is not an agreement or a contract.
 
 ## What changed from the proposal

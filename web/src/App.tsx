@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { briefText, deliverables, questionsText } from '../../shared/brief.ts'
 import { MAX_MESSAGE, type Brief, type Item, type Status } from '../../shared/types.ts'
-import { loadDrafts, saveDrafts, type Draft } from './drafts.ts'
+import { loadDrafts, MAX_DRAFTS, saveDrafts, type Draft } from './drafts.ts'
+import { History } from './History.tsx'
 import { Message } from './Message.tsx'
 import { Row } from './Row.tsx'
 import { SAMPLES } from './samples.ts'
@@ -19,7 +20,10 @@ function titleFor(b: Brief) {
 
 export function App() {
   const [drafts, setDrafts] = useState<Draft[]>(loadDrafts)
-  const [openId, setOpenId] = useState<string | null>(null)
+  // The page lives in the address (#history, #brief-abc), so the phone's Back button and refresh work.
+  const [place, setPlace] = useState(() => location.hash.slice(1))
+  const openId = place.startsWith('brief-') ? place.slice(6) : null
+  const go = (to: string) => { location.hash = to; setPlace(to); setError(''); window.scrollTo(0, 0) }
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [slow, setSlow] = useState(false)
@@ -30,6 +34,11 @@ export function App() {
 
   // The free server sleeps when unused. This wakes it while the person is still typing.
   useEffect(() => { fetch(`${API}/api/health`).catch(() => {}) }, [])
+  useEffect(() => {
+    const follow = () => setPlace(location.hash.slice(1))
+    window.addEventListener('hashchange', follow)
+    return () => window.removeEventListener('hashchange', follow)
+  }, [])
   useEffect(() => { setUnsaved(!saveDrafts(drafts)) }, [drafts])
 
   async function make() {
@@ -43,18 +52,21 @@ export function App() {
       const body = await res.json().catch(() => null)
       if (!res.ok || !body?.items) { setError(body?.error ?? 'The server did not answer properly. Your text is still here. Please try again.'); return }
       const d: Draft = { id: newId(), title: titleFor(body), at: Date.now(), brief: body }
-      setDrafts(list => [d, ...list]); setOpenId(d.id); setText(''); window.scrollTo(0, 0)
+      setDrafts(list => [d, ...list].slice(0, MAX_DRAFTS)); setText(''); go(`brief-${d.id}`)
     } catch {
       setError('We could not reach the server. Check your internet and try again. Your text is still here.')
     } finally { clearTimeout(timer); setSlow(false); setBusy(false) }
   }
 
   const change = (brief: Brief) => setDrafts(list => list.map(d => d.id === openId ? { ...d, brief } : d))
-  const startNew = () => { setOpenId(null); setError(''); setTimeout(() => box.current?.focus()) }
+  const startNew = () => { go(''); setTimeout(() => box.current?.focus()) }
   const remove = (d: Draft) => {
     if (!confirm(`Delete the draft \u201c${d.title}\u201d from this device?`)) return
     setDrafts(list => list.filter(x => x.id !== d.id))
-    if (d.id === openId) setOpenId(null)
+    if (d.id === openId) go('')
+  }
+  const removeAll = () => {
+    if (confirm(`Delete all ${drafts.length} briefs from this device? This cannot be undone.`)) setDrafts([])
   }
 
   return (
@@ -62,14 +74,17 @@ export function App() {
       <aside className="bg-ink p-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between lg:block">
           <p className="text-2xl font-extrabold tracking-tight">AskFirst</p>
-          {draft && <button onClick={startNew} className="rounded-lg bg-lime px-4 py-2 font-bold text-ink lg:mt-4 lg:w-full">+ New request</button>}
+          <nav className="flex gap-2 lg:mt-4 lg:flex-col">
+            {(draft || place === 'history') && <button onClick={startNew} className="rounded-lg bg-lime px-4 py-2 font-bold text-ink">+ New<span className="max-sm:sr-only"> request</span></button>}
+            <button onClick={() => go('history')} aria-current={place === 'history' ? 'page' : undefined} className={`rounded-lg border border-[#5b7299] px-4 py-2 font-bold lg:text-left ${place === 'history' ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>History ({drafts.length})</button>
+          </nav>
         </div>
         {drafts.length > 0 && <>
-          <h2 className="mt-4 text-sm text-[#c4d2ea]">Drafts on this device</h2>
+          <h2 className="mt-4 text-sm text-[#c4d2ea]">Recent on this device</h2>
           <ul className="mt-1 flex gap-1 overflow-x-auto lg:block">
-            {drafts.map(d => (
+            {drafts.slice(0, 6).map(d => (
               <li key={d.id} className={`flex shrink-0 items-center rounded-lg lg:mt-1 ${d.id === openId ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>
-                <button onClick={() => { setOpenId(d.id); setError('') }} aria-current={d.id === openId} className="max-w-44 flex-1 truncate px-3 py-2 text-left">{d.title}</button>
+                <button onClick={() => go(`brief-${d.id}`)} aria-current={d.id === openId} className="max-w-44 flex-1 truncate px-3 py-2 text-left">{d.title}</button>
                 <button onClick={() => remove(d)} aria-label={`Delete draft ${d.title}`} className="size-9 text-lg text-[#c4d2ea] hover:text-white">&times;</button>
               </li>
             ))}
@@ -82,6 +97,7 @@ export function App() {
         {unsaved && <p role="alert" className="mb-4 rounded-lg bg-orange p-3">This browser is not saving drafts. Copy your brief before you close the page.</p>}
         {draft
           ? <BriefView key={draft.id} draft={draft} change={change} />
+          : place === 'history' ? <History drafts={drafts} onOpen={id => go(`brief-${id}`)} onDelete={remove} onDeleteAll={removeAll} onNew={startNew} />
           : <section className="mx-auto max-w-3xl py-2 sm:py-8">
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Turn a vague client message into a clear brief.</h1>
               <p className="mt-3 text-lg text-soft">AskFirst shows what the client really said, what is unclear and what is missing. It never guesses. It gives you the questions to ask.</p>

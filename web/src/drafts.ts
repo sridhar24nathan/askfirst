@@ -3,6 +3,8 @@ import type { Brief } from '../../shared/types.ts'
 /** Drafts live only in this browser. Nothing is saved on the server. */
 export interface Draft { id: string; title: string; at: number; brief: Brief }
 
+export const MAX_DRAFTS = 100
+
 const KEY = 'askfirst-drafts'
 
 export function loadDrafts(): Draft[] {
@@ -14,5 +16,14 @@ export function loadDrafts(): Draft[] {
 
 /** Returns false when the browser refuses to save, for example when storage is full. */
 export function saveDrafts(list: Draft[]): boolean {
-  try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 30))); return true } catch { return false }
+  try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX_DRAFTS))); return true } catch { return false }
+}
+
+/** Finds briefs that contain every word typed, in the title, the message or any line. */
+export function searchDrafts(list: Draft[], query: string): Draft[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  return list.filter(d => {
+    const text = [d.title, d.brief.message, ...d.brief.items.map(i => `${i.label} ${i.value}`), ...d.brief.questions.map(q => q.text)].join(' ').toLowerCase()
+    return words.every(w => text.includes(w))
+  })
 }
