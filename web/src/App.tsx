@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { briefText, deliverables, questionsText } from '../../shared/brief.ts'
+import { briefText, deliverables, notIncluded, questionsText } from '../../shared/brief.ts'
 import { MAX_MESSAGE, type Brief, type Item, type Status } from '../../shared/types.ts'
 import { Account } from './Account.tsx'
 import { CopyButton } from './CopyButton.tsx'
@@ -185,7 +185,7 @@ function BriefView({ draft, change, film, reply }: ViewProps) {
   useEffect(() => { newsBox.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, [news])
   const [active, setActive] = useState<string | null>(null)
   const count = (s: Status) => brief.items.filter(i => i.status === s).length
-  const todo = deliverables(brief.items)
+  const todo = deliverables(brief.items), refused = notIncluded(brief.items)
   const setItems = (items: Item[]) => change({ ...brief, items })
 
   const pick = (id: string, scroll = false) => {
@@ -246,6 +246,11 @@ function BriefView({ draft, change, film, reply }: ViewProps) {
             <h2 className={h2}>Deliverables checklist</h2>
             {todo.length ? <ul className="mt-2 grid gap-1">{todo.map(i => <li key={i.id} className="flex gap-2"><span aria-hidden className="mt-1 size-4 shrink-0 rounded border-2 border-pen" />{i.value}</li>)}</ul>
               : <p className="mt-1 text-soft">Nothing is confirmed yet. Ask the questions first.</p>}
+            {refused.length > 0 && <div className="mt-4 border-t border-line pt-3">
+              <h3 className="font-bold">Not included</h3>
+              <p className="text-sm text-soft">The client does not want these.</p>
+              <ul className="mt-1 grid gap-1">{refused.map((name, n) => <li key={n} className="flex gap-2"><span aria-hidden className="font-bold text-pink">&times;</span>{name}</li>)}</ul>
+            </div>}
           </section>
         </div>
 

@@ -50,8 +50,9 @@ To run it like the live site, use `npm run build` and then `npm start`. The serv
 - Highlights the client's exact words for every Confirmed and Unclear line.
 - Always marks words such as "modern", "simple" and "ASAP" as Unclear.
 - Lists any sentence it did not use under "Not used: please check".
-- Builds a deliverables checklist from Confirmed lines only.
-- Writes up to 7 questions, most important first.
+- Builds a deliverables checklist from Confirmed lines only. Things the client does not want are listed apart, under "Not included".
+- Writes up to 7 questions, most important first. Two different budgets, dates or page counts are asked about before anything else.
+- Asks which pages are needed when the client gives only a number, such as "three-page website".
 - Marks your edits as yours, never as the client's words.
 - Copies the brief or the questions. It never sends anything.
 - **Client reply merge.** Paste the client's answers and the same brief is updated, with quotes from the reply. If a new answer differs from a Confirmed one, such as another budget, the line becomes Unclear and shows both.
@@ -107,6 +108,8 @@ The latest version has 5 more points to get right, because we added a check that
 The two sets of new requests are the fairest numbers, because nothing was tuned on them before that run. Faults the 12 English ones showed were fixed afterwards, and that score was not updated. The 91 of 92 is not a fair measure of new messages, because the faults in those 16 were fixed until they passed (92 of 92 in one run).
 
 Results change between runs, because the AI does not always answer the same way. After the first fixes, the 25 requests mostly scored between 123 and 127 of 128. The last four runs got 127, 126, 126 and 125. The table shows the lowest one.
+
+After the last change on 1 January 2027 (page names, conflicts first, "Not included") every set was run once more: 126 of 128 for the 25 requests, 90 of 92 for Tamil and Hindi, and 67 of 68 for the replies. The smaller sets, which are no longer unseen, got 56 of 59, 45 of 46 and 28 of 28. The table and the saved files keep the earlier runs.
 
 - The middle time for one brief was 1.7 seconds in the latest English run.
 - Every Confirmed line in every saved run had a quote that really is in the message.

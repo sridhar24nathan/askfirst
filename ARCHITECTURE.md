@@ -32,6 +32,7 @@ Only for people who choose an account:
 | `server/pdf.ts`, `server/fonts/` | Draws the PDF with PDFKit and the Noto Sans fonts (SIL Open Font License) |
 | `server/app.ts` | The API, input limits, rate limit and error messages |
 | `shared/merge.ts` | Joins a reply to the brief with fixed rules. No AI |
+| `shared/pages.ts` | Reads page counts and decides if the page names are still missing. No AI |
 | `shared/history.ts` | Versions, what changed between them, and bringing one back |
 | `shared/` | Types, and the text that the copy buttons produce |
 | `web/src/` | The page |

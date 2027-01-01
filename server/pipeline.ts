@@ -1,12 +1,11 @@
 import { MAX_QUESTIONS, type Brief, type Field, type Item, type OpenPoint, type ProjectType, type Question, type Rejected, type Reply } from '../shared/types.ts'
+import { isConflict, ONE_ANSWER, TWO_ANSWERS } from '../shared/brief.ts'
+import { needsPageNames, pageCounts, pageNamesLine } from '../shared/pages.ts'
 import type { AI, ExtractionResult } from './ai.ts'
 import { describe, fieldRank, findGaps, plainQuestion } from './decisions.ts'
 import { LOCAL_SCRIPT, REFUSED } from './languages.ts'
 import { findQuote, findUnused, splitSentences } from './text.ts'
 import { findVague, isConcrete, isDueDate, isOpen, isOrderToAI, withoutVague } from './vague.ts'
-
-/** Fields with one answer. Two different answers mean we must ask. */
-const ONE_ANSWER: Field[] = ['budget', 'deadline', 'pages']
 
 const tidy = (s: string, max: number) => s.replace(/\s+/g, ' ').trim().slice(0, max)
 
@@ -19,6 +18,7 @@ const PLATFORM = /\b(?:android|iphone|ios|play store|app store)\b/i
 
 /** "4 pages" and "8 pages" disagree. "4 posts" and "800 words", or two page names, do not. */
 function countsClash(quotes: string[]) {
+  if (new Set(quotes.flatMap(pageCounts)).size > 1) return true
   const seen = new Map<string, string>()
   for (const q of quotes) for (const m of q.toLowerCase().matchAll(/(\d+)\s+(?:[a-z]+\s+)?(pages?|shorts?|videos?|reels?|clips?|posts?|articles?|posters?|logos?|banners?|designs?|cards?|flyers?|words?)\b/g)) {
     const unit = m[2]!.replace(/s$/, '')
@@ -148,7 +148,7 @@ function applyCodeChecks(message: string, raw: (ExtractionResult['items'][number
       : new Set(same.map(i => (i.quote.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' '))).size > 1
     if (clash) for (const i of same) {
       i.status = 'unclear'
-      i.reason = 'The message gives more than one answer for this.'
+      i.reason = TWO_ANSWERS
     }
   }
   return { items, rejected, sure }
@@ -178,8 +178,10 @@ async function applyMeaningCheck(ai: AI, message: string, items: Answer[], sure:
 const STATUS_RANK = { unclear: 0, missing: 1, confirmed: 2 }
 
 async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise<Question[]> {
-  const open = items.filter(i => i.status !== 'confirmed')
-    .sort((a, b) => fieldRank(a.field) - fieldRank(b.field) || STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
+  const clash = (i: Item) => items.filter(x => x.field === i.field && isConflict(x))
+  const rank = (i: Item) => isConflict(i) ? ONE_ANSWER.indexOf(i.field) : ONE_ANSWER.length
+  const open = items.filter(i => i.status !== 'confirmed' && !(isConflict(i) && clash(i)[0] !== i)) // one question settles a conflict
+    .sort((a, b) => rank(a) - rank(b) || fieldRank(a.field) - fieldRank(b.field) || STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
       b.quote.length - a.quote.length) // "like my cousin's shop" tells us more than "modern"
   // One question per topic first, so seven questions never become seven questions about style.
   const firstOfTopic = open.filter((i, n) => open.findIndex(x => x.field === i.field) === n)
@@ -187,7 +189,7 @@ async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise
     .sort((a, b) => open.indexOf(a) - open.indexOf(b))
   if (!chosen.length) return []
   // Missing topics get a fixed question. Only unclear ones need the client's words worked in by the AI.
-  const unclear = chosen.filter(i => i.status === 'unclear')
+  const unclear = chosen.filter(i => i.status === 'unclear' && !isConflict(i))
   let written: { id: string; question: string }[] = []
   try {
     if (unclear.length) written = (await ai.ask(unclear.map(i => ({
@@ -197,6 +199,10 @@ async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise
     // The plain questions below are good enough, so a busy AI here does not stop the brief.
   }
   return chosen.map((item, n) => {
+    if (isConflict(item)) {
+      const answers = clash(item).map(i => i.quote.replace(/[\s.,!;]+$/, '')).map(q => `\u201c${q.length > 60 ? q.slice(0, 57).trimEnd() + '...' : q}\u201d`)
+      return { id: `q${n + 1}`, itemId: item.id, text: `You wrote ${answers.join(' and ')}. Which one is right?` }
+    }
     const text = tidy(written.find(w => w.id === item.id)?.question ?? '', 400)
     const good = text.length >= 10 && text.length <= 220 && text.endsWith('?')
     return { id: `q${n + 1}`, itemId: item.id, text: good ? text : plainQuestion(item, type) }
@@ -218,6 +224,7 @@ export async function makeBrief(ai: AI, message: string): Promise<Brief> {
       status: 'missing', quote: '', start: null, end: null, reason: 'The message does not say.',
     })
   }
+  if (type === 'website' && needsPageNames(items, message)) items.push(pageNamesLine(`i${items.length + 1}`))
   const order = { confirmed: 0, unclear: 1, missing: 2 }
   items.sort((a, b) => order[a.status] - order[b.status] || fieldRank(a.field) - fieldRank(b.field) || (a.start ?? 0) - (b.start ?? 0))
 

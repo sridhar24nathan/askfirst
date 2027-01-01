@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import PDFDocument from 'pdfkit'
-import { deliverables } from '../shared/brief.ts'
+import { deliverables, notIncluded } from '../shared/brief.ts'
 import type { Brief, Item } from '../shared/types.ts'
 
 export type PdfInput = { title: string } & Pick<Brief, 'items' | 'questions'>
@@ -95,6 +95,8 @@ export function briefPdf({ title, items, questions }: PdfInput, now = new Date()
       write(i.value, { x: left + 40, gap: 4 })
     }
   }
+  const refused = notIncluded(items)
+  if (refused.length) { heading('Not included', refused.length, SOFT); for (const name of refused) { room(24); write(name, { x: left + 22, gap: 3 }) } }
   if (asks.length) { heading('Questions for the client', asks.length, PEN); asks.forEach((q, n) => { room(36); write(`${n + 1}. ${q}`, { x: left + 22, gap: 4 }) }) }
 
   const pages = doc.bufferedPageRange().count
