@@ -49,7 +49,7 @@ Only for people who choose an account:
 
 - **Code has the last word on facts.** An AI can invent a detail, but it cannot make a quote appear in the message.
 - **The meaning check sees only the quote, its sentence and the claim.** With the whole message it could excuse a stretched claim.
-- **Doubt always moves a line down**, from Confirmed to Unclear. Nothing moves up without a person.
+- **Doubt always moves a line down**, from Confirmed to Unclear. Only a person, or the client's own reply, can move it up.
 - **A reply never replaces a Confirmed line without showing it.** The line becomes Unclear, shows both answers, and a question asks which is right.
 - **Versions are saved inside the brief.** They follow the brief to the account or stay in the browser with it, with no new table.
 - **If extraction or the meaning check fails, there is no brief.** A half-checked brief could look finished. If only question writing fails, fixed plain questions are used.
