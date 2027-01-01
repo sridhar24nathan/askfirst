@@ -50,13 +50,16 @@ Rules for every item:
 - clear: true only if a builder could act on it without asking. False if it can mean different things, depends on something you cannot see (such as "like my cousin's shop"), or is only a wish.
 - whyUnclear: if clear is false, one short sentence on what is not known. Otherwise an empty string.
 - label: 1 to 4 words naming the detail, such as "Online order form", "Deadline" or "Logo".
-- One detail per item. Split lists into separate items.
+- One detail per item. Split lists into separate items. If one sentence says what to make and also what it must do or show, list these as separate items.
+- The thing to be made is always the purpose, even if the message is a single word.
+- List useful facts about the client's business too, such as "60 products", under other.
+- An example to follow ("like X", "same as X") is its own design item, and never clear.
 - If the client states two different answers to one thing, list both.
 - Do not list greetings, thanks, or anything missing. If the message describes no work, return no items.
 - Something the client says they do NOT want, or already have, is a detail too. Word the value that way.
 
 Fields:
-purpose = what is being made, who it is for, or why. pages = number, names, size or length of the pieces. features = what it must do. payment = paying online. content = text, photos, logo and who gives them. design = look, colours, style, examples to follow. deadline = when. budget = money. hosting = domain, hosting, app stores. revisions = rounds of changes. done = what finished means. other = anything else about the work, such as contact or meetings.
+purpose = what is being made, who it is for, or why. pages = how many pages or pieces, their names, size or length. features = what it must do or show. payment = how the client's own customers will pay them. content = text, photos, logo and who gives them. design = look, colours, style, examples to follow. deadline = when. budget = money the client will pay for this work, including a rate. hosting = domain, hosting, app stores. revisions = rounds of changes. done = what finished means. other = anything else about the work, such as contact or meetings.
 
 projectType: website, app, design (logo, poster, banner), video, writing, or other.`
 

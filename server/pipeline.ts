@@ -2,7 +2,7 @@ import { MAX_QUESTIONS, type Brief, type Field, type Item, type ProjectType, typ
 import type { AI, ExtractionResult } from './ai.ts'
 import { describe, fieldRank, findGaps, plainQuestion } from './decisions.ts'
 import { findQuote, findUnused, splitSentences } from './text.ts'
-import { findVague, isConcrete } from './vague.ts'
+import { findVague, isConcrete, isOrderToAI, withoutVague } from './vague.ts'
 
 /** Fields with one answer. Two different answers mean we must ask. */
 const ONE_ANSWER: Field[] = ['budget', 'deadline', 'pages']
@@ -13,6 +13,7 @@ const tidy = (s: string, max: number) => s.replace(/\s+/g, ' ').trim().slice(0, 
 function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
   const items: Item[] = []
   const rejected: Rejected[] = []
+  const orders = splitSentences(message).filter(s => isOrderToAI(s.text))
   for (const r of raw.slice(0, 40)) {
     const label = tidy(r.label, 60) || 'Detail', value = tidy(r.value, 200) || tidy(r.quote, 200)
     const found = findQuote(message, r.quote)
@@ -24,21 +25,30 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
 
     const vague = findVague(quote)
     const dated = (r.field === 'deadline' || r.field === 'budget') && isConcrete(quote)
+    let shown = value
     if (r.clear && vague.length && !dated) {
-      // "modern website for our bakery": keep "website for our bakery" and let the word "modern" become its own item.
-      const first = vague[0]!
-      const rest = message.slice(start + first.end, end)
-      const trimmed = vague.length === 1 && first.start === 0 && !findVague(value).length && /^\s+\S+\s+\S/.test(rest)
-      if (trimmed) {
-        start += first.end + (rest.length - rest.trimStart().length)
-        quote = message.slice(start, end)
+      // "Build a modern website quickly": "website" is clear. "modern" and "quickly" get their own Unclear lines below.
+      const aboutStyle = r.field === 'design' || r.field === 'deadline' || r.field === 'budget'
+      const clear = aboutStyle ? null : withoutVague(value)
+      if (clear) {
+        shown = clear
+        // Drop leading vague words from the quote too: "clean and elegant website" becomes "website".
+        for (let v = findVague(quote)[0]; v?.start === 0 && /^\s+\S+\s+\S/.test(quote.slice(v.end)); v = findVague(quote)[0]) {
+          start += v.end
+          start += /^(?:[\s,&]|and\b)+/i.exec(message.slice(start, end))![0].length
+          quote = message.slice(start, end)
+        }
       } else {
         status = 'unclear'
-        reason = `\u201c${first.word}\u201d can mean different things to different people.`
+        reason = vague[0]!.reason
       }
     }
+    if (orders.some(o => start < o.end && end > o.start)) {
+      status = 'unclear'
+      reason = 'This sentence reads like an order to an AI, not a detail from the client.'
+    }
     if (items.some(i => i.start === start && i.end === end && i.field === r.field)) continue
-    items.push({ id: '', field: r.field, label, value, status, quote, start, end, reason })
+    items.push({ id: '', field: r.field, label, value: shown, status, quote, start, end, reason })
   }
 
   // Every vague word in the message gets a line, even if the AI skipped it.
@@ -49,13 +59,15 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
     if (covered || answered) continue
     items.push({
       id: '', field: hit.field, label: hit.label, value: `\u201c${hit.word}\u201d`, status: 'unclear', quote: hit.word,
-      start: hit.start, end: hit.end, reason: `\u201c${hit.word}\u201d can mean different things to different people.`,
+      start: hit.start, end: hit.end, reason: hit.reason,
     })
   }
 
   for (const field of ONE_ANSWER) {
     const same = items.filter(i => i.field === field && i.status === 'confirmed')
-    const numbers = new Set(same.map(i => (i.quote.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).join(' ')))
+    // "Home page" and "Contact page" do not disagree. "4 pages" and "8 pages" do.
+    const words = field === 'pages' ? /\p{N}+/gu : /[\p{L}\p{N}]+/gu
+    const numbers = new Set(same.map(i => (i.quote.toLowerCase().match(words) ?? []).join(' ')).filter(Boolean))
     if (numbers.size > 1) for (const i of same) {
       i.status = 'unclear'
       i.reason = 'The message gives more than one answer for this.'
@@ -109,7 +121,9 @@ async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise
 export async function makeBrief(ai: AI, message: string): Promise<Brief> {
   const extracted = await ai.extract(message)
   const type = extracted.projectType
-  const { items, rejected } = applyCodeChecks(message, extracted.items)
+  // A logo or an article has no online payment of its own, so money in the message is the budget.
+  const raw = extracted.items.map(i => i.field === 'payment' && ['design', 'video', 'writing'].includes(type) ? { ...i, field: 'budget' as const } : i)
+  const { items, rejected } = applyCodeChecks(message, raw)
   items.forEach((i, n) => { i.id = `i${n + 1}` })
   await applyMeaningCheck(ai, items)
 

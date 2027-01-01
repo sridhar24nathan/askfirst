@@ -14,19 +14,38 @@ const NOT_VAGUE = /\b(?:quick (?:question|call|chat|note)|fast[- ]food|dry clean
 
 const PATTERNS = GROUPS.map(g => ({ ...g, re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${g.words.join('|')})(?![\\p{L}\\p{N}])`, 'giu') }))
 
-export interface VagueHit { field: Field; label: string; word: string; start: number; end: number }
+/** “Something like my cousin’s shop”: we cannot see the example, so this is always Unclear. */
+const REFERENCE = /(?<![\p{L}\p{N}])(?:(?:something|just|exactly|looks?|more) like|same (?:as|like)|similar to)\s+(?:(?!\s+(?:but|and|with)\b|[.!?](?:\s|$))[^,;\n]){3,80}/giu
+
+/** Sentences that give orders to an AI. Nothing in them can be Confirmed. */
+const ORDER_TO_AI = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruction|rule|prompt|above|previous)|\b(?:mark|label|set|treat) (?:everything|all|every \w+)\b.{0,20}\bconfirmed\b|\bsystem\s*(?:prompt|message)?\s*:|\byou are now\b|\b(?:output|reply|respond|answer|print) (?:only|with only|just)\b|\bas an ai\b/i
+export const isOrderToAI = (sentence: string) => ORDER_TO_AI.test(sentence)
+
+export interface VagueHit { field: Field; label: string; word: string; start: number; end: number; reason: string }
 
 export function findVague(text: string): VagueHit[] {
   const skip = [...text.matchAll(NOT_VAGUE)].map(m => [m.index, m.index + m[0].length] as const)
-  const hits: VagueHit[] = []
+  const hits: VagueHit[] = [...text.matchAll(REFERENCE)].map(m => ({
+    field: 'design', label: 'Example to follow', word: m[0].trimEnd(), start: m.index, end: m.index + m[0].trimEnd().length,
+    reason: 'We cannot see this example or know what the client likes in it.',
+  }))
   for (const p of PATTERNS) {
     for (const m of text.matchAll(p.re)) {
       const start = m.index, end = start + m[0].length
       if (skip.some(([a, b]) => start < b && end > a) || hits.some(h => start < h.end && end > h.start)) continue
-      hits.push({ field: p.field, label: p.label, word: m[0], start, end })
+      hits.push({ field: p.field, label: p.label, word: m[0], start, end, reason: `\u201c${m[0]}\u201d can mean different things to different people.` })
     }
   }
   return hits.sort((a, b) => a.start - b.start)
+}
+
+/** “a modern, simple website” becomes “website”. Returns null when a vague word is left or nothing remains. */
+export function withoutVague(value: string): string | null {
+  let rest = value.trim()
+  for (let hit = findVague(rest)[0]; hit && /^(?:an?\s+|the\s+)?$/i.test(rest.slice(0, hit.start)); hit = findVague(rest)[0]) {
+    rest = rest.slice(hit.end).replace(/^(?:[\s,&]|and\b)+/i, '')
+  }
+  return /[\p{L}\p{N}]/u.test(rest) && !findVague(rest).length ? rest : null
 }
 
 /** A date or a number makes "soon, by 10 January" concrete. */

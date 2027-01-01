@@ -16,13 +16,13 @@ Browser (React)                      Server (Express)                    Groq
 |---|---|
 | `server/ai.ts` | The three AI calls, their prompts and strict JSON shapes |
 | `server/text.ts` | Finds quotes, splits sentences, lists unused ones |
-| `server/vague.ts` | Fixed list of vague words |
+| `server/vague.ts` | Fixed lists: vague words, examples to follow, orders to an AI |
 | `server/decisions.ts` | Fixed decision list, question order and plain fallback questions |
 | `server/pipeline.ts` | Runs the steps in order and sets each label |
 | `server/app.ts` | The API, input limits, rate limit and error messages |
 | `shared/` | Types, and the text that the copy buttons produce |
 | `web/src/` | The page |
-| `eval/` | 25 written requests and the script that scores them |
+| `eval/` | 25 written requests, 12 unseen ones, the scoring script and every saved result |
 
 ## Choices and reasons
 
@@ -31,5 +31,5 @@ Browser (React)                      Server (Express)                    Groq
 - **Doubt always moves a line down**, from Confirmed to Unclear. Nothing moves up without a person.
 - **If extraction or the meaning check fails, there is no brief.** A half-checked brief could look finished. If only question writing fails, fixed plain questions are used.
 - **Each job starts on a different model.** Free limits are counted per model. If one is busy, the next is tried.
-- **The pasted message is data.** It goes in its own JSON field, and the AI is told never to obey it. If that fails, the code checks still apply.
+- **The pasted message is data.** It goes in its own JSON field, and the AI is told never to obey it. If that fails, code still refuses to confirm anything from a sentence that looks like an order.
 - **No database and no login.** There is less to break and no client text to leak. Logs hold only status codes and error names.

@@ -4,9 +4,14 @@ import { groq } from '../server/ai.ts'
 import { makeBrief } from '../server/pipeline.ts'
 import type { Brief, Field } from '../shared/types.ts'
 import { CASES, type Case } from './cases.ts'
+import { UNSEEN } from './unseen.ts'
 
-const FILE = new URL('./results.json', import.meta.url)
-const only = process.argv.slice(2)
+const args = process.argv.slice(2)
+/** --fast runs 5 requests at once. Use it only when the key has limits above the free plan. */
+const fast = args.includes('--fast')
+const unseen = args.includes('--unseen')
+const FILE = new URL(unseen ? './results-unseen.json' : './results.json', import.meta.url)
+const only = args.filter(a => !a.startsWith('--'))
 interface Result { id: string; kind: string; seconds: number; right: number; total: number; wrong: string[]; brief?: Brief; error?: string }
 
 export function score(c: Case, b: Brief) {
@@ -28,7 +33,9 @@ export function score(c: Case, b: Brief) {
 
 const old: Result[] = only.length && existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : []
 const results = new Map(old.map(r => [r.id, r]))
-for (const c of CASES.filter(c => !only.length || only.some(o => c.id.startsWith(o)))) {
+const queue = (unseen ? UNSEEN : CASES).filter(c => !only.length || only.some(o => c.id.startsWith(o)))
+async function worker() {
+ for (let c = queue.shift(); c; c = queue.shift()) {
   const t = Date.now()
   try {
     const brief = await makeBrief(groq, c.message)
@@ -39,8 +46,10 @@ for (const c of CASES.filter(c => !only.length || only.some(o => c.id.startsWith
   const r = results.get(c.id)!
   console.log(`${r.id}: ${r.error ? 'NO BRIEF ' + r.error : `${r.right}/${r.total} in ${r.seconds.toFixed(1)}s`}${r.wrong.length ? '\n   ' + r.wrong.join('\n   ') : ''}`)
   writeFileSync(FILE, JSON.stringify([...results.values()].sort((a, b) => a.id.localeCompare(b.id)), null, 1))
-  await new Promise(done => setTimeout(done, Math.max(0, 13_000 - (Date.now() - t)))) // stay under the free per-minute limits
+  if (!fast) await new Promise(done => setTimeout(done, Math.max(0, 13_000 - (Date.now() - t)))) // stay under the free per-minute limits
+ }
 }
+await Promise.all(Array.from({ length: fast ? 5 : 1 }, worker))
 const all = [...results.values()], ok = all.filter(r => !r.error)
 const sum = (f: (r: Result) => number) => ok.reduce((n, r) => n + f(r), 0)
 const secs = ok.map(r => r.seconds).sort((a, b) => a - b)
