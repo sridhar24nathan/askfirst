@@ -3,15 +3,17 @@
 @theme {
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
   --color-pen: #1446d8;
-  --color-ink: #10243e;
-  --color-soft: #47597a;
-  --color-line: #c9d5ea;
-  --color-paper: #f4f7fd;
+  --color-deep: #0b2a94;
+  --color-ink: #0d2266;
+  --color-soft: #455688;
+  --color-line: #c6d3f3;
+  --color-paper: #eef3ff;
   --color-lime: #c8f169;
   --color-orange: #ffc27a;
   --color-pink: #a81245;
 }
 
+html { background: var(--color-paper); }
 body { @apply bg-paper font-sans text-ink antialiased; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
@@ -21,5 +23,30 @@ mark { color: inherit; border-radius: 3px; padding: 1px 2px; -webkit-box-decorat
 mark.confirmed { background: var(--color-lime); }
 mark.unclear { background: var(--color-orange); text-decoration: underline wavy #b4530a 1.5px; text-underline-offset: 3px; }
 mark.active { box-shadow: 0 0 0 3px var(--color-pen); }
+
+
+.display { font-family: 'Familjen Grotesk Variable', 'Figtree Variable', sans-serif; letter-spacing: -0.03em; }
+/* A lit blue room: the light comes from the top left, like in the 3D scene. */
+.room { background: radial-gradient(90% 80% at 24% 12%, #3c6cff 0%, #1f50e6 42%, #1239bd 100%); }
+/* Buttons have the same thickness as the 3D word plates, and go down when pressed. */
+.plate { box-shadow: 0 5px 0 #86ad2c, 0 14px 22px -8px rgb(3 17 92 / 0.5); transition: translate 120ms, box-shadow 120ms; }
+.plate:hover { translate: 0 2px; box-shadow: 0 3px 0 #86ad2c, 0 9px 16px -8px rgb(3 17 92 / 0.5); }
+.plate:active { translate: 0 5px; box-shadow: 0 0 0 #86ad2c; }
+/* Chat bubbles: the client's has its tail on the left, yours on the right. */
+.message { border-radius: 26px 26px 26px 4px; }
+.reply { border-radius: 30px 30px 4px 30px; }
+
+/* While the AI works: three plates turn over, one after the other. */
+.sorting { perspective: 600px; }
+.sorting i { width: 76px; height: 34px; border-radius: 9px; animation: turn 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+.sorting i:nth-child(2) { animation-delay: 0.22s; }
+.sorting i:nth-child(3) { animation-delay: 0.44s; }
+@keyframes turn { 0%, 15% { transform: none; } 60%, 100% { transform: rotateX(360deg); } }
+/* When a brief opens, its counts land like the plates in the 3D scene. */
+.deal { perspective: 900px; }
+.deal > p { animation: land 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards; }
+.deal > p:nth-child(2) { animation-delay: 90ms; }
+.deal > p:nth-child(3) { animation-delay: 180ms; }
+@keyframes land { from { opacity: 0; transform: translate3d(0, -60px, 260px) rotateX(55deg); } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

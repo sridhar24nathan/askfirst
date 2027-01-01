@@ -48,7 +48,7 @@ export function Account({ user, ready, onDevice, inAccount, watch, moveIn, leave
 
   if (fresh) return (
     <section className="mx-auto max-w-xl">
-      <h1 className="text-2xl font-extrabold sm:text-3xl">Save your recovery code</h1>
+      <h1 className="display text-3xl leading-tight font-bold sm:text-4xl">Save your recovery code</h1>
       <p className="mt-2 text-lg">If you forget your password, this code is the <b>only</b> way back into your account. We show it once and cannot send it to you later.</p>
       <p className="mt-4 rounded-xl border-2 border-pen bg-white p-4 text-center font-mono text-xl font-bold break-words select-all">{fresh}</p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -61,7 +61,7 @@ export function Account({ user, ready, onDevice, inAccount, watch, moveIn, leave
 
   if (user) return (
     <section className="mx-auto grid max-w-xl gap-4">
-      <div><h1 className="text-2xl font-extrabold sm:text-3xl">{user.name}</h1>
+      <div><h1 className="display text-3xl leading-tight font-bold sm:text-4xl">{user.name}</h1>
         <p className="text-soft">You are logged in. Your briefs, with the client&rsquo;s messages in them, are saved in your account, so you can open them on any device. Other users cannot see them. The person who runs AskFirst can reach the database, so leave out private details.</p></div>
       {onDevice > 0 && ready && <div className={card}>
         <h2 className="text-lg font-bold text-pen">{onDevice} {onDevice === 1 ? 'brief is' : 'briefs are'} only on this device</h2>
@@ -84,7 +84,7 @@ export function Account({ user, ready, onDevice, inAccount, watch, moveIn, leave
 
   return (
     <section className="mx-auto max-w-xl">
-      <h1 className="text-2xl font-extrabold sm:text-3xl">{{ login: 'Log in', signup: 'Create an account', reset: 'Choose a new password' }[mode]}</h1>
+      <h1 className="display text-3xl leading-tight font-bold sm:text-4xl">{{ login: 'Log in', signup: 'Create an account', reset: 'Choose a new password' }[mode]}</h1>
       <p className="mt-1 text-soft">An account is optional. It keeps your history the same on your phone and computer. AskFirst works fully without one.</p>
       <form onSubmit={submit} className={`${card} mt-4 grid gap-4`}>
         <label className="font-semibold">Username

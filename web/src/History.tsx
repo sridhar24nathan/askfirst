@@ -19,7 +19,7 @@ export function History({ user, onDevice, onAccount, drafts, onOpen, onDelete, o
     <section className="mx-auto max-w-4xl">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold sm:text-3xl">History</h1>
+          <h1 className="display text-3xl leading-tight font-bold sm:text-4xl">History</h1>
           <p className="text-soft">{user ? 'Your past briefs, saved in your account. You can open them on any device.' : 'Your past briefs, saved in this browser only. Clearing your browser data removes them.'} The newest {MAX_DRAFTS} are kept.</p>
           {user ? onDevice > 0 && <button onClick={onAccount} className="font-bold text-pen underline">{onDevice} more only on this device. Move to my account</button>
             : <button onClick={onAccount} className="font-bold text-pen underline">Log in to see your history on every device</button>}

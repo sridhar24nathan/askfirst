@@ -5,6 +5,7 @@ import { Account } from './Account.tsx'
 import { CopyButton } from './CopyButton.tsx'
 import type { Draft } from './drafts.ts'
 import { History } from './History.tsx'
+import { Landing } from './Landing.tsx'
 import { Message } from './Message.tsx'
 import { Row } from './Row.tsx'
 import { SAMPLES } from './samples.ts'
@@ -13,8 +14,8 @@ import { useDrafts } from './useDrafts.ts'
 const API = import.meta.env.VITE_API_URL ?? ''
 const newId = () => Math.random().toString(36).slice(2, 10)
 const card = 'rounded-xl border border-line bg-white p-4 sm:p-5'
-const tab = 'rounded-lg border border-[#5b7299] px-2.5 py-2 font-bold sm:px-4 lg:text-left'
-const h2 = 'text-lg font-bold text-pen'
+const tab = 'rounded-lg border border-[#5d7ff0] px-2.5 py-2 font-bold sm:px-4 lg:text-left'
+const h2 = 'display text-xl font-bold text-pen'
 
 function titleFor(b: Brief) {
   const purpose = b.items.find(i => i.field === 'purpose' && i.status === 'confirmed')
@@ -62,39 +63,41 @@ export function App() {
   }
 
   const change = (brief: Brief) => setDrafts(list => list.map(d => d.id === openId ? { ...d, brief } : d))
-  const startNew = () => { go(''); setTimeout(() => box.current?.focus()) }
+  const startNew = () => { go('new'); setTimeout(() => box.current?.focus()) }
   const remove = (d: Draft) => {
     if (!confirm(`Delete the draft \u201c${d.title}\u201d ${user ? 'from your account' : 'from this device'}?`)) return
     setDrafts(list => list.filter(x => x.id !== d.id))
-    if (d.id === openId) go('')
+    if (d.id === openId) go('history')
   }
   const removeAll = () => {
     if (confirm(`Delete all ${drafts.length} briefs ${home}? This cannot be undone.`)) setDrafts(() => [])
   }
 
+  if (!place) return <Landing user={user?.name ?? null} count={drafts.length} onStart={startNew} onHistory={() => go('history')} onAccount={() => go('account')} onSample={t => { setText(t); startNew() }} />
+
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[230px_1fr]">
-      <aside className="bg-ink p-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
+      <aside className="bg-deep p-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between lg:block">
-          <p className="text-2xl font-extrabold tracking-tight">AskFirst</p>
+          <a href="#" onClick={e => { e.preventDefault(); go('') }} className="display text-2xl font-bold">AskFirst<span className="sr-only"> home page</span></a>
           <nav className="flex gap-1.5 max-sm:text-sm lg:mt-4 lg:flex-col lg:gap-2">
             {(draft || place === 'history' || place === 'account') && <button onClick={startNew} className="rounded-lg bg-lime px-2.5 py-2 sm:px-4 font-bold text-ink">+ New<span className="max-sm:sr-only"> request</span></button>}
-            <button onClick={() => go('history')} aria-current={place === 'history' ? 'page' : undefined} className={`${tab} ${place === 'history' ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>History<span className="max-sm:sr-only"> ({drafts.length})</span></button>
-            <button onClick={() => go('account')} aria-current={place === 'account' ? 'page' : undefined} className={`${tab} truncate ${place === 'account' ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>{user ? <>Account<span className="max-lg:sr-only">: {user.name}</span></> : 'Log in'}</button>
+            <button onClick={() => go('history')} aria-current={place === 'history' ? 'page' : undefined} className={`${tab} ${place === 'history' ? 'bg-[#1446d8]' : 'hover:bg-[#173bb5]'}`}>History<span className="max-sm:sr-only"> ({drafts.length})</span></button>
+            <button onClick={() => go('account')} aria-current={place === 'account' ? 'page' : undefined} className={`${tab} truncate ${place === 'account' ? 'bg-[#1446d8]' : 'hover:bg-[#173bb5]'}`}>{user ? <>Account<span className="max-lg:sr-only">: {user.name}</span></> : 'Log in'}</button>
           </nav>
         </div>
         {drafts.length > 0 && <>
-          <h2 className="mt-4 text-sm text-[#c4d2ea]">Recent {home}</h2>
+          <h2 className="mt-4 text-sm text-[#cfdcff]">Recent {home}</h2>
           <ul className="mt-1 flex gap-1 overflow-x-auto lg:block">
             {drafts.slice(0, 6).map(d => (
-              <li key={d.id} className={`flex shrink-0 items-center rounded-lg lg:mt-1 ${d.id === openId ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>
+              <li key={d.id} className={`flex shrink-0 items-center rounded-lg lg:mt-1 ${d.id === openId ? 'bg-[#1446d8]' : 'hover:bg-[#173bb5]'}`}>
                 <button onClick={() => go(`brief-${d.id}`)} aria-current={d.id === openId} className="max-w-44 flex-1 truncate px-3 py-2 text-left">{d.title}</button>
-                <button onClick={() => remove(d)} aria-label={`Delete draft ${d.title}`} className="size-9 text-lg text-[#c4d2ea] hover:text-white">&times;</button>
+                <button onClick={() => remove(d)} aria-label={`Delete draft ${d.title}`} className="size-9 text-lg text-[#cfdcff] hover:text-white">&times;</button>
               </li>
             ))}
           </ul>
         </>}
-        <p className="mt-auto hidden pt-6 text-sm text-[#c4d2ea] lg:block">{user ? 'Your briefs are saved in your account.' : 'No login needed. Without one, we do not store your text.'}</p>
+        <p className="mt-auto hidden pt-6 text-sm text-[#cfdcff] lg:block">{user ? 'Your briefs are saved in your account.' : 'No login needed. Without one, we do not store your text.'}</p>
       </aside>
 
       <main className="mx-auto w-full max-w-[1320px] p-4 sm:p-6">
@@ -105,26 +108,29 @@ export function App() {
         }[problem]}{problem !== 'device' && <button onClick={retry} className="ml-2 font-bold underline">Try again</button>}</p>}
         {draft
           ? <BriefView key={draft.id} draft={draft} change={change} />
-          : loading && place !== 'account' && place !== '' ? <p role="status" className="p-8 text-center text-lg text-soft">Opening your saved briefs&hellip;</p>
+          : loading && place !== 'account' && place !== 'new' ? <p role="status" className="p-8 text-center text-lg text-soft">Opening your saved briefs&hellip;</p>
           : place === 'account' ? (checking ? null : <Account user={user} ready={!loading && problem !== 'load'} onDevice={device.length} inAccount={drafts.length} watch={watch} moveIn={moveIn} leave={leave} onDone={() => go('history')} />)
           : place === 'history' ? <History user={user} onDevice={device.length} onAccount={() => go('account')} drafts={drafts} onOpen={id => go(`brief-${id}`)} onDelete={remove} onDeleteAll={removeAll} onNew={startNew} />
-          : <section className="mx-auto max-w-3xl py-2 sm:py-8">
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Turn a vague client message into a clear brief.</h1>
-              <p className="mt-3 text-lg text-soft">AskFirst shows what the client really said, what is unclear and what is missing. It never guesses. It gives you the questions to ask.</p>
-              <form onSubmit={e => { e.preventDefault(); void make() }} className={`${card} mt-6`}>
+          : <section className="mx-auto max-w-3xl py-2 sm:py-6">
+              <h1 className="display text-4xl leading-none font-bold sm:text-6xl">What did your client write?</h1>
+              <p className="mt-3 text-lg text-soft">You get back what they really said, what is unclear, what is missing, and the questions to ask.</p>
+              <form onSubmit={e => { e.preventDefault(); void make() }} className="mt-6">
                 <label htmlFor="message" className="text-lg font-bold">Paste the client&rsquo;s message</label>
+                <div className={`message mt-2 border-2 bg-white p-2 shadow-[0_22px_40px_-24px_rgb(13_34_102/0.55)] transition-colors focus-within:border-pen ${error ? 'border-[#d6336c]' : 'border-white'}`}>
                 <textarea id="message" ref={box} value={text} disabled={busy} onChange={e => { setText(e.target.value); setError('') }} rows={7}
                   aria-describedby="privacy count" aria-invalid={!!error}
                   onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void make() } }}
                   placeholder="Example: Hi, we need a nice website for our shop, quickly please..."
-                  className="mt-2 w-full rounded-lg border border-line p-3 text-[17px] leading-7 placeholder:text-[#6b7b98] disabled:bg-paper" />
-                <div className="flex flex-wrap justify-between gap-2 text-sm text-soft">
+                  className="block w-full resize-y rounded-[20px_20px_20px_2px] bg-transparent p-3 text-lg leading-8 outline-none placeholder:text-[#64749f] sm:p-4" />
+                </div>
+                <div className="mt-3 flex flex-wrap justify-between gap-2 text-sm text-soft">
                   <p id="privacy">The text is sent to an AI provider (Groq) to be read. Remove phone numbers, addresses and other private details first.</p>
                   <p id="count" className={text.length > MAX_MESSAGE ? 'font-bold text-pink' : ''}>{text.length} / {MAX_MESSAGE}</p>
                 </div>
                 {error && <p role="alert" className="mt-3 rounded-lg border border-[#d6336c] bg-[#fff0f5] p-3 font-semibold text-pink">{error}</p>}
-                <button disabled={busy || text.length > MAX_MESSAGE} className="mt-4 w-full rounded-lg bg-pen px-6 py-3 text-lg font-bold text-white hover:bg-[#0f37ab] disabled:opacity-60 sm:w-auto">{busy ? 'Reading and checking\u2026' : 'Make the brief'}</button>
-                <p role="status" className="mt-2 min-h-6 text-soft">{busy && (slow ? 'Still working. The free server may be waking up, which can take about a minute.' : 'Finding details, then checking every quote against the message.')}</p>
+                <button disabled={busy || text.length > MAX_MESSAGE} className="plate mt-4 w-full rounded-xl bg-lime px-7 py-3.5 text-lg font-bold text-ink disabled:opacity-70 sm:w-auto">{busy ? 'Reading and checking\u2026' : 'Make the brief'}</button>
+                {busy && <div aria-hidden className="sorting mt-5 flex gap-3"><i className="bg-lime" /><i className="bg-orange" /><i className="border-3 border-dashed border-[#d6336c]" /></div>}
+                <p role="status" className="mt-3 min-h-6 text-soft">{busy && (slow ? 'Still working. The free server may be waking up, which can take about a minute.' : 'Finding details, then checking every quote against the message.')}</p>
               </form>
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <span className="text-soft">No message yet? Try one:</span>
@@ -164,16 +170,16 @@ function BriefView({ draft, change }: { draft: Draft; change: (b: Brief) => void
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div><h1 className="text-2xl font-extrabold sm:text-3xl">{draft.title}</h1><p className="text-soft">Draft for your review. Nothing is sent to the client.</p></div>
+        <div><h1 className="display text-3xl leading-tight font-bold sm:text-4xl">{draft.title}</h1><p className="text-soft">Draft for your review. Nothing is sent to the client.</p></div>
         <div className="flex flex-wrap gap-2">
           {brief.questions.length > 0 && <CopyButton label="Copy questions" text={questionsText(brief)} />}
           <CopyButton main label="Copy brief" text={briefText(brief, draft.title)} />
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-3 lg:grid-cols-[1fr_1fr_1fr_2fr]">
-        {([['confirmed', 'Confirmed', 'bg-lime'], ['unclear', 'Unclear', 'bg-orange'], ['missing', 'Missing', 'border-2 border-dashed border-[#d6336c] bg-white text-pink']] as const).map(([s, name, look]) =>
-          <p key={s} className={`rounded-xl px-3 py-2 font-bold sm:px-4 ${look}`}><span className="block text-3xl font-extrabold">{count(s)}</span>{name}</p>)}
+      <div className="deal mt-5 grid grid-cols-3 gap-3 lg:grid-cols-[1fr_1fr_1fr_2fr]">
+        {([['confirmed', 'Confirmed', 'bg-lime shadow-[0_5px_0_#86ad2c]'], ['unclear', 'Unclear', 'bg-orange shadow-[0_5px_0_#c97a22]'], ['missing', 'Missing', 'border-2 border-dashed border-[#d6336c] bg-white text-pink']] as const).map(([s, name, look]) =>
+          <p key={s} className={`rounded-xl px-3 py-2 font-bold sm:px-4 ${look}`}><span className="display block text-4xl font-bold">{count(s)}</span>{name}</p>)}
         <div className="col-span-3 rounded-xl bg-white px-4 py-2 lg:col-span-1">
           <p className="font-bold">Checked by code, not by AI</p>
           <ul className="text-sm text-soft">
@@ -184,9 +190,9 @@ function BriefView({ draft, change }: { draft: Draft; change: (b: Brief) => void
         </div>
       </div>
 
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-[1fr_1.45fr_1fr]">
+      <div className="mt-6 grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-[1fr_1.45fr_1fr]">
         <div className="grid gap-4 xl:sticky xl:top-4">
-          <section className={card}><h2 className={h2}>Client&rsquo;s message</h2><div className="mt-2"><Message brief={brief} active={active} onPick={id => pick(id, true)} /></div><p className="mt-2 text-sm text-soft">Text without a colour was not used in the brief.</p></section>
+          <section className="message border border-line bg-white p-4 sm:p-5"><h2 className={h2}>Client&rsquo;s message</h2><div className="mt-2"><Message brief={brief} active={active} onPick={id => pick(id, true)} /></div><p className="mt-2 text-sm text-soft">Text without a colour was not used in the brief.</p></section>
           {brief.unused.length > 0 && <section className={`${card} border-2 border-pen`}>
             <h2 className={h2}>Not used: please check</h2>
             <p className="text-sm text-soft">No line uses these sentences. Add any that matter.</p>

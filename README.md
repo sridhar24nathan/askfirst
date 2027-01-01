@@ -43,6 +43,7 @@ To run it like the live site, use `npm run build` and then `npm start`. The serv
 
 ## What it does
 
+- Opens with a 3D scene that sorts a real example message as you scroll.
 - Makes a draft brief from one pasted message. You can edit, add and remove lines.
 - Labels every line Confirmed, Unclear or Missing, in words and symbols as well as colour.
 - Highlights the client's exact words for every Confirmed and Unclear line.
