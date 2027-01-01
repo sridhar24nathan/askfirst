@@ -108,7 +108,15 @@ The first try made no false quotes, but it showed five faults that our invented 
 - "Visually appealing" was not treated as vague.
 - Some questions were written from the client's side.
 
-All five were fixed and did not appear in the last run. This is a small test, and it is not proof that freelancers find the product useful.
+All five were fixed and did not appear in the last run. This is a small test of five messages, and it is not proof that freelancers find the product useful.
+
+### People who tried it
+
+Three people, freelancers or classmates, tried the live site. They told me it is worth it for freelancers. This is my summary, not word-for-word quotes, and nobody was timed.
+
+### Opened cold, like a judge
+
+On 1 January 2027 the live site was opened as a new visitor with no saved data, at phone size, by a script. It tried an empty message, a message over the limit, random letters, a double click, an unknown page address and an empty login form. Broken data and the same message twice were sent straight to the server. Nothing crashed and no screen was blank. It also showed two weak messages, which were fixed: text over the limit now says how many characters to remove, and a message with no project details now says so.
 
 Every brief from the invented requests is saved in `eval/`, in `results-first-run.json`, `results.json` and `results-unseen.json`.
 

@@ -100,7 +100,8 @@ export function App() {
         }[problem]}{problem !== 'device' && <button onClick={retry} className="ml-2 font-bold underline">Try again</button>}</p>}
         {draft
           ? <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="min-w-0"><h1 className="display text-4xl leading-none font-bold break-words sm:text-5xl">{draft.title}</h1><p className="mt-2 text-white/85">Draft for your review. Nothing is sent to the client.</p></div>
+              <div className="min-w-0"><h1 className="display text-4xl leading-none font-bold break-words sm:text-5xl">{draft.title}</h1><p className="mt-2 text-white/85">Draft for your review. Nothing is sent to the client.</p>
+                {draft.brief.items.every(i => i.status === 'missing') && <p role="status" className="mt-3 rounded-lg bg-orange p-3 font-semibold text-ink">We found no project details in this message. Check that you pasted the right text.</p>}</div>
               <div className="flex flex-wrap gap-2">
                 {draft.brief.questions.length > 0 && <CopyButton label="Copy questions" text={questionsText(draft.brief)} />}
                 <CopyButton main label="Copy brief" text={briefText(draft.brief, draft.title)} />
@@ -126,6 +127,7 @@ export function App() {
                   <p id="privacy" className="max-w-[62ch]">The text is sent to an AI provider (Groq) to be read. Remove phone numbers, addresses and other private details first.</p>
                   <p id="count" className={text.length > MAX_MESSAGE ? 'rounded bg-white px-1.5 font-bold text-pink' : ''}>{text.length} / {MAX_MESSAGE}</p>
                 </div>
+                {text.length > MAX_MESSAGE && <p role="alert" className="mt-3 rounded-lg border border-[#d6336c] bg-[#fff0f5] p-3 font-semibold text-pink">This message is too long. Please remove {text.length - MAX_MESSAGE} characters.</p>}
                 {error && <p role="alert" className="mt-3 rounded-lg border border-[#d6336c] bg-[#fff0f5] p-3 font-semibold text-pink">{error}</p>}
                 <button disabled={busy || text.length > MAX_MESSAGE} className="plate mx-auto mt-6 block w-full rounded-full bg-lime px-9 py-4 text-xl font-bold text-ink disabled:opacity-70 sm:w-auto">{busy ? 'Reading and checking\u2026' : 'Make the brief'}</button>
                 {busy && <div aria-hidden className="sorting mt-6 flex justify-center gap-3"><i className="bg-lime" /><i className="bg-orange" /><i className="border-3 border-white" /></div>}
