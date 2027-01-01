@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Status } from '../../shared/types.ts'
+import type { User } from './account.ts'
 import { MAX_DRAFTS, searchDrafts, type Draft } from './drafts.ts'
 
 const when = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
@@ -9,9 +10,9 @@ const LOOK: [Status, string, string][] = [
   ['missing', 'Missing', 'border border-dashed border-[#d6336c] text-pink'],
 ]
 
-interface Props { drafts: Draft[]; onOpen: (id: string) => void; onDelete: (d: Draft) => void; onDeleteAll: () => void; onNew: () => void }
+interface Props { user: User | null; onDevice: number; onAccount: () => void; drafts: Draft[]; onOpen: (id: string) => void; onDelete: (d: Draft) => void; onDeleteAll: () => void; onNew: () => void }
 
-export function History({ drafts, onOpen, onDelete, onDeleteAll, onNew }: Props) {
+export function History({ user, onDevice, onAccount, drafts, onOpen, onDelete, onDeleteAll, onNew }: Props) {
   const [query, setQuery] = useState('')
   const found = searchDrafts(drafts, query)
   return (
@@ -19,7 +20,9 @@ export function History({ drafts, onOpen, onDelete, onDeleteAll, onNew }: Props)
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold sm:text-3xl">History</h1>
-          <p className="text-soft">Your past briefs, saved in this browser only. Clearing your browser data removes them. The newest {MAX_DRAFTS} are kept.</p>
+          <p className="text-soft">{user ? 'Your past briefs, saved in your account. You can open them on any device.' : 'Your past briefs, saved in this browser only. Clearing your browser data removes them.'} The newest {MAX_DRAFTS} are kept.</p>
+          {user ? onDevice > 0 && <button onClick={onAccount} className="font-bold text-pen underline">{onDevice} more only on this device. Move to my account</button>
+            : <button onClick={onAccount} className="font-bold text-pen underline">Log in to see your history on every device</button>}
         </div>
         {drafts.length > 0 && <button onClick={onDeleteAll} className="rounded-lg border border-[#d6336c] bg-white px-4 py-2 font-bold text-pink hover:bg-[#fff0f5]">Delete all</button>}
       </div>

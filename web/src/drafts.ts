@@ -1,16 +1,18 @@
 import type { Brief } from '../../shared/types.ts'
 
-/** Drafts live only in this browser. Nothing is saved on the server. */
+/** Without a login, drafts live only in this browser. See cloud.ts for accounts. */
 export interface Draft { id: string; title: string; at: number; brief: Brief }
 
 export const MAX_DRAFTS = 100
 
 const KEY = 'askfirst-drafts'
 
+export const isDraft = (d: Draft) => !!d?.id && Array.isArray(d.brief?.items) && Array.isArray(d.brief?.questions)
+
 export function loadDrafts(): Draft[] {
   try {
     const list = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(list) ? list.filter(d => d?.id && Array.isArray(d.brief?.items) && Array.isArray(d.brief?.questions)) : []
+    return Array.isArray(list) ? list.filter(isDraft) : []
   } catch { return [] }
 }
 

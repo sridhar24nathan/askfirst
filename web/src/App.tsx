@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { briefText, deliverables, questionsText } from '../../shared/brief.ts'
 import { MAX_MESSAGE, type Brief, type Item, type Status } from '../../shared/types.ts'
-import { loadDrafts, MAX_DRAFTS, saveDrafts, type Draft } from './drafts.ts'
+import { Account } from './Account.tsx'
+import { CopyButton } from './CopyButton.tsx'
+import type { Draft } from './drafts.ts'
 import { History } from './History.tsx'
 import { Message } from './Message.tsx'
 import { Row } from './Row.tsx'
 import { SAMPLES } from './samples.ts'
+import { useDrafts } from './useDrafts.ts'
 
 const API = import.meta.env.VITE_API_URL ?? ''
 const newId = () => Math.random().toString(36).slice(2, 10)
 const card = 'rounded-xl border border-line bg-white p-4 sm:p-5'
+const tab = 'rounded-lg border border-[#5b7299] px-2.5 py-2 font-bold sm:px-4 lg:text-left'
 const h2 = 'text-lg font-bold text-pen'
 
 function titleFor(b: Brief) {
@@ -19,7 +23,8 @@ function titleFor(b: Brief) {
 }
 
 export function App() {
-  const [drafts, setDrafts] = useState<Draft[]>(loadDrafts)
+  const { user, checking, watch, device, drafts, loading, problem, setDrafts, retry, moveIn, leave } = useDrafts()
+  const home = user ? 'in your account' : 'on this device'
   // The page lives in the address (#history, #brief-abc), so the phone's Back button and refresh work.
   const [place, setPlace] = useState(() => location.hash.slice(1))
   const openId = place.startsWith('brief-') ? place.slice(6) : null
@@ -28,7 +33,6 @@ export function App() {
   const [busy, setBusy] = useState(false)
   const [slow, setSlow] = useState(false)
   const [error, setError] = useState('')
-  const [unsaved, setUnsaved] = useState(false)
   const box = useRef<HTMLTextAreaElement>(null)
   const draft = drafts.find(d => d.id === openId)
 
@@ -39,7 +43,6 @@ export function App() {
     window.addEventListener('hashchange', follow)
     return () => window.removeEventListener('hashchange', follow)
   }, [])
-  useEffect(() => { setUnsaved(!saveDrafts(drafts)) }, [drafts])
 
   async function make() {
     if (busy) return
@@ -52,7 +55,7 @@ export function App() {
       const body = await res.json().catch(() => null)
       if (!res.ok || !body?.items) { setError(body?.error ?? 'The server did not answer properly. Your text is still here. Please try again.'); return }
       const d: Draft = { id: newId(), title: titleFor(body), at: Date.now(), brief: body }
-      setDrafts(list => [d, ...list].slice(0, MAX_DRAFTS)); setText(''); go(`brief-${d.id}`)
+      setDrafts(list => [d, ...list]); setText(''); go(`brief-${d.id}`)
     } catch {
       setError('We could not reach the server. Check your internet and try again. Your text is still here.')
     } finally { clearTimeout(timer); setSlow(false); setBusy(false) }
@@ -61,12 +64,12 @@ export function App() {
   const change = (brief: Brief) => setDrafts(list => list.map(d => d.id === openId ? { ...d, brief } : d))
   const startNew = () => { go(''); setTimeout(() => box.current?.focus()) }
   const remove = (d: Draft) => {
-    if (!confirm(`Delete the draft \u201c${d.title}\u201d from this device?`)) return
+    if (!confirm(`Delete the draft \u201c${d.title}\u201d ${user ? 'from your account' : 'from this device'}?`)) return
     setDrafts(list => list.filter(x => x.id !== d.id))
     if (d.id === openId) go('')
   }
   const removeAll = () => {
-    if (confirm(`Delete all ${drafts.length} briefs from this device? This cannot be undone.`)) setDrafts([])
+    if (confirm(`Delete all ${drafts.length} briefs ${home}? This cannot be undone.`)) setDrafts(() => [])
   }
 
   return (
@@ -74,13 +77,14 @@ export function App() {
       <aside className="bg-ink p-4 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between lg:block">
           <p className="text-2xl font-extrabold tracking-tight">AskFirst</p>
-          <nav className="flex gap-2 lg:mt-4 lg:flex-col">
-            {(draft || place === 'history') && <button onClick={startNew} className="rounded-lg bg-lime px-4 py-2 font-bold text-ink">+ New<span className="max-sm:sr-only"> request</span></button>}
-            <button onClick={() => go('history')} aria-current={place === 'history' ? 'page' : undefined} className={`rounded-lg border border-[#5b7299] px-4 py-2 font-bold lg:text-left ${place === 'history' ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>History ({drafts.length})</button>
+          <nav className="flex gap-1.5 max-sm:text-sm lg:mt-4 lg:flex-col lg:gap-2">
+            {(draft || place === 'history' || place === 'account') && <button onClick={startNew} className="rounded-lg bg-lime px-2.5 py-2 sm:px-4 font-bold text-ink">+ New<span className="max-sm:sr-only"> request</span></button>}
+            <button onClick={() => go('history')} aria-current={place === 'history' ? 'page' : undefined} className={`${tab} ${place === 'history' ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>History<span className="max-sm:sr-only"> ({drafts.length})</span></button>
+            <button onClick={() => go('account')} aria-current={place === 'account' ? 'page' : undefined} className={`${tab} truncate ${place === 'account' ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>{user ? <>Account<span className="max-lg:sr-only">: {user.name}</span></> : 'Log in'}</button>
           </nav>
         </div>
         {drafts.length > 0 && <>
-          <h2 className="mt-4 text-sm text-[#c4d2ea]">Recent on this device</h2>
+          <h2 className="mt-4 text-sm text-[#c4d2ea]">Recent {home}</h2>
           <ul className="mt-1 flex gap-1 overflow-x-auto lg:block">
             {drafts.slice(0, 6).map(d => (
               <li key={d.id} className={`flex shrink-0 items-center rounded-lg lg:mt-1 ${d.id === openId ? 'bg-[#2b4468]' : 'hover:bg-[#1b3352]'}`}>
@@ -90,14 +94,20 @@ export function App() {
             ))}
           </ul>
         </>}
-        <p className="mt-auto hidden pt-6 text-sm text-[#c4d2ea] lg:block">No login. Our server does not store your text.</p>
+        <p className="mt-auto hidden pt-6 text-sm text-[#c4d2ea] lg:block">{user ? 'Your briefs are saved in your account.' : 'No login needed. Without one, we do not store your text.'}</p>
       </aside>
 
       <main className="mx-auto w-full max-w-[1320px] p-4 sm:p-6">
-        {unsaved && <p role="alert" className="mb-4 rounded-lg bg-orange p-3">This browser is not saving drafts. Copy your brief before you close the page.</p>}
+        {problem && <p role="alert" className="mb-4 rounded-lg bg-orange p-3">{{
+          device: 'This browser is not saving drafts. Copy your brief before you close the page.',
+          load: 'We could not open your saved briefs. You can still make new ones.',
+          save: 'Your last changes are not saved in your account yet. We keep trying. Please leave this page open.',
+        }[problem]}{problem !== 'device' && <button onClick={retry} className="ml-2 font-bold underline">Try again</button>}</p>}
         {draft
           ? <BriefView key={draft.id} draft={draft} change={change} />
-          : place === 'history' ? <History drafts={drafts} onOpen={id => go(`brief-${id}`)} onDelete={remove} onDeleteAll={removeAll} onNew={startNew} />
+          : loading && place !== 'account' && place !== '' ? <p role="status" className="p-8 text-center text-lg text-soft">Opening your saved briefs&hellip;</p>
+          : place === 'account' ? (checking ? null : <Account user={user} ready={!loading && problem !== 'load'} onDevice={device.length} inAccount={drafts.length} watch={watch} moveIn={moveIn} leave={leave} onDone={() => go('history')} />)
+          : place === 'history' ? <History user={user} onDevice={device.length} onAccount={() => go('account')} drafts={drafts} onOpen={id => go(`brief-${id}`)} onDelete={remove} onDeleteAll={removeAll} onNew={startNew} />
           : <section className="mx-auto max-w-3xl py-2 sm:py-8">
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Turn a vague client message into a clear brief.</h1>
               <p className="mt-3 text-lg text-soft">AskFirst shows what the client really said, what is unclear and what is missing. It never guesses. It gives you the questions to ask.</p>
@@ -129,34 +139,6 @@ export function App() {
       </main>
     </div>
   )
-}
-
-/** Older way to copy, for browsers that block the clipboard. */
-function copyOldWay(text: string) {
-  const area = document.createElement('textarea')
-  area.value = text
-  area.style.cssText = 'position:fixed;opacity:0'
-  document.body.append(area)
-  area.select()
-  try { return document.execCommand('copy') } catch { return false } finally { area.remove() }
-}
-
-function CopyButton({ text, label, main }: { text: string; label: string; main?: boolean }) {
-  const [state, setState] = useState<'' | 'done' | 'failed'>('')
-  async function copy() {
-    const ok = await (navigator.clipboard?.writeText(text).then(() => true, () => false) ?? false) || copyOldWay(text)
-    setState(ok ? 'done' : 'failed')
-    if (ok) setTimeout(() => setState(''), 2500)
-  }
-  return <><button onClick={copy} className={`rounded-lg border border-pen px-4 py-2 font-bold ${main ? 'bg-pen text-white hover:bg-[#0f37ab]' : 'bg-white text-pen hover:bg-[#eef3ff]'}`}>
-    <span aria-live="polite">{state === 'done' ? 'Copied \u2713' : state === 'failed' ? 'Try again' : label}</span>
-  </button>
-  {state === 'failed' && <div role="alert" className="basis-full">
-    <label className="text-sm font-semibold text-pink">Your browser blocked copying. Select this text and copy it yourself.
-      <textarea readOnly value={text} rows={6} onFocus={e => e.target.select()} className="mt-1 w-full rounded-lg border border-line bg-white p-2 font-normal text-ink" />
-    </label>
-    <button onClick={() => setState('')} className="font-bold text-pen underline">Close</button>
-  </div>}</>
 }
 
 function BriefView({ draft, change }: { draft: Draft; change: (b: Brief) => void }) {

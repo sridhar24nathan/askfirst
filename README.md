@@ -2,7 +2,7 @@
 
 Paste a vague client message. Get a clear draft brief that shows what is **Confirmed**, **Unclear** and **Missing**, and the questions to ask before you quote a price.
 
-**Try it: https://askfirst-irxm.onrender.com** (no login)
+**Try it: https://askfirst-irxm.onrender.com** (no login needed)
 
 The free server sleeps after 15 minutes without visitors. The first visit after that can take about a minute.
 
@@ -37,6 +37,8 @@ Open http://localhost:5173.
 | `ALLOWED_ORIGIN` | No | Lets a web page on another address call the API. |
 | `VITE_API_URL` | No | Set when building the page, if the API is on another address. |
 
+Accounts use a Supabase project. Its address and public key are in `web/src/supabase.ts`, and its tables and function are in `supabase/`. To use your own project, apply the migration, deploy the `account` function with JWT checking off, add your page's address to `ORIGINS` in it, and change those two values.
+
 To run it like the live site, use `npm run build` and then `npm start`. The server then serves the page too, on http://localhost:8787.
 
 ## What it does
@@ -50,7 +52,8 @@ To run it like the live site, use `npm run build` and then `npm start`. The serv
 - Writes up to 7 questions, most important first.
 - Marks your edits as yours, never as the client's words.
 - Copies the brief or the questions. It never sends anything.
-- Keeps a History of past briefs in your browser only. You can search, reopen and delete them.
+- Keeps a History of past briefs. You can search, reopen and delete them. Without an account it stays in your browser.
+- Offers an **optional account**, so the same History opens on your phone and computer. It needs only a username and a password. A recovery code, shown once, resets a forgotten password. You can delete the account and its briefs at any time.
 
 ## How a detail gets its label
 
@@ -70,7 +73,8 @@ npm run typecheck
 npm run eval
 ```
 
-- `npm test` runs 47 automatic tests with a stand-in AI. They need no key.
+- `npm test` runs 52 automatic tests with a stand-in AI. They need no key.
+- `npm run test:accounts` makes two throwaway accounts on the real account service and runs 27 checks. For example, one person cannot read, change or delete the other's briefs, and an old password stops working after a reset. It then deletes both accounts.
 - `npm run eval` sends 25 written requests to the real AI and saves every result in `eval/results.json`. It takes about 6 minutes, because it waits between requests to stay inside the free limits. With a paid key, `npm run eval -- --fast` takes under a minute.
 
 **Real AI results, 1 January 2027**
@@ -115,7 +119,11 @@ All 37 requests are invented. Their expected labels were drafted with AI help an
 - The vague-word list is English only. Other languages can be pasted but have not been tested with the real AI.
 - Free AI limits are small. When they run out, AskFirst says so and keeps your text.
 - The message goes to Groq to be read. Remove private details first.
-- There is no login, so History does not move between devices. Clearing your browser data removes it.
+- Without an account, History does not move between devices, and clearing your browser data removes it.
+- With an account, your briefs and the client messages in them are stored in our database. Other users cannot read them, but the person who runs AskFirst can. The briefs are not end-to-end encrypted.
+- Accounts have no email address, so a lost password and a lost recovery code together mean a lost account.
+- If the same brief is edited on two devices at once, the last save wins.
+- The free database pauses after about a week with little use. AskFirst still makes briefs then, but logging in stops until it is started again.
 - A draft is not an agreement or a contract.
 
 ## What changed from the proposal
@@ -123,6 +131,7 @@ All 37 requests are invented. Their expected labels were drafted with AI help an
 - The two rounds were joined, so three planned extras moved to the roadmap.
 - The second AI check also sees the sentence around the quote. With the quote alone, "in March" from "I am opening a gym in March" became a deadline.
 - The page and the API run together on Render, instead of the page on Vercel. One address means one thing to check and nothing to connect.
+- The proposal said drafts stay only on the device, with no login. That is still how it works unless you choose to create an account. We added accounts because freelancers use both a phone and a computer.
 - Missing topics get fixed questions. The AI writes only the questions about unclear words.
 - The "Checks by code" box shows what was checked and removed in words, instead of a "4 of 4" count.
 

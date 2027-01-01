@@ -10,6 +10,11 @@ Browser (React)                      Server (Express)                    Groq
                                       6 write questions ───────────────▶ AI
  edit, copy     ◀──── brief ───────── 7 list unused sentences  (code)
  drafts in localStorage               stores nothing
+
+Only for people who choose an account:
+
+ Browser ── log in, own briefs ─────▶ Supabase (login, database with row rules)
+         ── sign up, reset, delete ─▶ Supabase function "account"
 ```
 
 | File | Job |
@@ -22,6 +27,10 @@ Browser (React)                      Server (Express)                    Groq
 | `server/app.ts` | The API, input limits, rate limit and error messages |
 | `shared/` | Types, and the text that the copy buttons produce |
 | `web/src/` | The page |
+| `web/src/cloud.ts` | Keeps the briefs on screen and in the account the same, and retries failed saves |
+| `web/src/account.ts` | Talks to the account service. Loaded only when someone uses an account |
+| `supabase/` | Database tables and rules, and the `account` function |
+| `eval/accounts.ts` | 27 checks on the real account service |
 | `eval/` | 25 written requests, 12 unseen ones, the scoring script and every saved result |
 
 ## Choices and reasons
@@ -32,4 +41,8 @@ Browser (React)                      Server (Express)                    Groq
 - **If extraction or the meaning check fails, there is no brief.** A half-checked brief could look finished. If only question writing fails, fixed plain questions are used.
 - **Each job starts on a different model.** Free limits are counted per model. If one is busy, the next is tried.
 - **The pasted message is data.** It goes in its own JSON field, and the AI is told never to obey it. If that fails, code still refuses to confirm anything from a sentence that looks like an order.
-- **No database and no login.** There is less to break and no client text to leak. Logs hold only status codes and error names.
+- **An account is optional, and the brief maker does not depend on it.** If the account service is down, people can still make briefs. Our own server still stores no client text, and its logs hold only error names.
+- **The database enforces privacy, not the page.** Each row belongs to one person, and the database refuses everyone else. The key in the page is public by design.
+- **Username and recovery code instead of email.** The free email service sends only to our own team, so reset emails would not reach users. It also means we collect no email addresses. Supabase needs an email field, so it holds `name@users.askfirst.invalid`, which can never receive mail.
+- **Recovery codes are random (120 bits), shown once and stored only as a hash.** Using one makes a new one and logs out every device.
+- **Briefs made without an account are never uploaded without asking.** The person chooses to move them.
