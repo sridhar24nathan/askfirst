@@ -1,0 +1,96 @@
+import { describe, expect, it } from 'vitest'
+import { briefText, deliverables } from '../shared/brief.ts'
+import type { AI, ExtractionResult } from '../server/ai.ts'
+import { makeBrief } from '../server/pipeline.ts'
+
+type Raw = ExtractionResult['items'][number]
+const raw = (field: Raw['field'], quote: string, value = quote, clear = true, label: string = field): Raw => ({ field, quote, value, clear, label, whyUnclear: clear ? '' : 'Not known.' })
+
+function fake(items: Raw[], over: Partial<AI> = {}, projectType: ExtractionResult['projectType'] = 'website'): AI {
+  return {
+    extract: async () => ({ projectType, items }),
+    check: async claims => ({ results: claims.map(c => ({ id: c.id, verdict: 'says_this' as const, reason: '' })) }),
+    ask: async points => ({ questions: points.map(p => ({ id: p.id, question: `What about ${p.topic}?` })) }),
+    ...over,
+  }
+}
+const BAKERY = 'Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin\u2019s shop. Need it quickly, thanks!'
+const bakery = [
+  raw('purpose', 'modern website for our bakery', 'Website for a bakery'), raw('features', 'online order form'),
+  raw('design', 'like my cousin\u2019s shop', 'Like cousin\u2019s shop', false), raw('deadline', 'quickly', 'In one week'),
+]
+
+describe('makeBrief', () => {
+  it('matches the bakery example in the proposal', async () => {
+    const b = await makeBrief(fake(bakery), BAKERY)
+    const by = (s: string) => b.items.filter(i => i.status === s)
+    expect(by('confirmed').map(i => i.quote)).toEqual(['website for our bakery', 'online order form'])
+    expect(by('unclear').map(i => i.quote).sort()).toEqual(['like my cousin\u2019s shop', 'modern', 'quickly'])
+    expect(by('missing').map(i => i.field)).toEqual(expect.arrayContaining(['payment', 'budget', 'content', 'pages']))
+    expect(b.unused).toEqual([])
+    expect(b.questions.length).toBe(7)
+    const asked = b.questions.map(q => b.items.find(i => i.id === q.itemId)!.quote)
+    expect(asked).toContain('like my cousin\u2019s shop')
+  })
+  it('throws away an invented detail and asks about it instead', async () => {
+    const b = await makeBrief(fake([...bakery, raw('pages', '5 pages')]), BAKERY)
+    expect(b.rejected).toHaveLength(1)
+    expect(b.items.find(i => i.field === 'pages')?.status).toBe('missing')
+  })
+  it('shows a sentence that the AI skipped', async () => {
+    const b = await makeBrief(fake(bakery.filter(i => i.field !== 'design')), BAKERY)
+    expect(b.unused.map(u => u.text)).toEqual(['Something like my cousin\u2019s shop.'])
+  })
+  it('makes stretched and unsure claims Unclear, and drops the stretched wording', async () => {
+    for (const verdict of ['does_not_say_this', 'not_sure'] as const) {
+      const b = await makeBrief(fake([raw('features', 'We sell cakes', 'Online store')], { check: async c => ({ results: c.map(x => ({ id: x.id, verdict, reason: '' })) }) }), 'We sell cakes.')
+      expect(b.items[0]).toMatchObject({ status: 'unclear', value: '\u201cWe sell cakes\u201d' })
+    }
+  })
+  it('treats a missing verdict as not sure', async () => {
+    const b = await makeBrief(fake([raw('features', 'We sell cakes')], { check: async () => ({ results: [] }) }), 'We sell cakes.')
+    expect(b.items[0]!.status).toBe('unclear')
+  })
+  it('sends only the quote and the claim to the meaning check', async () => {
+    let sent: unknown
+    await makeBrief(fake([raw('features', 'contact form')], { check: async c => { sent = c; return { results: [] } } }), 'Secret plan. Add a contact form.')
+    expect(JSON.stringify(sent)).not.toContain('Secret')
+  })
+  it('marks two different budgets Unclear', async () => {
+    const b = await makeBrief(fake([raw('budget', 'Rs. 5000'), raw('budget', '20000 max')]), 'Budget Rs. 5000. Actually 20000 max.')
+    expect(b.items.filter(i => i.field === 'budget').map(i => i.status)).toEqual(['unclear', 'unclear'])
+  })
+  it('keeps a real date Confirmed next to a vague word', async () => {
+    const b = await makeBrief(fake([raw('deadline', 'by 10 January')]), 'Need it soon, by 10 January.')
+    expect(b.items.filter(i => i.field === 'deadline').map(i => i.status)).toEqual(['confirmed'])
+  })
+  it('uses plain questions when the AI fails or writes a bad one', async () => {
+    const failed = await makeBrief(fake(bakery, { ask: async () => { throw new Error('busy') } }), BAKERY)
+    const bad = await makeBrief(fake(bakery, { ask: async p => ({ questions: p.map(x => ({ id: x.id, question: 'We assume 5 pages.' })) }) }), BAKERY)
+    for (const b of [failed, bad]) expect(b.questions.every(q => q.text.endsWith('?'))).toBe(true)
+  })
+  it('never returns a half-checked brief', async () => {
+    await expect(makeBrief(fake(bakery, { check: async () => { throw new Error('down') } }), BAKERY)).rejects.toThrow()
+  })
+  it('does not ask for hosting or payment for a logo', async () => {
+    const b = await makeBrief(fake([raw('purpose', 'a logo')], {}, 'design'), 'I need a logo.')
+    expect(b.items.map(i => i.field)).not.toEqual(expect.arrayContaining(['hosting']))
+    expect(b.items.some(i => i.field === 'payment')).toBe(false)
+  })
+  it('handles a message with no project in it', async () => {
+    const b = await makeBrief(fake([], {}, 'other'), 'Hello')
+    expect(b.items.every(i => i.status === 'missing')).toBe(true)
+    expect(b.questions[0]!.itemId).toBe(b.items[0]!.id)
+  })
+})
+
+describe('copying', () => {
+  it('uses Confirmed items only in the checklist and marks edits as ours', async () => {
+    const b = await makeBrief(fake(bakery), BAKERY)
+    expect(deliverables(b.items).map(i => i.value)).toEqual(['Website for a bakery', 'online order form'])
+    b.items[0] = { ...b.items[0]!, value: 'Bakery site with blog', edited: true }
+    const t = briefText(b, 'Bakery')
+    expect(t).toContain('Bakery site with blog (edited by us)')
+    expect(t).toContain('not an agreement')
+  })
+})
