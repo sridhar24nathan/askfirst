@@ -9,6 +9,9 @@ const ONE_ANSWER: Field[] = ['budget', 'deadline', 'pages']
 
 const tidy = (s: string, max: number) => s.replace(/\s+/g, ' ').trim().slice(0, max)
 
+/** Starts a line with a capital, but leaves names such as "iPhone" alone. */
+const capital = (s: string) => /^\p{Ll}+(?![\p{L}])/u.test(s) ? s[0]!.toUpperCase() + s.slice(1) : s
+
 /** Gate 1 (do the words exist?) and gate 3 (are the words vague?). */
 function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
   const items: Item[] = []
@@ -48,7 +51,7 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
       reason = 'This sentence reads like an order to an AI, not a detail from the client.'
     }
     if (items.some(i => i.start === start && i.end === end && i.field === r.field)) continue
-    items.push({ id: '', field: r.field, label, value: shown, status, quote, start, end, reason })
+    items.push({ id: '', field: r.field, label: capital(label), value: capital(shown), status, quote, start, end, reason })
   }
 
   // Every vague word in the message gets a line, even if the AI skipped it.

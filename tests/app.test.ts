@@ -36,6 +36,13 @@ describe('API', () => {
     expect(r.status).toBe(500)
     expect(JSON.stringify(r.body)).not.toContain('secret')
   })
+  it('stops at the daily limit for everyone', async () => {
+    const app = createApp(ai, { perDay: 1 })
+    await post(app, { message: 'logo' })
+    const r = await post(app, { message: 'logo' })
+    expect(r.status).toBe(429)
+    expect(r.body.error).toContain('today')
+  })
   it('limits repeated use', async () => {
     const app = createApp(ai, { perMinute: 2 })
     await post(app, { message: 'logo' }); await post(app, { message: 'logo' })
