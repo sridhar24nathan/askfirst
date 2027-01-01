@@ -42,6 +42,9 @@ export const LIKE_THIS = new RegExp(
 /** "jaldi nahi", "avasaram illa": here the "not" comes after the word, and must stay with it. */
 export const NOT_AFTER = new RegExp('^\\s+(?:இல்லை|இல்ல|வேண்டாம்|illa|illai|vendam|venam|venda|नहीं|मत|nahi|nahin|nai)(?![\\p{L}\\p{N}\\p{M}])'.normalize('NFC'), 'iu')
 
+/** "Online payment venam", "photo nahi chahiye": the client does not want the thing in front. */
+export const REFUSED = new RegExp('^(.+?)\\s+(?:வேண்டாம்|vendam|venam|venda|(?:नहीं|nahin?)\\s+(?:चाहिए|चाहिये|chah?iye))[\\s.!]*$'.normalize('NFC'), 'iu')
+
 /** The date is about the work: "20 kulla", "tak", or a plain request such as "venum" and "chahiye". */
 export const DUE = new RegExp([
   '(?:க்குள்|க்குள்ள|ுக்குள்)(?![\\p{L}\\p{M}])',

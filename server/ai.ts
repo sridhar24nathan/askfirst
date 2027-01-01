@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FIELDS, PROJECT_TYPES } from '../shared/types.ts'
+import { FIELDS, PROJECT_TYPES, type OpenPoint } from '../shared/types.ts'
 import { isLocal } from './languages.ts'
 
 /**
@@ -25,19 +25,23 @@ export const Extraction = z.object({
     whyUnclear: z.string(),
   })),
 })
+export const ReplyExtraction = z.object({ items: z.array(Extraction.shape.items.element.extend({ answers: z.string() })) })
 export const Verdicts = z.object({
   results: z.array(z.object({ id: z.string(), verdict: z.enum(['says_this', 'does_not_say_this', 'not_sure']), reason: z.string() })),
 })
 export const Asked = z.object({ questions: z.array(z.object({ id: z.string(), question: z.string() })) })
 
 export type ExtractionResult = z.infer<typeof Extraction>
+export type ReplyResult = z.infer<typeof ReplyExtraction>
 export type VerdictResult = z.infer<typeof Verdicts>
 export type AskedResult = z.infer<typeof Asked>
 
 /** What the pipeline needs from an AI. Tests replace it with a fake one. */
 export interface AI {
   extract(message: string): Promise<ExtractionResult>
-  check(claims: { id: string; quote: string; sentence: string; claim: string }[]): Promise<VerdictResult>
+  /** Reads the client's reply to our questions. */
+  reply(reply: string, open: OpenPoint[]): Promise<ReplyResult>
+  check(claims: { id: string; quote: string; sentence: string; claim: string; question?: string }[]): Promise<VerdictResult>
   ask(points: { id: string; topic: string; whyUnclear: string; clientWords: string }[], projectType: string): Promise<AskedResult>
 }
 
@@ -67,6 +71,18 @@ purpose = what is being made, who it is for, or why. pages = how many pages or p
 
 projectType: website, app, design (logo, poster, banner), video, writing, or other.`
 
+const REPLY_NOTE = `
+
+This time client_message is the client's REPLY to the builder's questions. open_points lists what is still open, with the question that was asked and its number.
+- Use the questions only to understand the reply. Quotes come from client_message only, never from a question.
+- answers: the id of the open point this detail answers, or "" when it answers none of them. Numbered answers usually follow the question numbers.
+- A short answer such as "Yes", "No", "5" or "20 January" gets its meaning from the question. Quote the short answer and write the full meaning in value. Example: question "Should customers pay online?", reply "1. Yes, UPI", quote "Yes, UPI", value "Online payment by UPI".
+- "Not sure", "later" or "you decide" is an answer that is not clear. "You decide" means the builder decides.
+- The client wrote the reply: "I" and "we" are the client, "you" is the builder. "You take the photos" means the builder takes the photos.
+- A promise to answer later ("I will check and tell you") is not a detail. Leave it out.
+- One extra page ("also a page about us") is a feature. It does not answer which pages are needed.
+- List new details that nobody asked about too. Return nothing for a point the reply does not answer.`
+
 const CHECK_PROMPT = `For each pair, decide whether the quote, read inside its sentence, says the claim. You see nothing else of the message, on purpose.
 - says_this: a careful reader would agree the quote states the claim. The label before the colon only names the topic.
   Examples: quote "I need a logo", claim "Project: Logo design". Quote "website for our bakery", claim "Project: Website for a bakery".
@@ -90,6 +106,8 @@ const LOCAL_NOTE = {
   ask: '\n\nclientWords may be in Tamil or Hindi. Write the question in English.',
 }
 const withNote = (prompt: string, job: keyof typeof LOCAL_NOTE, texts: string[]) => texts.some(isLocal) ? prompt + LOCAL_NOTE[job] : prompt
+
+const ASKED_NOTE = '\n\nSome pairs have a question. The quote is then the client\'s answer to it, so read them together. Question "Should customers pay online?", quote "Yes" says "Online payment: wanted". The client writes the quote, so "you" is the builder: "you click them" says "Builder takes the photos". A quote that does not answer the question does not say the claim.'
 
 function jsonSchema(schema: z.ZodType) {
   const { $schema: _, ...rest } = z.toJSONSchema(schema) as Record<string, unknown>
@@ -135,6 +153,7 @@ async function callGroq<T>(job: keyof typeof MODELS, system: string, data: unkno
 
 export const groq: AI = {
   extract: message => callGroq('extract', withNote(EXTRACT_PROMPT, 'extract', [message]), { client_message: message }, Extraction),
-  check: claims => callGroq(claims.some(c => isLocal(c.sentence)) ? 'checkLocal' : 'check', withNote(CHECK_PROMPT, 'check', claims.map(c => c.sentence)), { pairs: claims }, Verdicts),
+  reply: (reply, open) => callGroq('extract', withNote(EXTRACT_PROMPT + REPLY_NOTE, 'extract', [reply]), { client_message: reply, open_points: open }, ReplyExtraction),
+  check: claims => callGroq(claims.some(c => isLocal(c.sentence)) ? 'checkLocal' : 'check', withNote(claims.some(c => c.question) ? CHECK_PROMPT + ASKED_NOTE : CHECK_PROMPT, 'check', claims.map(c => c.sentence)), { pairs: claims }, Verdicts),
   ask: (points, projectType) => callGroq('ask', withNote(ASK_PROMPT, 'ask', points.map(p => p.clientWords)), { projectType, points }, Asked),
 }

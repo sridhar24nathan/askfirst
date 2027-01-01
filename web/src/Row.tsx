@@ -27,7 +27,7 @@ export function Row({ item, active, onPick, onChange, onRemove }: Props) {
         className={`field-sizing-content mt-1 w-full resize-none rounded px-1 py-1 hover:bg-paper ${item.status === 'missing' ? 'text-soft italic' : 'font-semibold'}`} />
       <p className="px-1 text-sm text-soft">
         {item.edited ? 'Edited by you. Not shown as the client\u2019s words.'
-          : item.quote ? <><button onClick={onPick} className="text-left font-medium text-pen underline decoration-dotted underline-offset-2">Client wrote: &ldquo;{item.quote}&rdquo;</button>{item.status === 'unclear' && <span className="block">{item.reason}</span>}</>
+          : item.quote ? <><button onClick={onPick} className="text-left font-medium text-pen underline decoration-dotted underline-offset-2">Client {item.from ? 'replied' : 'wrote'}: &ldquo;{item.quote}&rdquo;</button>{item.earlier && <span className="block">Before: &ldquo;{item.earlier.quote}&rdquo;</span>}{item.status === 'unclear' && <span className="block">{item.reason}</span>}</>
           : item.reason}
       </p>
     </li>

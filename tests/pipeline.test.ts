@@ -11,6 +11,7 @@ function fake(items: Raw[], over: Partial<AI> = {}, projectType: ExtractionResul
     extract: async () => ({ projectType, items }),
     check: async claims => ({ results: claims.map(c => ({ id: c.id, verdict: 'says_this' as const, reason: '' })) }),
     ask: async points => ({ questions: points.map(p => ({ id: p.id, question: `What about ${p.topic}?` })) }),
+    reply: async () => ({ items: [] }),
     ...over,
   }
 }

@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "eval": "tsx --env-file-if-exists=.env eval/run.ts",
+    "eval:replies": "tsx --env-file-if-exists=.env eval/replies.ts",
     "test:accounts": "tsx eval/accounts.ts"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "@supabase/supabase-js": "^2.121.0",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
+    "pdfkit": "^0.21.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0",
@@ -33,6 +35,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/pdfkit": "^0.17.7",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/supertest": "^7.2.1",

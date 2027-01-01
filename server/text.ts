@@ -71,6 +71,7 @@ const SMALL_TALK = new RegExp(`^(?:(?:${GREETINGS.join('|')}|${/hi|hii+|hello|he
 /** Sentences that no item quoted, leaving out greetings and thanks. */
 export function findUnused(message: string, used: { start: number | null; end: number | null }[]): Span[] {
   return splitSentences(message).filter(s =>
-    !SMALL_TALK.test(s.text) && !/^[^\s]+(?:\s\S+){0,2}:$/.test(s.text) && // greetings and headings such as "Requirements:"
+    !SMALL_TALK.test(s.text) && !/^\d+[.)]?$/.test(s.text) && // the "1." of a numbered answer
+    !/^[^\s]+(?:\s\S+){0,2}:$/.test(s.text) && // greetings and headings such as "Requirements:"
     !used.some(u => u.start !== null && u.end !== null && u.start < s.end && u.end > s.start))
 }

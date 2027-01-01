@@ -18,14 +18,17 @@ export function loadDrafts(): Draft[] {
 
 /** Returns false when the browser refuses to save, for example when storage is full. */
 export function saveDrafts(list: Draft[]): boolean {
-  try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX_DRAFTS))); return true } catch { return false }
+  const save = (drafts: Draft[]) => { try { localStorage.setItem(KEY, JSON.stringify(drafts)); return true } catch { return false } }
+  const kept = list.slice(0, MAX_DRAFTS)
+  // When the browser's storage is full, the briefs matter more than the old versions of older briefs.
+  return save(kept) || save(kept.map((d, n) => n < 5 ? d : { ...d, brief: { ...d.brief, versions: undefined } }))
 }
 
 /** Finds briefs that contain every word typed, in the title, the message or any line. */
 export function searchDrafts(list: Draft[], query: string): Draft[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   return list.filter(d => {
-    const text = [d.title, d.brief.message, ...d.brief.items.map(i => `${i.label} ${i.value}`), ...d.brief.questions.map(q => q.text)].join(' ').toLowerCase()
+    const text = [d.title, d.brief.message, ...(d.brief.replies ?? []).map(r => r.text), ...d.brief.items.map(i => `${i.label} ${i.value}`), ...d.brief.questions.map(q => q.text)].join(' ').toLowerCase()
     return words.every(w => text.includes(w))
   })
 }

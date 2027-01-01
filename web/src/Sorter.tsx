@@ -26,7 +26,7 @@ export function Sorter({ message, brief, slow, onStatus, onOpen, off }: Props) {
     if (i.status === 'missing') return { id: i.id, kind: 'missing', text: short(i.label || 'New line') }
     if (!first.current.has(i.id)) first.current.set(i.id, { value: i.value, text: i.edited ? i.value : i.quote || i.value })
     const was = first.current.get(i.id)!
-    return { id: i.id, kind: i.status, text: short((i.value === was.value ? was.text : i.value) || i.label || 'New line'), ...(!i.edited && i.start !== null && i.end !== null && { start: i.start, end: i.end }) }
+    return { id: i.id, kind: i.status, text: short((i.value === was.value ? was.text : i.value) || i.label || 'New line'), ...(!i.edited && !i.from && i.start !== null && i.end !== null && { start: i.start, end: i.end }) }
   }
   const latest = useRef<Piece[]>([])
   latest.current = brief ? [...brief.items].sort((a, b) => Number(!!b.edited) - Number(!!a.edited)).map(toPiece) : [] // changed lines first, so you see them land
@@ -59,7 +59,7 @@ export function Sorter({ message, brief, slow, onStatus, onOpen, off }: Props) {
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <p className="display truncate text-xl font-bold">{item.label || 'New line'}</p>
-            <p className="mt-0.5 line-clamp-3 text-soft">{item.status === 'missing' ? question?.text ?? 'The client never said this.' : item.quote && !item.edited ? <>Client wrote: &ldquo;{item.quote}&rdquo;</> : item.value}</p>
+            <p className="mt-0.5 line-clamp-3 text-soft">{item.status === 'missing' ? question?.text ?? 'The client never said this.' : item.quote && !item.edited ? <>Client {item.from ? 'replied' : 'wrote'}: &ldquo;{item.quote}&rdquo;</> : item.value}</p>
           </div>
           <button onClick={() => setPicked('')} aria-label="Close" className="size-9 shrink-0 rounded-full bg-paper text-xl leading-none text-soft hover:text-ink">&times;</button>
         </div>

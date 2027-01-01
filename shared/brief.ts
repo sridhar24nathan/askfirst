@@ -4,7 +4,7 @@ import type { Brief, Item } from './types.ts'
 export const deliverables = (items: Item[]) =>
   items.filter(i => i.status === 'confirmed' && i.value.trim() && ['purpose', 'pages', 'features', 'payment'].includes(i.field))
 
-const line = (i: Item) => `- ${i.label.trim() ? `${i.label.trim()}: ` : ''}${i.value.trim()}${i.edited ? ' (edited by us)' : i.quote ? ` [client wrote: "${i.quote}"]` : ''}`
+const line = (i: Item) => `- ${i.label.trim() ? `${i.label.trim()}: ` : ''}${i.value.trim()}${i.edited ? ' (edited by us)' : i.quote ? ` [client ${i.from ? 'replied' : 'wrote'}: "${i.quote}"]` : ''}`
 
 const asked = (b: Pick<Brief, 'questions'>) => b.questions.map(q => q.text.trim()).filter(Boolean)
 

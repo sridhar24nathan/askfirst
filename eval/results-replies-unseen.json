@@ -1,0 +1,966 @@
+[
+ {
+  "id": "u1-list",
+  "seconds": 4.377,
+  "right": 6,
+  "total": 6,
+  "wrong": [],
+  "fake": 0,
+  "brief": {
+   "message": "Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin’s shop. Need it quickly, thanks!",
+   "projectType": "website",
+   "unused": [],
+   "rejected": [],
+   "sentenceCount": 9,
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website for a bakery",
+     "status": "confirmed",
+     "quote": "website for our bakery",
+     "start": 21,
+     "end": 43,
+     "reason": ""
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Order form",
+     "value": "Online order form",
+     "status": "confirmed",
+     "quote": "online order form",
+     "start": 63,
+     "end": 80,
+     "reason": ""
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "28 Feb",
+     "status": "confirmed",
+     "quote": "28 Feb",
+     "start": 7,
+     "end": 13,
+     "reason": "The client wrote this.",
+     "from": 1,
+     "earlier": {
+      "quote": "quickly",
+      "start": 123,
+      "end": 130
+     }
+    },
+    {
+     "id": "i6",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "Online payment via Razorpay",
+     "status": "confirmed",
+     "quote": "yes, razorpay",
+     "start": 44,
+     "end": 57,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "25k",
+     "status": "confirmed",
+     "quote": "25k",
+     "start": 23,
+     "end": 26,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Text and photos",
+     "value": "Photos taken at shop by client",
+     "status": "confirmed",
+     "quote": "you click them at our shop",
+     "start": 67,
+     "end": 93,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i9",
+     "field": "pages",
+     "label": "Pages",
+     "value": "5 pages",
+     "status": "confirmed",
+     "quote": "5",
+     "start": 102,
+     "end": 103,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Example to follow",
+     "value": "Like cousin’s shop",
+     "status": "unclear",
+     "quote": "like my cousin’s shop",
+     "start": 92,
+     "end": 113,
+     "reason": ""
+    },
+    {
+     "id": "i5",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern",
+     "status": "unclear",
+     "quote": "modern",
+     "start": 14,
+     "end": 20,
+     "reason": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "q5",
+     "itemId": "i3",
+     "text": "What do you like about your cousin’s shop? Please share the link."
+    },
+    {
+     "id": "q6",
+     "itemId": "i5",
+     "text": "What does modern mean for you? Any colours?"
+    }
+   ],
+   "replies": [
+    {
+     "text": "Date - 28 Feb\nBudget - 25k\nOnline payment - yes, razorpay\nPhotos - you click them at our shop\nPages - 5",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "u2-partial",
+  "seconds": 5.649,
+  "right": 4,
+  "total": 5,
+  "wrong": [
+   "Style: expected confirmed, got unclear (Modern)"
+  ],
+  "fake": 0,
+  "brief": {
+   "message": "Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin’s shop. Need it quickly, thanks!",
+   "projectType": "website",
+   "unused": [],
+   "rejected": [
+    {
+     "label": "Deadline",
+     "value": "needs website quickly",
+     "quote": "quickly"
+    }
+   ],
+   "sentenceCount": 7,
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website for a bakery",
+     "status": "confirmed",
+     "quote": "website for our bakery",
+     "start": 21,
+     "end": 43,
+     "reason": ""
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Order form",
+     "value": "Online order form",
+     "status": "confirmed",
+     "quote": "online order form",
+     "start": 63,
+     "end": 80,
+     "reason": ""
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "Fixed budget of Rs. 12,500",
+     "status": "confirmed",
+     "quote": "Rs. 12,500",
+     "start": 88,
+     "end": 98,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "n1",
+     "field": "design",
+     "label": "Colour",
+     "value": "Pastel pink colour",
+     "status": "confirmed",
+     "quote": "pastel pink",
+     "start": 20,
+     "end": 31,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Example to follow",
+     "value": "Will provide cousin shop link later",
+     "status": "unclear",
+     "quote": "Cousin shop link I will send later",
+     "start": 33,
+     "end": 67,
+     "reason": "link not yet provided",
+     "from": 1,
+     "earlier": {
+      "quote": "like my cousin’s shop",
+      "start": 92,
+      "end": 113
+     }
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "Quickly",
+     "status": "unclear",
+     "quote": "quickly",
+     "start": 123,
+     "end": 130,
+     "reason": ""
+    },
+    {
+     "id": "i5",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern",
+     "status": "unclear",
+     "quote": "modern",
+     "start": 14,
+     "end": 20,
+     "reason": ""
+    },
+    {
+     "id": "i6",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Text and photos",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i9",
+     "field": "pages",
+     "label": "Pages",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "q0",
+     "itemId": "i4",
+     "text": "By what date do you need the website?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i6",
+     "text": "Should customers pay online? If yes, which methods?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i8",
+     "text": "Who will give the text and photos?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i9",
+     "text": "Which pages do you need?"
+    },
+    {
+     "id": "q6",
+     "itemId": "i5",
+     "text": "What does modern mean for you? Any colours?"
+    },
+    {
+     "id": "n2",
+     "itemId": "i3",
+     "text": "When will you send the cousin shop link?"
+    }
+   ],
+   "replies": [
+    {
+     "text": "For colours we like pastel pink. Cousin shop link I will send later. Budget is fixed at Rs. 12,500.",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "u3-no-payment",
+  "seconds": 4.323,
+  "right": 3,
+  "total": 3,
+  "wrong": [],
+  "fake": 0,
+  "brief": {
+   "message": "Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin’s shop. Need it quickly, thanks!",
+   "projectType": "website",
+   "unused": [],
+   "rejected": [],
+   "sentenceCount": 10,
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website for a bakery",
+     "status": "confirmed",
+     "quote": "website for our bakery",
+     "start": 21,
+     "end": 43,
+     "reason": ""
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Order form",
+     "value": "Online order form",
+     "status": "confirmed",
+     "quote": "online order form",
+     "start": 63,
+     "end": 80,
+     "reason": ""
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "Any time before Diwali",
+     "status": "confirmed",
+     "quote": "Any time before Diwali is ok",
+     "start": 33,
+     "end": 61,
+     "reason": "The client wrote this.",
+     "from": 1,
+     "earlier": {
+      "quote": "quickly",
+      "start": 123,
+      "end": 130
+     }
+    },
+    {
+     "id": "i6",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "Cash on delivery only",
+     "status": "confirmed",
+     "quote": "No, only cash on delivery",
+     "start": 3,
+     "end": 28,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Example to follow",
+     "value": "Like cousin’s shop",
+     "status": "unclear",
+     "quote": "like my cousin’s shop",
+     "start": 92,
+     "end": 113,
+     "reason": ""
+    },
+    {
+     "id": "i5",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern",
+     "status": "unclear",
+     "quote": "modern",
+     "start": 14,
+     "end": 20,
+     "reason": ""
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "Budget to be discussed",
+     "status": "unclear",
+     "quote": "We can discuss",
+     "start": 66,
+     "end": 80,
+     "reason": "Budget amount not specified",
+     "from": 1
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Text and photos",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i9",
+     "field": "pages",
+     "label": "Pages",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "q3",
+     "itemId": "i8",
+     "text": "Who will give the text and photos?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i9",
+     "text": "Which pages do you need?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i3",
+     "text": "What do you like about your cousin’s shop? Please share the link."
+    },
+    {
+     "id": "q6",
+     "itemId": "i5",
+     "text": "What does modern mean for you? Any colours?"
+    },
+    {
+     "id": "n1",
+     "itemId": "i7",
+     "text": "What is your budget for the website?"
+    }
+   ],
+   "replies": [
+    {
+     "text": "3. No, only cash on delivery. 1. Any time before Diwali is ok. 2. We can discuss.",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "u4-tamil",
+  "seconds": 4.388,
+  "right": 4,
+  "total": 4,
+  "wrong": [],
+  "fake": 0,
+  "brief": {
+   "message": "Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin’s shop. Need it quickly, thanks!",
+   "projectType": "website",
+   "unused": [],
+   "rejected": [],
+   "sentenceCount": 7,
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website for a bakery",
+     "status": "confirmed",
+     "quote": "website for our bakery",
+     "start": 21,
+     "end": 43,
+     "reason": ""
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Order form",
+     "value": "Online order form",
+     "status": "confirmed",
+     "quote": "online order form",
+     "start": 63,
+     "end": 80,
+     "reason": ""
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "Budget 10,000 rupees",
+     "status": "confirmed",
+     "quote": "பட்ஜெட் 10,000 ரூபாய்",
+     "start": 35,
+     "end": 56,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i9",
+     "field": "pages",
+     "label": "Pages",
+     "value": "Home, Menu, Contact pages",
+     "status": "confirmed",
+     "quote": "பக்கங்கள்: முகப்பு, மெனு, தொடர்பு",
+     "start": 0,
+     "end": 33,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Example to follow",
+     "value": "Like cousin’s shop",
+     "status": "unclear",
+     "quote": "like my cousin’s shop",
+     "start": 92,
+     "end": 113,
+     "reason": ""
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "Date not decided yet",
+     "status": "unclear",
+     "quote": "தேதி இன்னும் முடிவு பண்ணல",
+     "start": 58,
+     "end": 83,
+     "reason": "Client hasn't set a deadline",
+     "from": 1,
+     "earlier": {
+      "quote": "quickly",
+      "start": 123,
+      "end": 130
+     }
+    },
+    {
+     "id": "i5",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern",
+     "status": "unclear",
+     "quote": "modern",
+     "start": 14,
+     "end": 20,
+     "reason": ""
+    },
+    {
+     "id": "i6",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Text and photos",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "q2",
+     "itemId": "i6",
+     "text": "Should customers pay online? If yes, which methods?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i8",
+     "text": "Who will give the text and photos?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i3",
+     "text": "What do you like about your cousin’s shop? Please share the link."
+    },
+    {
+     "id": "q6",
+     "itemId": "i5",
+     "text": "What does modern mean for you? Any colours?"
+    },
+    {
+     "id": "n1",
+     "itemId": "i4",
+     "text": "When do you need the website finished?"
+    }
+   ],
+   "replies": [
+    {
+     "text": "பக்கங்கள்: முகப்பு, மெனு, தொடர்பு. பட்ஜெட் 10,000 ரூபாய். தேதி இன்னும் முடிவு பண்ணல.",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "u5-hinglish",
+  "seconds": 3.477,
+  "right": 5,
+  "total": 5,
+  "wrong": [],
+  "fake": 0,
+  "brief": {
+   "message": "Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin’s shop. Need it quickly, thanks!",
+   "projectType": "website",
+   "unused": [],
+   "rejected": [],
+   "sentenceCount": 7,
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website for a bakery",
+     "status": "confirmed",
+     "quote": "website for our bakery",
+     "start": 21,
+     "end": 43,
+     "reason": ""
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Order form",
+     "value": "Online order form",
+     "status": "confirmed",
+     "quote": "online order form",
+     "start": 63,
+     "end": 80,
+     "reason": ""
+    },
+    {
+     "id": "i6",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "No online payment needed now",
+     "status": "confirmed",
+     "quote": "Online payment nahi chahiye abhi",
+     "start": 0,
+     "end": 32,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "Budget not more than 8000",
+     "status": "confirmed",
+     "quote": "Budget 8000 se zyada nahi",
+     "start": 53,
+     "end": 78,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i9",
+     "field": "pages",
+     "label": "Pages",
+     "value": "5 pages needed",
+     "status": "confirmed",
+     "quote": "5 pages kaafi hai",
+     "start": 34,
+     "end": 51,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Example to follow",
+     "value": "Like cousin’s shop",
+     "status": "unclear",
+     "quote": "like my cousin’s shop",
+     "start": 92,
+     "end": 113,
+     "reason": ""
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "Quickly",
+     "status": "unclear",
+     "quote": "quickly",
+     "start": 123,
+     "end": 130,
+     "reason": ""
+    },
+    {
+     "id": "i5",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern",
+     "status": "unclear",
+     "quote": "modern",
+     "start": 14,
+     "end": 20,
+     "reason": ""
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Text and photos",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "q0",
+     "itemId": "i4",
+     "text": "By what date do you need the website?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i8",
+     "text": "Who will give the text and photos?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i3",
+     "text": "What do you like about your cousin’s shop? Please share the link."
+    },
+    {
+     "id": "q6",
+     "itemId": "i5",
+     "text": "What does modern mean for you? Any colours?"
+    }
+   ],
+   "replies": [
+    {
+     "text": "Online payment nahi chahiye abhi. 5 pages kaafi hai. Budget 8000 se zyada nahi.",
+     "at": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "u6-extra",
+  "seconds": 3.143,
+  "right": 5,
+  "total": 5,
+  "wrong": [],
+  "fake": 0,
+  "brief": {
+   "message": "Hi, we need a modern website for our bakery. It should have an online order form. Something like my cousin’s shop. Need it quickly, thanks!",
+   "projectType": "website",
+   "unused": [
+    {
+     "text": "Everything else I will tell on Monday.",
+     "start": 85,
+     "end": 123,
+     "from": 1
+    }
+   ],
+   "rejected": [],
+   "sentenceCount": 6,
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website for a bakery",
+     "status": "confirmed",
+     "quote": "website for our bakery",
+     "start": 21,
+     "end": 43,
+     "reason": ""
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Order form",
+     "value": "Online order form",
+     "status": "confirmed",
+     "quote": "online order form",
+     "start": 63,
+     "end": 80,
+     "reason": ""
+    },
+    {
+     "id": "n1",
+     "field": "features",
+     "label": "Area field",
+     "value": "Form should ask for area",
+     "status": "confirmed",
+     "quote": "the form must ask for the area",
+     "start": 53,
+     "end": 83,
+     "reason": "The client wrote this.",
+     "from": 1
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Example to follow",
+     "value": "Like cousin’s shop",
+     "status": "unclear",
+     "quote": "like my cousin’s shop",
+     "start": 92,
+     "end": 113,
+     "reason": ""
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "Quickly",
+     "status": "unclear",
+     "quote": "quickly",
+     "start": 123,
+     "end": 130,
+     "reason": ""
+    },
+    {
+     "id": "i5",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern",
+     "status": "unclear",
+     "quote": "modern",
+     "start": 14,
+     "end": 20,
+     "reason": ""
+    },
+    {
+     "id": "i6",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Text and photos",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    },
+    {
+     "id": "i9",
+     "field": "pages",
+     "label": "Pages",
+     "value": "",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": ""
+    }
+   ],
+   "questions": [
+    {
+     "id": "q0",
+     "itemId": "i4",
+     "text": "By what date do you need the website?"
+    },
+    {
+     "id": "q1",
+     "itemId": "i7",
+     "text": "What is your budget for this project?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i6",
+     "text": "Should customers pay online? If yes, which methods?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i8",
+     "text": "Who will give the text and photos?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i9",
+     "text": "Which pages do you need?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i3",
+     "text": "What do you like about your cousin’s shop? Please share the link."
+    },
+    {
+     "id": "q6",
+     "itemId": "i5",
+     "text": "What does modern mean for you? Any colours?"
+    }
+   ],
+   "replies": [
+    {
+     "text": "One more thing, we deliver only inside Coimbatore so the form must ask for the area. Everything else I will tell on Monday.",
+     "at": 0
+    }
+   ]
+  }
+ }
+]

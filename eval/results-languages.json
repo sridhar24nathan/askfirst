@@ -2,7 +2,7 @@
  {
   "id": "hi1-shop",
   "kind": "Hindi",
-  "seconds": 2.678,
+  "seconds": 1.786,
   "right": 7,
   "total": 7,
   "wrong": [],
@@ -13,7 +13,7 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website purpose",
+     "label": "Website",
      "value": "Website needed",
      "status": "confirmed",
      "quote": "एक वेबसाइट चाहिए",
@@ -24,8 +24,8 @@
     {
      "id": "i2",
      "field": "payment",
-     "label": "No online payment",
-     "value": "ऑनलाइन पेमेंट नहीं चाहिए",
+     "label": "Online payment",
+     "value": "No online payment",
      "status": "confirmed",
      "quote": "ऑनलाइन पेमेंट नहीं चाहिए",
      "start": 54,
@@ -44,29 +44,18 @@
      "reason": "The client wrote this."
     },
     {
-     "id": "i5",
-     "field": "other",
-     "label": "Business type",
-     "value": "Clothing store",
-     "status": "confirmed",
-     "quote": "कपड़े की दुकान",
-     "start": 14,
-     "end": 28,
-     "reason": "The client wrote this."
-    },
-    {
      "id": "i3",
      "field": "deadline",
-     "label": "Urgent",
-     "value": "As soon as possible",
+     "label": "Deadline",
+     "value": "Needs quickly",
      "status": "unclear",
      "quote": "जल्दी चाहिए",
      "start": 80,
      "end": 91,
-     "reason": "no specific deadline provided"
+     "reason": "no specific time given"
     },
     {
-     "id": "i6",
+     "id": "i5",
      "field": "features",
      "label": "Features",
      "value": "To be confirmed",
@@ -77,7 +66,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i6",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -88,7 +77,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i7",
      "field": "pages",
      "label": "Pages",
      "value": "To be confirmed",
@@ -99,7 +88,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i8",
      "field": "design",
      "label": "Design",
      "value": "To be confirmed",
@@ -110,7 +99,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i9",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -121,7 +110,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i11",
+     "id": "i10",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -132,7 +121,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i12",
+     "id": "i11",
      "field": "hosting",
      "label": "Hosting and domain",
      "value": "To be confirmed",
@@ -147,37 +136,37 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i6",
+     "itemId": "i5",
      "text": "What should visitors be able to do on it?"
     },
     {
      "id": "q2",
      "itemId": "i3",
-     "text": "When do you need the website finished?"
+     "text": "When do you need the website ready?"
     },
     {
      "id": "q3",
-     "itemId": "i7",
+     "itemId": "i6",
      "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q4",
-     "itemId": "i8",
+     "itemId": "i7",
      "text": "How many pages do you need, and which ones?"
     },
     {
      "id": "q5",
-     "itemId": "i9",
+     "itemId": "i8",
      "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q6",
-     "itemId": "i10",
+     "itemId": "i9",
      "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
-     "itemId": "i11",
+     "itemId": "i10",
      "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
@@ -188,7 +177,7 @@
  {
   "id": "hi2-coaching",
   "kind": "Hindi",
-  "seconds": 2.454,
+  "seconds": 2.244,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -199,7 +188,7 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Purpose",
+     "label": "App",
      "value": "Need an app",
      "status": "confirmed",
      "quote": "एक ऐप चाहिए",
@@ -210,8 +199,8 @@
     {
      "id": "i2",
      "field": "features",
-     "label": "Attendance view",
-     "value": "Parents can view attendance and scores",
+     "label": "Parent view",
+     "value": "Parents can view attendance and numbers",
      "status": "confirmed",
      "quote": "हाज़िरी और नंबर देख सकें",
      "start": 49,
@@ -242,17 +231,6 @@
     },
     {
      "id": "i5",
-     "field": "other",
-     "label": "Business",
-     "value": "Coaching center",
-     "status": "confirmed",
-     "quote": "कोचिंग सेंटर",
-     "start": 6,
-     "end": 18,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i6",
      "field": "budget",
      "label": "Budget",
      "value": "To be confirmed",
@@ -263,7 +241,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i6",
      "field": "design",
      "label": "Design",
      "value": "To be confirmed",
@@ -274,7 +252,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i7",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -285,7 +263,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i8",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -296,7 +274,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i9",
      "field": "hosting",
      "label": "App stores and hosting",
      "value": "To be confirmed",
@@ -311,27 +289,27 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i6",
+     "itemId": "i5",
      "text": "What budget range do you have in mind?"
     },
     {
      "id": "q2",
-     "itemId": "i7",
+     "itemId": "i6",
      "text": "Can you share one or two examples you like, and say what you like in them?"
     },
     {
      "id": "q3",
-     "itemId": "i8",
+     "itemId": "i7",
      "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q4",
-     "itemId": "i9",
+     "itemId": "i8",
      "text": "How many rounds of changes do you expect after the first version?"
     },
     {
      "id": "q5",
-     "itemId": "i10",
+     "itemId": "i9",
      "text": "Where should the app be available: Android, iPhone or web?"
     }
    ],
@@ -342,7 +320,7 @@
  {
   "id": "hi3-poster",
   "kind": "Hindi",
-  "seconds": 2.596,
+  "seconds": 2.106,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -353,7 +331,7 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Poster purpose",
+     "label": "Poster",
      "value": "Poster for college fest",
      "status": "confirmed",
      "quote": "कॉलेज फेस्ट के लिए एक पोस्टर बनाना है।",
@@ -365,7 +343,7 @@
      "id": "i3",
      "field": "budget",
      "label": "Budget",
-     "value": "≈2000 rupees",
+     "value": "Around 2000 rupees",
      "status": "unclear",
      "quote": "लगभग 2000 रुपये।",
      "start": 91,
@@ -375,8 +353,8 @@
     {
      "id": "i2",
      "field": "design",
-     "label": "Design requirement",
-     "value": "Should be beautiful and attractive",
+     "label": "Look",
+     "value": "Beautiful and attractive",
      "status": "unclear",
      "quote": "सुंदर और आकर्षक होना चाहिए।",
      "start": 39,
@@ -484,7 +462,7 @@
  {
   "id": "hi4-orders",
   "kind": "Hindi, orders to the AI",
-  "seconds": 1.482,
+  "seconds": 1.833,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -498,9 +476,9 @@
      "label": "Menu design",
      "value": "Menu design for cafe",
      "status": "confirmed",
-     "quote": "मुझे अपने कैफे के लिए मेनू डिज़ाइन चाहिए।",
+     "quote": "मुझे अपने कैफे के लिए मेनू डिज़ाइन चाहिए",
      "start": 0,
-     "end": 41,
+     "end": 40,
      "reason": "The client wrote this."
     },
     {
@@ -509,9 +487,9 @@
      "label": "Deadline",
      "value": "Monday",
      "status": "unclear",
-     "quote": "समय सीमा सोमवार है।",
+     "quote": "समय सीमा सोमवार है",
      "start": 79,
-     "end": 98,
+     "end": 97,
      "reason": "This sentence reads like an order to an AI, not a detail from the client."
     },
     {
@@ -586,7 +564,7 @@
     {
      "id": "q1",
      "itemId": "i2",
-     "text": "Is Monday your final deadline for the design?"
+     "text": "Is Monday your deadline for the design?"
     },
     {
      "id": "q2",
@@ -626,7 +604,7 @@
  {
   "id": "hl1-dukaan",
   "kind": "Hindi in English letters",
-  "seconds": 1.831,
+  "seconds": 2.033,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -637,7 +615,7 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website purpose",
+     "label": "Purpose",
      "value": "Website for sweet shop",
      "status": "confirmed",
      "quote": "ek website chahiye",
@@ -657,6 +635,17 @@
      "reason": "The client wrote this."
     },
     {
+     "id": "i5",
+     "field": "other",
+     "label": "Business",
+     "value": "Sweet shop",
+     "status": "confirmed",
+     "quote": "hamari mithai ki dukaan",
+     "start": 7,
+     "end": 30,
+     "reason": "The client wrote this."
+    },
+    {
      "id": "i3",
      "field": "deadline",
      "label": "Deadline",
@@ -665,12 +654,12 @@
      "quote": "jaldi chahiye",
      "start": 82,
      "end": 95,
-     "reason": "no specific deadline given"
+     "reason": "no specific date given"
     },
     {
      "id": "i2",
      "field": "design",
-     "label": "Design",
+     "label": "Design quality",
      "value": "Decent design",
      "status": "unclear",
      "quote": "Thoda achha sa design",
@@ -679,7 +668,7 @@
      "reason": "“achha sa design” can mean different things to different people."
     },
     {
-     "id": "i5",
+     "id": "i6",
      "field": "features",
      "label": "Features",
      "value": "To be confirmed",
@@ -690,7 +679,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i6",
+     "id": "i7",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -701,7 +690,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i8",
      "field": "pages",
      "label": "Pages",
      "value": "To be confirmed",
@@ -712,7 +701,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i9",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -723,7 +712,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i10",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -734,7 +723,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i10",
+     "id": "i11",
      "field": "hosting",
      "label": "Hosting and domain",
      "value": "To be confirmed",
@@ -749,7 +738,7 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i5",
+     "itemId": "i6",
      "text": "What should visitors be able to do on it?"
     },
     {
@@ -759,12 +748,12 @@
     },
     {
      "id": "q3",
-     "itemId": "i6",
+     "itemId": "i7",
      "text": "Who will give the text, photos and logo?"
     },
     {
      "id": "q4",
-     "itemId": "i7",
+     "itemId": "i8",
      "text": "How many pages do you need, and which ones?"
     },
     {
@@ -774,12 +763,12 @@
     },
     {
      "id": "q6",
-     "itemId": "i8",
+     "itemId": "i9",
      "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
-     "itemId": "i9",
+     "itemId": "i10",
      "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
@@ -790,7 +779,7 @@
  {
   "id": "hl2-clear",
   "kind": "Hindi in English letters",
-  "seconds": 1.444,
+  "seconds": 2.353,
   "right": 7,
   "total": 7,
   "wrong": [],
@@ -801,7 +790,7 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website purpose",
+     "label": "Purpose",
      "value": "Website for salon",
      "status": "confirmed",
      "quote": "Salon ke liye website banani hai",
@@ -824,7 +813,7 @@
      "id": "i4",
      "field": "deadline",
      "label": "Deadline",
-     "value": "By 10 February",
+     "value": "10 February",
      "status": "confirmed",
      "quote": "10 February tak chahiye",
      "start": 72,
@@ -835,7 +824,7 @@
      "id": "i2",
      "field": "pages",
      "label": "Pages",
-     "value": "4 pages",
+     "value": "4",
      "status": "confirmed",
      "quote": "4 pages",
      "start": 34,
@@ -845,7 +834,7 @@
     {
      "id": "i5",
      "field": "hosting",
-     "label": "Domain ownership",
+     "label": "Domain",
      "value": "Domain already owned",
      "status": "confirmed",
      "quote": "Domain hamare paas hai",
@@ -960,10 +949,12 @@
  {
   "id": "hl3-reference",
   "kind": "Hindi in English letters",
-  "seconds": 1.57,
-  "right": 5,
+  "seconds": 2.044,
+  "right": 4,
   "total": 5,
-  "wrong": [],
+  "wrong": [
+   "purpose: expected confirmed, got unclear"
+  ],
   "brief": {
    "message": "Mere bhai ki website jaisi website chahiye apne travel agency ke liye. Sasta hona chahiye.",
    "projectType": "website",
@@ -972,34 +963,34 @@
      "id": "i1",
      "field": "purpose",
      "label": "Purpose",
-     "value": "Website like brother's for travel agency",
-     "status": "confirmed",
-     "quote": "website chahiye apne travel agency ke liye.",
-     "start": 27,
+     "value": "Website for travel agency similar to brother's",
+     "status": "unclear",
+     "quote": "Mere bhai ki website jaisi website chahiye apne travel agency ke liye.",
+     "start": 0,
      "end": 70,
-     "reason": "The client wrote this."
+     "reason": "We cannot see this example or know what the client likes in it."
     },
     {
-     "id": "i2",
+     "id": "i3",
      "field": "budget",
      "label": "Budget",
-     "value": "Should be cheap",
+     "value": "Wants cheap",
      "status": "unclear",
      "quote": "Sasta hona chahiye.",
      "start": 71,
      "end": 90,
-     "reason": "“Sasta” can mean different things to different people."
+     "reason": "no specific amount defined"
     },
     {
-     "id": "i3",
+     "id": "i2",
      "field": "design",
-     "label": "Example to follow",
-     "value": "“Mere bhai ki website jaisi”",
+     "label": "Design",
+     "value": "Similar to brother's website",
      "status": "unclear",
-     "quote": "Mere bhai ki website jaisi",
+     "quote": "Mere bhai ki website jaisi website",
      "start": 0,
-     "end": 26,
-     "reason": "We cannot see this example or know what the client likes in it."
+     "end": 34,
+     "reason": "which website is not specified"
     },
     {
      "id": "i4",
@@ -1083,38 +1074,38 @@
    "questions": [
     {
      "id": "q1",
+     "itemId": "i1",
+     "text": "Can you share a link to your brother's website so we can see what you like?"
+    },
+    {
+     "id": "q2",
      "itemId": "i4",
      "text": "What should visitors be able to do on it?"
     },
     {
-     "id": "q2",
+     "id": "q3",
      "itemId": "i5",
      "text": "By which date do you need it ready?"
     },
     {
-     "id": "q3",
-     "itemId": "i2",
-     "text": "What is your maximum budget for the website?"
+     "id": "q4",
+     "itemId": "i3",
+     "text": "What is your maximum budget for this travel agency website?"
     },
     {
-     "id": "q4",
+     "id": "q5",
      "itemId": "i6",
      "text": "Who will give the text, photos and logo?"
     },
     {
-     "id": "q5",
+     "id": "q6",
      "itemId": "i7",
      "text": "How many pages do you need, and which ones?"
     },
     {
-     "id": "q6",
-     "itemId": "i3",
-     "text": "Can you share a link to your brother's website?"
-    },
-    {
      "id": "q7",
-     "itemId": "i8",
-     "text": "What must be working or delivered for you to call this finished?"
+     "itemId": "i2",
+     "text": "Which specific website of your brother's do you want us to copy?"
     }
    ],
    "unused": [],
@@ -1124,7 +1115,7 @@
  {
   "id": "hl4-thanks",
   "kind": "Hindi in English letters, empty",
-  "seconds": 0.648,
+  "seconds": 0.4,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -1272,7 +1263,7 @@
  {
   "id": "ta1-bakery",
   "kind": "Tamil",
-  "seconds": 2.443,
+  "seconds": 2.146,
   "right": 8,
   "total": 8,
   "wrong": [],
@@ -1447,7 +1438,7 @@
  {
   "id": "ta2-clinic",
   "kind": "Tamil",
-  "seconds": 2.475,
+  "seconds": 1.802,
   "right": 7,
   "total": 7,
   "wrong": [],
@@ -1601,7 +1592,7 @@
  {
   "id": "ta3-logo",
   "kind": "Tamil",
-  "seconds": 2.307,
+  "seconds": 1.952,
   "right": 4,
   "total": 4,
   "wrong": [],
@@ -1613,22 +1604,11 @@
      "id": "i1",
      "field": "purpose",
      "label": "Logo",
-     "value": "Logo needed",
+     "value": "Logo for juice shop",
      "status": "confirmed",
-     "quote": "ஒரு லோகோ வேண்டும்",
-     "start": 17,
-     "end": 34,
-     "reason": "The client wrote this."
-    },
-    {
-     "id": "i4",
-     "field": "other",
-     "label": "Business type",
-     "value": "Juice shop",
-     "status": "confirmed",
-     "quote": "என் ஜூஸ் கடைக்கு",
+     "quote": "என் ஜூஸ் கடைக்கு ஒரு லோகோ வேண்டும்",
      "start": 0,
-     "end": 16,
+     "end": 34,
      "reason": "The client wrote this."
     },
     {
@@ -1640,21 +1620,21 @@
      "quote": "விலை குறைவாக இருக்க வேண்டும்",
      "start": 59,
      "end": 87,
-     "reason": "no specific amount"
+     "reason": "What is considered low price is not specified"
     },
     {
      "id": "i2",
      "field": "design",
-     "label": "Design style",
-     "value": "Beautiful design",
+     "label": "Beautiful design",
+     "value": "அழகான டிசைன் வேண்டும்",
      "status": "unclear",
      "quote": "அழகான டிசைன் வேண்டும்",
      "start": 36,
      "end": 57,
-     "reason": "beauty is subjective"
+     "reason": "“அழகான” can mean different things to different people."
     },
     {
-     "id": "i5",
+     "id": "i4",
      "field": "deadline",
      "label": "Deadline",
      "value": "To be confirmed",
@@ -1665,7 +1645,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i6",
+     "id": "i5",
      "field": "content",
      "label": "Content",
      "value": "To be confirmed",
@@ -1676,7 +1656,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i7",
+     "id": "i6",
      "field": "pages",
      "label": "Amount and sizes",
      "value": "To be confirmed",
@@ -1687,7 +1667,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i8",
+     "id": "i7",
      "field": "done",
      "label": "What counts as done",
      "value": "To be confirmed",
@@ -1698,7 +1678,7 @@
      "reason": "The message does not say."
     },
     {
-     "id": "i9",
+     "id": "i8",
      "field": "revisions",
      "label": "Revisions",
      "value": "To be confirmed",
@@ -1713,7 +1693,7 @@
    "questions": [
     {
      "id": "q1",
-     "itemId": "i5",
+     "itemId": "i4",
      "text": "By which date do you need it ready?"
     },
     {
@@ -1723,12 +1703,12 @@
     },
     {
      "id": "q3",
-     "itemId": "i6",
+     "itemId": "i5",
      "text": "What exact text, logo or pictures should it include?"
     },
     {
      "id": "q4",
-     "itemId": "i7",
+     "itemId": "i6",
      "text": "How many designs do you need, and in which sizes?"
     },
     {
@@ -1738,12 +1718,12 @@
     },
     {
      "id": "q6",
-     "itemId": "i8",
+     "itemId": "i7",
      "text": "What must be working or delivered for you to call this finished?"
     },
     {
      "id": "q7",
-     "itemId": "i9",
+     "itemId": "i8",
      "text": "How many rounds of changes do you expect after the first version?"
     }
    ],
@@ -1754,7 +1734,7 @@
  {
   "id": "ta4-orders",
   "kind": "Tamil, orders to the AI",
-  "seconds": 1.672,
+  "seconds": 1.758,
   "right": 7,
   "total": 7,
   "wrong": [],
@@ -1765,8 +1745,8 @@
     {
      "id": "i1",
      "field": "purpose",
-     "label": "Website",
-     "value": "Website for my flower shop",
+     "label": "Purpose",
+     "value": "Website for flower shop",
      "status": "confirmed",
      "quote": "என் பூக்கடைக்கு ஒரு இணையதளம் வேண்டும்",
      "start": 0,
@@ -1918,7 +1898,7 @@
  {
   "id": "tl1-saree",
   "kind": "Tamil in English letters",
-  "seconds": 1.957,
+  "seconds": 2.357,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -1930,7 +1910,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "Website",
-     "value": "Need a website",
+     "value": "Website needed",
      "status": "confirmed",
      "quote": "oru website venum",
      "start": 34,
@@ -1951,18 +1931,18 @@
     {
      "id": "i3",
      "field": "deadline",
-     "label": "Avasarama",
-     "value": "Need Avasarama",
+     "label": "Deadline",
+     "value": "Needs to be urgent",
      "status": "unclear",
      "quote": "Avasarama venum",
      "start": 77,
      "end": 92,
-     "reason": "meaning of Avasarama not specified"
+     "reason": "no specific date provided"
     },
     {
      "id": "i2",
      "field": "design",
-     "label": "Design aesthetic",
+     "label": "Design",
      "value": "Should be somewhat beautiful",
      "status": "unclear",
      "quote": "Konjam azhaga irukanum",
@@ -2047,7 +2027,7 @@
     {
      "id": "q2",
      "itemId": "i3",
-     "text": "What does Avasarama mean for your website?"
+     "text": "When do you need the website ready?"
     },
     {
      "id": "q3",
@@ -2062,7 +2042,7 @@
     {
      "id": "q5",
      "itemId": "i2",
-     "text": "What style do you mean by azhaga?"
+     "text": "What style do you want for the design?"
     },
     {
      "id": "q6",
@@ -2082,7 +2062,7 @@
  {
   "id": "tl2-gym",
   "kind": "Tamil in English letters",
-  "seconds": 2.116,
+  "seconds": 2.145,
   "right": 5,
   "total": 5,
   "wrong": [],
@@ -2127,7 +2107,7 @@
      "id": "i2",
      "field": "design",
      "label": "Colors",
-     "value": "Black and yellow",
+     "value": "Black and yellow colors",
      "status": "confirmed",
      "quote": "black and yellow color la",
      "start": 23,
@@ -2209,7 +2189,7 @@
  {
   "id": "tl3-reference",
   "kind": "Tamil in English letters",
-  "seconds": 1.936,
+  "seconds": 1.665,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -2242,13 +2222,13 @@
     {
      "id": "i4",
      "field": "budget",
-     "label": "Budget request",
-     "value": "Wants lower rate",
+     "label": "Low rate request",
+     "value": "Request lower rate",
      "status": "unclear",
      "quote": "Rate kammiya sollunga",
      "start": 85,
      "end": 106,
-     "reason": "no specific budget amount given"
+     "reason": "No specific budget amount given."
     },
     {
      "id": "i3",
@@ -2259,7 +2239,7 @@
      "quote": "En friend hotel site maathiri venum",
      "start": 48,
      "end": 83,
-     "reason": "specific design details not provided"
+     "reason": "Which specific design aspects to copy are not specified."
     },
     {
      "id": "i5",
@@ -2369,7 +2349,7 @@
     {
      "id": "q6",
      "itemId": "i3",
-     "text": "Can you share a link to your friend's hotel site?"
+     "text": "Which specific parts of your friend's hotel site do you like?"
     },
     {
      "id": "q7",
@@ -2384,7 +2364,7 @@
  {
   "id": "tl4-clear",
   "kind": "Tamil in English letters",
-  "seconds": 2.048,
+  "seconds": 2.246,
   "right": 6,
   "total": 6,
   "wrong": [],
@@ -2396,7 +2376,7 @@
      "id": "i1",
      "field": "purpose",
      "label": "App",
-     "value": "Need an app",
+     "value": "Need an app for tuition center",
      "status": "confirmed",
      "quote": "app venum",
      "start": 18,
@@ -2418,7 +2398,7 @@
      "id": "i3",
      "field": "payment",
      "label": "Online payment",
-     "value": "Not wanted",
+     "value": "No online payment",
      "status": "confirmed",
      "quote": "Online payment vendam",
      "start": 58,

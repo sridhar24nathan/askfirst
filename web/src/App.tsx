@@ -7,13 +7,18 @@ import { Drift } from './Drift.tsx'
 import type { Draft } from './drafts.ts'
 import { History } from './History.tsx'
 import { Landing } from './Landing.tsx'
+import { mergeReply, openPoints } from '../../shared/merge.ts'
+import { changes, step, type Change } from '../../shared/history.ts'
 import { Message } from './Message.tsx'
 import { Nav } from './Nav.tsx'
 import { Row } from './Row.tsx'
-import { askForBrief } from './request.ts'
+import { PdfButton } from './PdfButton.tsx'
+import { ReplyBox } from './ReplyBox.tsx'
+import { askForBrief, askForReply } from './request.ts'
 import { SAMPLES } from './samples.ts'
 import { Sorter } from './Sorter.tsx'
 import { useDrafts } from './useDrafts.ts'
+import { Versions, Changes } from './Versions.tsx'
 import { use3D } from './useScene.ts'
 
 const API = import.meta.env.VITE_API_URL ?? ''
@@ -44,6 +49,8 @@ export function App() {
   const [error, setError] = useState('')
   const box = useRef<HTMLTextAreaElement>(null)
   const draft = drafts.find(d => d.id === openId)
+  const latest = useRef(drafts)
+  latest.current = drafts
 
   // The free server sleeps when unused. This wakes it while the person is still typing.
   useEffect(() => { fetch(`${API}/api/health`).catch(() => {}) }, [])
@@ -68,7 +75,21 @@ export function App() {
     } finally { clearTimeout(timer); setSlow(false); setBusy(false) }
   }
 
-  const change = (brief: Brief) => setDrafts(list => list.map(d => d.id === openId ? { ...d, brief } : d))
+  const put = (id: string, next: (d: Draft) => Brief) => setDrafts(list => list.map(d => d.id === id ? { ...d, brief: next(d) } : d))
+  const change = (brief: Brief) => { if (openId) put(openId, d => brief.now !== d.brief.now ? brief : step(d.brief, brief, 'Your edits', Date.now(), d.at)) }
+  /** Reads the client's reply and joins it to the open brief. Returns what went wrong, or an empty string. */
+  async function reply(d: Draft, text: string, show: (c: Change[]) => void) {
+    const answer = await askForReply(`${API}/api/reply`, { message: text, open: openPoints(d.brief), projectType: d.brief.projectType })
+    if ('error' in answer) return answer.error
+    // The person may have changed or deleted the brief while the AI was reading.
+    const now = latest.current.find(x => x.id === d.id)
+    if (!now) return ''
+    const at = Date.now(), next = mergeReply(now.brief, text, answer.done, at, newId)
+    const brief = step(now.brief, next, next.replies!.length > 1 ? `Client\u2019s reply ${next.replies!.length}` : 'Client\u2019s reply', at, now.at)
+    put(d.id, () => brief)
+    show(changes(now.brief.items, next.items))
+    return ''
+  }
   const startNew = () => { go('new'); setTimeout(() => box.current?.focus()) }
   const remove = (d: Draft) => {
     if (!confirm(`Delete the draft \u201c${d.title}\u201d ${user ? 'from your account' : 'from this device'}?`)) return
@@ -101,7 +122,9 @@ export function App() {
               <div className="min-w-0"><h1 className="display text-4xl leading-none font-bold break-words sm:text-5xl">{draft.title}</h1><p className="mt-2 text-white/85">Draft for your review. Nothing is sent to the client.</p>
                 {draft.brief.items.length > 0 && draft.brief.items.every(i => i.status === 'missing') && <p role="status" className="mt-3 rounded-lg bg-orange p-3 font-semibold text-ink">We found no project details in this message. Check that you pasted the right text.</p>}</div>
               <div className="flex flex-wrap gap-2">
+                <button onClick={() => { const box = document.getElementById('reply'); box?.scrollIntoView({ block: 'center', behavior: 'smooth' }); box?.focus({ preventScroll: true }) }} className="rounded-full border-2 border-white px-5 py-2.5 font-bold transition-colors hover:bg-white hover:text-pen">Add client&rsquo;s reply</button>
                 {draft.brief.questions.some(q => q.text.trim()) && <CopyButton label="Copy questions" text={questionsText(draft.brief)} />}
+                <PdfButton url={`${API}/api/pdf`} title={draft.title} brief={draft.brief} />
                 <CopyButton main label="Copy brief" text={briefText(draft.brief, draft.title)} />
               </div>
             </div>
@@ -145,7 +168,7 @@ export function App() {
         {film && <Sorter key={shown} message={shown} brief={draft?.brief ?? null} slow={slow} off={() => setGaveUp(true)}
           onStatus={(id, status) => draft && change(patched(draft.brief, id, { status }))}
           onOpen={id => document.querySelector<HTMLElement>(`#line-${id} textarea`)?.focus()} />}
-        {draft && <BriefView key={draft.id} draft={draft} change={change} film={film} />}
+        {draft && <BriefView key={draft.id} draft={draft} change={change} film={film} reply={reply} />}
       </main>
     </div>
   )
@@ -153,8 +176,13 @@ export function App() {
 
 const patched = (brief: Brief, id: string, patch: Partial<Item>): Brief => ({ ...brief, items: brief.items.map(i => i.id === id ? { ...i, ...patch, edited: true } : i) })
 
-function BriefView({ draft, change, film }: { draft: Draft; change: (b: Brief) => void; film: boolean }) {
+interface ViewProps { draft: Draft; change: (b: Brief) => void; film: boolean; reply: (d: Draft, text: string, show: (c: Change[]) => void) => Promise<string> }
+
+function BriefView({ draft, change, film, reply }: ViewProps) {
   const { brief } = draft
+  const [news, setNews] = useState<Change[] | null>(null)
+  const newsBox = useRef<HTMLElement>(null)
+  useEffect(() => { newsBox.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }, [news])
   const [active, setActive] = useState<string | null>(null)
   const count = (s: Status) => brief.items.filter(i => i.status === s).length
   const todo = deliverables(brief.items)
@@ -182,23 +210,33 @@ function BriefView({ draft, change, film }: { draft: Draft; change: (b: Brief) =
       <div className="flex flex-wrap items-baseline gap-x-8 gap-y-1 px-2 text-soft">
         <p className="font-bold text-ink">Checked by code, not by AI</p>
         <ul className="flex flex-wrap gap-x-8 gap-y-1">
-          <li>{'\u2713'} Every quote shown was found in the message</li>
+          <li>{'\u2713'} Every quote shown was found in the client&rsquo;s words</li>
           <li>{brief.unused.length ? `! ${brief.unused.length} of ${brief.sentenceCount} sentences not used: please check below` : '\u2713 No sentence with details was skipped'}</li>
-          {brief.rejected.length > 0 && <li>{'\u2713'} {brief.rejected.length} AI suggestion{brief.rejected.length > 1 ? 's' : ''} removed: words not in the message</li>}
+          {brief.rejected.length > 0 && <li>{'\u2713'} {brief.rejected.length} AI suggestion{brief.rejected.length > 1 ? 's' : ''} removed: not the client&rsquo;s words</li>}
         </ul>
       </div>
 
+      {news && <section ref={newsBox} role="status" className="mt-6 rounded-[28px] border-4 border-lime bg-white p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h2 className={h2}>{news.length ? `The reply changed ${news.length} ${news.length === 1 ? 'line' : 'lines'}` : 'No line changed'}</h2>
+          <button onClick={() => setNews(null)} aria-label="Close" className="size-9 shrink-0 rounded-full bg-paper text-xl leading-none text-soft hover:text-ink">&times;</button>
+        </div>
+        {news.length ? <div className="mt-3"><Changes list={news} /></div> : <p className="mt-1">We found no new details in this reply. It is saved with the brief, so you can read it again.</p>}
+      </section>}
+
       <div className="mt-6 grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-[1fr_1.45fr_1fr]">
         <div className="grid gap-4 xl:sticky xl:top-24">
-          <section className="message bg-white p-5 sm:p-6"><h2 className={h2}>Client&rsquo;s message</h2><div className="mt-2"><Message brief={brief} active={active} onPick={id => pick(id, true)} /></div><p className="mt-2 text-sm text-soft">Text without a colour was not used in the brief.</p></section>
+          <section className="message bg-white p-5 sm:p-6"><h2 className={h2}>Client&rsquo;s message</h2><div className="mt-2"><Message brief={brief} active={active} onPick={id => pick(id, true)} /></div>
+            {brief.replies?.map((r, n) => <div key={r.at} className="mt-4 border-t border-line pt-3"><h3 className="font-bold text-pen">Client&rsquo;s reply{brief.replies!.length > 1 ? ` ${n + 1}` : ''}</h3><Message brief={brief} from={n + 1} active={active} onPick={id => pick(id, true)} /></div>)}
+            <p className="mt-2 text-sm text-soft">Text without a colour was not used in the brief.</p></section>
           {brief.unused.length > 0 && <section className={`${card} ring-3 ring-pen`}>
             <h2 className={h2}>Not used: please check</h2>
             <p className="text-sm text-soft">No line uses these sentences. Add any that matter.</p>
-            <ul className="mt-2 grid gap-2">{brief.unused.map(u => <li key={u.start} className="rounded-lg bg-paper p-2"><p>&ldquo;{u.text}&rdquo;</p>
+            <ul className="mt-2 grid gap-2">{brief.unused.map(u => <li key={`${u.from ?? 0}-${u.start}`} className="rounded-lg bg-paper p-2"><p>&ldquo;{u.text}&rdquo;</p>
               <div className="mt-1 flex gap-4 text-sm font-bold text-pen">
                 <button className="underline" onClick={() => {
                   const id = newId()
-                  change({ ...brief, unused: brief.unused.filter(x => x !== u), items: [...brief.items, { id, field: 'other', label: 'From the message', value: u.text, status: 'unclear', quote: u.text, start: u.start, end: u.end, reason: 'You added this sentence.' }] })
+                  change({ ...brief, unused: brief.unused.filter(x => x !== u), items: [...brief.items, { id, field: 'other', label: 'From the message', value: u.text, status: 'unclear', quote: u.text, start: u.start, end: u.end, ...(u.from && { from: u.from }), reason: 'You added this sentence.' }] })
                   setActive(id)
                 }}>Add to brief</button>
                 <button className="underline" onClick={() => change({ ...brief, unused: brief.unused.filter(x => x !== u) })}>Not needed</button>
@@ -217,7 +255,8 @@ function BriefView({ draft, change, film }: { draft: Draft; change: (b: Brief) =
           <button onClick={() => addLine()} className="mt-3 w-full rounded-2xl border-2 border-dashed border-line py-3 font-bold text-pen hover:border-pen">+ Add a line</button>
         </section>
 
-        <section className={`${card} lg:col-span-2 xl:sticky xl:top-24 xl:col-span-1`}>
+        <div className="grid gap-4 lg:col-span-2 xl:col-span-1">
+        <section className={card}>
           <h2 className={h2}>Ask the client first</h2>
           {brief.questions.length === 0 && <p className="mt-1 text-soft">No open questions.</p>}
           <ol className="mt-2 grid gap-2">{brief.questions.map((q, n) => <li key={q.id} className="flex gap-2 border-b border-line pb-2">
@@ -226,7 +265,10 @@ function BriefView({ draft, change, film }: { draft: Draft; change: (b: Brief) =
             <button aria-label={`Remove question ${n + 1}`} onClick={() => change({ ...brief, questions: brief.questions.filter(x => x.id !== q.id) })} className="size-8 shrink-0 rounded-md text-lg text-soft hover:bg-paper hover:text-pink">&times;</button>
           </li>)}</ol>
         </section>
+        <ReplyBox count={brief.replies?.length ?? 0} onReply={text => reply(draft, text, setNews)} />
+        </div>
       </div>
+      <Versions brief={brief} madeAt={draft.at} change={b => { setNews(null); change(b) }} />
       </div>
     </div>
   )
