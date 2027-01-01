@@ -52,6 +52,7 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
     let value = (!empty && tidy(r.value, 200)) || tidy(r.quote, 200)
     // The brief is in English. If the AI only copied Tamil or Hindi words, its English label says it better.
     if (['purpose', 'features', 'other'].includes(r.field) && LOCAL_SCRIPT.test(value) && !LOCAL_SCRIPT.test(label)) value = label
+    value = value.replace(/ரூபாய்|रुपय[ेा]|रुपए/gu, 'rupees')
     const found = findQuote(message, r.quote)
     if (!found) { rejected.push({ label, value, quote: tidy(r.quote, 200) }); continue }
     let { start, end } = found

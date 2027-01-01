@@ -75,7 +75,7 @@ npm run typecheck
 npm run eval
 ```
 
-- `npm test` runs 63 automatic tests with a stand-in AI. They need no key.
+- `npm test` runs 64 automatic tests with a stand-in AI. They need no key.
 - `npm run test:accounts` makes two throwaway accounts on the real account service and runs 27 checks. For example, one person cannot read, change or delete the other's briefs, and an old password stops working after a reset. It then deletes both accounts.
 - `npm run eval` sends 25 written requests to the real AI and saves every result in `eval/results.json`. It takes about 6 minutes, because it waits between requests to stay inside the free limits. With a paid key, `npm run eval -- --fast` takes under a minute. Add `--unseen`, `--languages` or both for the other sets.
 

@@ -50,6 +50,10 @@ describe('makeBrief', () => {
     expect(b.items.find(i => i.field === 'deadline')).toMatchObject({ status: 'unclear', quote: 'சீக்கிரம்' })
     expect(b.items.find(i => i.field === 'budget')?.status).toBe('unclear')
   })
+  it('writes the budget in English', async () => {
+    const b = await makeBrief(fake([raw('budget', 'பட்ஜெட் 15000 ரூபாய்', '15000 ரூபாய்')]), 'பட்ஜெட் 15000 ரூபாய்.')
+    expect(b.items.find(i => i.field === 'budget')).toMatchObject({ status: 'confirmed', value: '15000 rupees', quote: 'பட்ஜெட் 15000 ரூபாய்' })
+  })
   it('throws away an invented detail and asks about it instead', async () => {
     const b = await makeBrief(fake([...bakery, raw('pages', '5 pages')]), BAKERY)
     expect(b.rejected).toHaveLength(1)
