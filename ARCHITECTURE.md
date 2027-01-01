@@ -27,7 +27,8 @@ Only for people who choose an account:
 | `server/app.ts` | The API, input limits, rate limit and error messages |
 | `shared/` | Types, and the text that the copy buttons produce |
 | `web/src/` | The page |
-| `web/src/Landing.tsx`, `scene.ts` | First page and its 3D scene (Three.js). Loaded after the text. People who ask for less motion, or have no WebGL, get a still version |
+| `web/src/scene.ts` | The 3D engine (Three.js): one scene sorts any message into blocks, one floats vague words behind the other pages. Loaded after the text. People who ask for less motion, or have no WebGL, get a still version |
+| `web/src/Landing.tsx`, `Sorter.tsx` | The first page, and the 3D stage at the top of every brief |
 | `web/src/cloud.ts` | Keeps the briefs on screen and in the account the same, and retries failed saves |
 | `web/src/account.ts` | Talks to the account service. Loaded only when someone uses an account |
 | `supabase/` | Database tables and rules, and the `account` function |

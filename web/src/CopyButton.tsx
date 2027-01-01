@@ -17,13 +17,13 @@ export function CopyButton({ text, label, main }: { text: string; label: string;
     setState(ok ? 'done' : 'failed')
     if (ok) setTimeout(() => setState(''), 2500)
   }
-  return <><button onClick={copy} className={`rounded-lg border border-pen px-4 py-2 font-bold ${main ? 'bg-pen text-white hover:bg-[#0f37ab]' : 'bg-white text-pen hover:bg-[#eef3ff]'}`}>
+  return <><button onClick={copy} className={`rounded-full px-5 py-3 font-bold transition-colors ${main ? 'bg-lime text-ink hover:bg-white' : 'bg-white text-pen hover:bg-lime hover:text-ink'}`}>
     <span aria-live="polite">{state === 'done' ? 'Copied \u2713' : state === 'failed' ? 'Try again' : label}</span>
   </button>
   {state === 'failed' && <div role="alert" className="basis-full">
-    <label className="text-sm font-semibold text-pink">Your browser blocked copying. Select this text and copy it yourself.
+    <label className="text-sm font-semibold">Your browser blocked copying. Select this text and copy it yourself.
       <textarea readOnly value={text} rows={6} onFocus={e => e.target.select()} className="mt-1 w-full rounded-lg border border-line bg-white p-2 font-normal text-ink" />
     </label>
-    <button onClick={() => setState('')} className="font-bold text-pen underline">Close</button>
+    <button onClick={() => setState('')} className="font-bold underline">Close</button>
   </div>}</>
 }

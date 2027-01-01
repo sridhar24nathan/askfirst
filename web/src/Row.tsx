@@ -11,13 +11,13 @@ interface Props { item: Item; active: boolean; onPick: () => void; onChange: (pa
 export function Row({ item, active, onPick, onChange, onRemove }: Props) {
   const name = item.label || 'New line'
   return (
-    <li id={`line-${item.id}`} className={`rounded-lg border p-3 transition-colors ${active ? 'border-pen bg-[#eef3ff]' : 'border-line bg-white'}`}>
+    <li id={`line-${item.id}`} className={`scroll-my-28 rounded-2xl border-2 p-3 transition-colors sm:p-4 ${active ? 'border-pen bg-[#eef3ff]' : 'border-paper bg-white'}`}>
       <div className="flex flex-wrap items-center gap-2">
         <input aria-label={`Name of line: ${name}`} value={item.label} maxLength={60} placeholder="Name"
           onFocus={onPick} onChange={e => onChange({ label: e.target.value })}
           className="min-w-0 flex-1 rounded px-1 py-1 text-sm font-semibold text-soft hover:bg-paper" />
         <select aria-label={`Label for ${name}`} value={item.status} onFocus={onPick} onChange={e => onChange({ status: e.target.value as Status })}
-          className={`min-h-8 rounded-md border px-2 py-1 text-sm font-bold ${TAG[item.status].look}`}>
+          className={`min-h-9 rounded-full border px-3 py-1 text-sm font-bold ${TAG[item.status].look}`}>
           {(Object.keys(TAG) as Status[]).map(s => <option key={s} value={s}>{TAG[s].text}</option>)}
         </select>
         <button onClick={onRemove} aria-label={`Remove ${name}`} title="Remove this line" className="size-8 rounded-md text-lg leading-none text-soft hover:bg-paper hover:text-pink">&times;</button>

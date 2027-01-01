@@ -1,120 +1,118 @@
 import { useEffect, useRef, useState } from 'react'
 import { SAMPLES } from './samples.ts'
-import { GROUPS, LINES, QUESTIONS, type Kind } from './story.ts'
+import type { Kind } from './scene.ts'
+import { GROUPS, MESSAGE, PIECES, QUESTIONS } from './story.ts'
+import { use3D, useScene } from './useScene.ts'
 
 const LOOK: Record<Kind, string> = { confirmed: 'bg-lime text-ink', unclear: 'bg-orange text-ink', missing: 'ring-2 ring-inset ring-white text-white' }
-const button = 'plate inline-block rounded-xl bg-lime px-6 py-3.5 text-lg font-bold text-ink'
+const button = 'plate inline-block rounded-full bg-lime px-8 py-4 text-lg font-bold text-ink'
+const big = 'display text-[clamp(2.3rem,5.6vw,5rem)] leading-[0.95] font-bold text-balance'
+/** All of these are on the fixed list in server/vague.ts. */
+const VAGUE = ['modern', 'simple', 'ASAP', 'nice', 'not too costly', 'clean', 'quickly', 'premium', 'eye-catching', 'soon', 'professional', 'cool']
 
-/** The cinematic version needs WebGL and a visitor who has not asked for less motion. */
-function canPlay() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-  try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false }
-}
+const SCENES = [
+  ['It picks out the client\u2019s exact words.', 'Code checks that every quote is really in the message.'],
+  ['Clear words are confirmed. Vague words are not.', '\u201cModern\u201d could mean anything, so it stays unclear.'],
+]
 
-interface Props { onStart: () => void; onSample: (text: string) => void; onHistory: () => void; onAccount: () => void; user: string | null; count: number }
-
-export function Landing({ onStart, onSample, onHistory, onAccount, user, count }: Props) {
-  const [film, setFilm] = useState(canPlay)
+export function Landing({ onStart, onSample }: { onStart: () => void; onSample: (text: string) => void }) {
+  const [able] = use3D(), [gone, setGone] = useState(false), film = able && !gone
   const [step, setStep] = useState(0)
-  const track = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null)
-
+  const track = useRef<HTMLElement>(null)
+  const at = () => {
+    const box = track.current!.getBoundingClientRect()
+    return Math.min(1, Math.max(0, -box.top / (box.height - innerHeight)))
+  }
+  const { canvas } = useScene(film, () => setGone(true), (el, engine) => engine.startScene(el, { message: MESSAGE, pieces: PIECES, progress: at, film: true }))
   useEffect(() => {
     if (!film) return
-    const at = () => {
-      const box = track.current!.getBoundingClientRect(), room = box.height - innerHeight
-      return Math.min(1, Math.max(0, -box.top / room))
-    }
     const follow = () => { const p = at(); setStep(p < 0.1 ? 0 : p < 0.44 ? 1 : p < 0.7 ? 2 : 3) }
     addEventListener('scroll', follow, { passive: true })
     follow()
-    let stop = () => {}, left = false
-    const lost = () => setFilm(false), stage = canvas.current!
-    stage.addEventListener('webglcontextlost', lost) // a weak device gave up: show the still version
-    // The words on the page come first. The 3D engine follows, and its text waits for the font.
-    Promise.all([import('./scene.ts'), document.fonts.load('600 100px "Familjen Grotesk Variable"')])
-      .then(([m]) => { if (!left && canvas.current) stop = m.startScene(canvas.current, at).stop })
-      .catch(() => setFilm(false))
-    return () => { left = true; stage.removeEventListener('webglcontextlost', lost); stop(); removeEventListener('scroll', follow) }
+    return () => removeEventListener('scroll', follow)
   }, [film])
-
   const scene = (n: number) => `transition-[opacity,visibility,translate] duration-500 ${step === n ? '' : 'invisible translate-y-3 opacity-0'}`
 
   return (
     <div className="bg-pen text-white">
-      <header className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-[1400px] items-center justify-between px-4 py-4 sm:px-8">
-        <p className="display text-2xl font-bold">AskFirst</p>
-        <nav className="flex items-center gap-1 font-semibold sm:gap-3">
-          {count > 0 && <button onClick={onHistory} className="rounded-lg px-3 py-2 hover:bg-white/15">History</button>}
-          <button onClick={onAccount} className="rounded-lg px-3 py-2 hover:bg-white/15">{user ? 'Account' : 'Log in'}</button>
-        </nav>
-      </header>
-
       <main>
-        <section ref={track} className={film ? 'relative h-[480svh]' : 'relative'}>
-          <div className={`room ${film ? 'sticky top-0 h-svh overflow-hidden' : 'pb-16'}`}>
+        <section ref={track} className={`room-focus ${film ? 'relative h-[480svh]' : 'relative'}`}>
+          <div className={`room ${film ? 'sticky top-0 h-svh overflow-hidden' : 'pb-20'}`}>
             {film && <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />}
             <div className={`relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8 ${film ? 'pointer-events-none h-full' : ''}`}>
-              <div className={film ? `absolute inset-x-4 top-[12svh] sm:inset-x-8 lg:top-1/2 lg:max-w-[46%] lg:-translate-y-1/2 ${step === 0 ? 'pointer-events-auto' : ''} ${scene(0).replace('translate-y-3', '')}` : 'max-w-3xl pt-28 pb-10'}>
-                <h1 className="display text-[clamp(2.2rem,min(5.4vw,10svh),5.1rem)] leading-[0.98] font-bold text-balance">Your client said &ldquo;modern&rdquo;. What did they mean?</h1>
-                <p className="mt-4 max-w-[34ch] text-lg leading-snug text-white/90 sm:mt-6 sm:text-xl">Paste their message. See what they really said, what is unclear and what is missing. Then send back the right questions.</p>
-                <button onClick={onStart} className={`${button} mt-5 sm:mt-8`}>Make a brief</button>
-                <p className="mt-3 text-white/80 max-sm:hidden sm:mt-4">Free. No login needed.</p>
+              <div className={`text-center ${film ? `absolute inset-x-4 top-[max(84px,13svh)] sm:inset-x-8 ${step === 0 ? 'pointer-events-auto' : ''} ${scene(0)}` : 'pt-32 pb-14'}`}>
+                <h1 className="display pearl text-[clamp(2.4rem,min(7.4vw,11.5svh),7rem)] leading-[0.93] font-bold text-balance">Your client said &ldquo;modern&rdquo;. What did they mean?</h1>
+                <p className="mx-auto mt-4 max-w-[46ch] text-lg leading-snug text-balance text-white/90 sm:text-xl">Paste their message. See what they really said, what is unclear and what is missing. Then send back the right questions.</p>
+                <button onClick={onStart} className={`${button} mt-5 sm:mt-7`}>Make a brief</button>
               </div>
               {film && <>
-                {[
-                  ['', ''],
-                  ['It picks out the client\u2019s exact words.', 'Code checks that every quote is really in the message.'],
-                  ['Clear words are confirmed. Vague words are not.', '\u201cModern\u201d could mean anything, so it stays unclear.'],
-                ].map(([big, small], n) => n > 0 && <div key={n} className={`absolute inset-x-4 bottom-[7svh] sm:inset-x-8 ${scene(n)}`}>
-                  <p className="display max-w-[19ch] text-[clamp(1.9rem,3.8vw,3.5rem)] leading-none font-bold">{big}</p><p className="mt-3 text-lg text-white/90">{small}</p></div>)}
+                {SCENES.map(([head, text], i) => <div key={head} className={`absolute inset-x-4 bottom-[7svh] sm:inset-x-8 ${scene(i + 1)}`}>
+                  <p className="display max-w-[17ch] text-[clamp(2rem,4.4vw,4.1rem)] leading-[0.95] font-bold">{head}</p><p className="mt-3 text-lg text-white/90">{text}</p></div>)}
                 <div className={`absolute inset-x-4 bottom-[5svh] sm:inset-x-8 sm:flex sm:items-end sm:justify-between ${step === 3 ? 'pointer-events-auto' : ''} ${scene(3)}`}>
-                  <div><p className="display max-w-[19ch] text-[clamp(1.9rem,3.8vw,3.5rem)] leading-none font-bold">What nobody said becomes a question.</p><p className="mt-3 text-lg text-white/90 max-sm:hidden">AskFirst never fills the gaps with a guess.</p></div>
+                  <div><p className="display max-w-[17ch] text-[clamp(2rem,4.4vw,4.1rem)] leading-[0.95] font-bold">What nobody said becomes a question.</p><p className="mt-3 text-lg text-white/90 max-sm:hidden">AskFirst never fills the gaps with a guess.</p></div>
                   <button onClick={onStart} className={`${button} mt-4 shrink-0`}>Make a brief</button>
                 </div>
-                <p aria-hidden className={`absolute bottom-7 left-8 hidden font-semibold text-white/80 lg:block ${step ? 'opacity-0' : ''} transition-opacity`}>Scroll to watch it sort the message</p>
               </>}
             </div>
             <Still hidden={film} />
           </div>
         </section>
 
-        <section className="bg-paper text-ink">
-          <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
-            <div>
-              <h2 className="display text-[clamp(2rem,4.2vw,3.6rem)] leading-none font-bold text-balance">You send this back.</h2>
-              <p className="mt-5 max-w-[42ch] text-lg text-soft">These are four of the questions AskFirst wrote for the bakery. Change any of them, copy them, and paste them into WhatsApp or email. Nothing goes to your client until you send it.</p>
-            </div>
-            <div className="reply relative bg-lime p-6 sm:p-9">
-              <p className="text-lg">Thanks! Before I quote a price, could you tell me:</p>
-              <ol className="mt-4 grid list-decimal gap-3 pl-6 text-lg font-semibold sm:text-xl">{QUESTIONS.map(q => <li key={q} className="pl-1">{q}</li>)}</ol>
-            </div>
+        <section className="relative z-10 overflow-hidden bg-paper py-20 text-ink sm:py-32">
+          <h2 className="sr-only">Words that are never confirmed</h2>
+          <p className="sr-only">{VAGUE.join(', ')}</p>
+          <div aria-hidden className="strip display text-[clamp(4rem,12vw,11rem)] leading-none font-bold whitespace-nowrap">{[0, 1].map(n =>
+            <span key={n}>{VAGUE.map((w, i) => <span key={w} className={`mr-[0.45em] ${i % 2 ? 'text-[#b4c5f7]' : ''}`}>{w}</span>)}</span>)}</div>
+          <p className="mx-auto mt-10 max-w-[40ch] px-4 text-center text-xl text-balance text-soft sm:text-2xl">These words sound clear, but they can mean almost anything. AskFirst never marks them as confirmed until you do.</p>
+        </section>
+
+        <section className="bg-paper px-3 pb-20 text-ink sm:px-6 sm:pb-32">
+          <h2 className={`${big} mx-auto max-w-[14ch] text-center`}>The AI reads. Code checks. You decide.</h2>
+          <div className="stagecraft mx-auto mt-12 grid max-w-[1320px] gap-4 sm:mt-16 lg:grid-cols-3">
+            <article className="flex flex-col rounded-[40px] bg-white p-7 sm:p-9">
+              <h3 className="display text-3xl leading-tight font-bold">It reads for details</h3>
+              <p className="mt-2 text-lg text-soft">The AI must show the client&rsquo;s own words for everything it finds.</p>
+              <p className="message mt-auto bg-paper p-5 text-xl leading-9 font-semibold max-lg:mt-8">I need a logo in <mark className="confirmed">black and yellow</mark>. My budget is <mark className="confirmed">Rs. 4000</mark>. It should look <mark className="unclear">premium</mark>.</p>
+            </article>
+            <article className="room flex flex-col rounded-[40px] p-7 text-white sm:p-9">
+              <h3 className="display text-3xl leading-tight font-bold">Code throws out guesses</h3>
+              <p className="mt-2 text-lg text-white/90">If a quote is not in the message, it never reaches your brief.</p>
+              <dl className="mt-auto grid gap-3 pt-10 font-semibold text-ink">
+                <div className="rounded-2xl bg-lime px-5 py-3.5"><dt className="text-lg">&ldquo;Rs. 4000&rdquo;</dt><dd className="font-normal">Found in the message. Kept.</dd></div>
+                <div className="rounded-2xl px-5 py-3.5 text-white ring-2 ring-white ring-inset"><dt className="text-lg line-through decoration-2">&ldquo;Ready in two weeks&rdquo;</dt><dd className="font-normal">The client never said it. Removed.</dd></div>
+              </dl>
+            </article>
+            <Decide />
           </div>
         </section>
 
         <section className="bg-white text-ink">
-          <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-8 sm:py-28">
-            <h2 className="display max-w-[18ch] text-[clamp(2rem,4.2vw,3.6rem)] leading-none font-bold">The AI reads. Code checks. You decide.</h2>
-            <dl className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[1.3fr_1fr]">
-              <div className="lg:row-span-2"><dt className="display text-2xl leading-tight font-bold sm:text-4xl">If a quote is not in the message, it is thrown out.</dt>
-                <dd className="mt-3 max-w-[48ch] text-lg text-soft">The AI must show the client&rsquo;s words for every detail. Code then looks for those words in the message. An invented detail has no words to show, so it never reaches your brief.</dd></div>
-              <div><dt className="text-xl font-bold">Vague words are never confirmed</dt><dd className="mt-2 text-lg text-soft">&ldquo;Modern&rdquo;, &ldquo;simple&rdquo; and &ldquo;ASAP&rdquo; are on a fixed list. The AI cannot overrule it.</dd></div>
-              <div><dt className="text-xl font-bold">You keep the last word</dt><dd className="mt-2 text-lg text-soft">Edit any line. Your changes are marked as yours, not as the client&rsquo;s words.</dd></div>
-            </dl>
-            <p className="mt-14 max-w-[75ch] border-t border-line pt-6 text-soft">Tested on 37 made-up requests. On the 25 we improved it with, the latest run got 126 of 128 labels right. On 12 it had never seen, it got 54 of 59. It still makes mistakes, so read the brief before you use it. <a className="font-semibold text-pen underline" href="https://github.com/sridhar24nathan/askfirst#testing">See the test results</a></p>
+          <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-20 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+            <div>
+              <h2 className={big}>You send this back.</h2>
+              <p className="mt-6 max-w-[42ch] text-xl text-soft">These are four of the questions AskFirst wrote for the bakery. Change any of them, copy them, and paste them into WhatsApp or email. Nothing goes to your client until you send it.</p>
+            </div>
+            <div className="tip">
+              <div className="reply relative bg-lime p-7 shadow-[0_12px_0_#86ad2c,0_60px_70px_-34px_rgb(13_34_102/0.6)] sm:p-11">
+                <p className="text-xl">Thanks! Before I quote a price, could you tell me:</p>
+                <ol className="mt-5 grid list-decimal gap-4 pl-7 text-xl font-semibold sm:text-2xl">{QUESTIONS.map(q => <li key={q} className="pl-1">{q}</li>)}</ol>
+              </div>
+            </div>
           </div>
+          <p className="mx-auto max-w-[80ch] px-4 pb-20 text-center text-lg text-balance text-soft sm:pb-28">Tested on 37 made-up requests. On the 25 we improved it with, the latest run got 126 of 128 labels right. On 12 it had never seen, it got 54 of 59. It still makes mistakes, so read the brief before you use it. <a className="font-semibold text-pen underline" href="https://github.com/sridhar24nathan/askfirst#testing">See the test results</a></p>
         </section>
 
-        <section className="room">
-          <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-8 sm:py-28">
-            <h2 className="display max-w-[16ch] text-[clamp(2.2rem,5vw,4.4rem)] leading-none font-bold">Got a vague message right now?</h2>
-            <button onClick={onStart} className={`${button} mt-8`}>Make a brief</button>
-            <p className="mt-10 text-lg">Or try one of ours:</p>
-            <div className="mt-3 flex flex-wrap gap-3">{SAMPLES.map(s => <button key={s.name} onClick={() => onSample(s.text)} className="rounded-xl bg-white/15 px-5 py-3 font-bold hover:bg-white hover:text-pen">{s.name}</button>)}</div>
+        <section className="room room-focus">
+          <div className="mx-auto max-w-[1200px] px-4 py-28 text-center sm:px-8 sm:py-40">
+            <h2 className="display pearl mx-auto max-w-[12ch] text-[clamp(3rem,9vw,8rem)] leading-[0.92] font-bold text-balance">Got a vague message right now?</h2>
+            <button onClick={onStart} className={`${button} mt-10 text-xl`}>Make a brief</button>
+            <p className="mt-10 text-lg">Free, and no login needed. Or try one of ours:</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-3">{SAMPLES.map(s => <button key={s.name} onClick={() => onSample(s.text)} className="rounded-full bg-white/15 px-5 py-3 font-bold transition-colors hover:bg-white hover:text-pen">{s.name}</button>)}</div>
           </div>
         </section>
       </main>
-      <footer className="bg-deep">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-x-8 gap-y-3 px-4 py-8 text-white/85 sm:px-8">
+      <footer className="room-focus bg-deep">
+        <div className="mx-auto flex max-w-[1320px] flex-wrap justify-between gap-x-8 gap-y-3 px-4 py-8 text-white/85 sm:px-8">
           <p>Made by team Synaptec for the MeetAndHack Hackathon.</p>
           <p>Messages are read by an AI provider (Groq). Remove private details first. <a className="underline" href="https://github.com/sridhar24nathan/askfirst">View the code</a></p>
         </div>
@@ -123,11 +121,29 @@ export function Landing({ onStart, onSample, onHistory, onAccount, user, count }
   )
 }
 
+/** A small working copy of what the real page does. */
+function Decide() {
+  const [sure, setSure] = useState(false)
+  return (
+    <article className="flex flex-col rounded-[40px] bg-white p-7 sm:p-9">
+      <h3 className="display text-3xl leading-tight font-bold">You have the last word</h3>
+      <p className="mt-2 text-lg text-soft">Change any label or line. Your edits are marked as yours. Try it:</p>
+      <div className="mt-auto pt-10">
+        <p className="flip h-20" data-sure={sure}><span className="bg-orange">premium</span><span className="bg-lime">premium</span></p>
+        <div className="mt-6 flex gap-2">{[['Unclear', false], ['Confirmed', true]].map(([name, on]) =>
+          <button key={String(name)} aria-pressed={sure === on} onClick={() => setSure(on as boolean)} className={`flex-1 rounded-full py-3 font-bold transition-colors ${sure === on ? 'bg-pen text-white' : 'bg-paper text-soft hover:text-ink'}`}>{name}</button>)}</div>
+      </div>
+    </article>
+  )
+}
+
 /** The same story without motion: shown when the 3D scene is off, and always there for screen readers. */
 function Still({ hidden }: { hidden: boolean }) {
+  const kindOf = new Map(PIECES.filter(p => p.kind !== 'missing').map(p => [p.text, p.kind]))
+  const parts = MESSAGE.split(new RegExp(`(${[...kindOf.keys()].join('|')})`))
   return (
     <div className={hidden ? 'sr-only' : 'mx-auto grid max-w-[1400px] gap-8 px-4 sm:px-8 lg:grid-cols-[1fr_1.6fr] lg:items-center'}>
-      <p className="message max-w-md bg-white p-6 text-xl leading-relaxed font-semibold text-ink">{LINES.map((line, i) => <span key={i}>{line.map(x => x.kind ? <mark key={x.text} className={x.kind}>{x.text}</mark> : x.text)} </span>)}</p>
+      <p className="message bubble3d max-w-md bg-white p-6 text-xl leading-relaxed font-semibold text-ink">{parts.map((x, i) => kindOf.has(x) ? <mark key={i} className={kindOf.get(x)}>{x}</mark> : x)}</p>
       <div className="grid gap-6 sm:grid-cols-3">{(Object.keys(GROUPS) as Kind[]).map(k => <div key={k}>
         <h2 className="display text-2xl font-bold">{GROUPS[k].title}</h2>
         <ul className="mt-3 grid justify-items-start gap-2">{GROUPS[k].items.map(t => <li key={t} className={`rounded-lg px-3 py-1.5 font-semibold ${LOOK[k]}`}>{t}</li>)}</ul>
