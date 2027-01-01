@@ -154,7 +154,7 @@ All 37 requests are invented. Their expected labels were drafted with AI help an
 
 ## AI use
 
-Groq-hosted open models run inside the product. The code, tests and documents were written with the help of Claude Code.
+Groq-hosted open models run inside the product. Claude Code wrote the code, tests and documents, directed by Sridhar, the only team member. Sridhar chose the problem and the features, decided the changes, collected the real messages, set up the hosting, tested on real devices and asked people to try it. No template was used.
 
 ## Licence
 
