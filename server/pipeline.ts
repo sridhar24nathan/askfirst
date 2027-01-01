@@ -42,7 +42,10 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
   const rejected: Rejected[] = []
   const orders = splitSentences(message).filter(s => isOrderToAI(s.text))
   for (const r of raw.slice(0, 40)) {
-    const label = tidy(r.label, 60) || 'Detail', value = tidy(r.value, 200) || tidy(r.quote, 200)
+    const label = tidy(r.label, 60) || 'Detail'
+    // "Gym name: Gym name" says nothing, so show the client's words ("Iron Lane") instead.
+    const empty = r.value.trim().toLowerCase() === label.toLowerCase() && !r.quote.toLowerCase().includes(label.toLowerCase())
+    const value = (!empty && tidy(r.value, 200)) || tidy(r.quote, 200)
     const found = findQuote(message, r.quote)
     if (!found) { rejected.push({ label, value, quote: tidy(r.quote, 200) }); continue }
     let { start, end } = found

@@ -43,6 +43,21 @@ describe('API', () => {
     expect(r.status).toBe(429)
     expect(r.body.error).toContain('today')
   })
+  it('does not count empty messages towards the limit', async () => {
+    const app = createApp(ai, { perMinute: 1 })
+    for (let i = 0; i < 3; i++) await post(app, { message: '' })
+    expect((await post(app, { message: 'logo' })).status).toBe(200)
+  })
+  it('counts each visitor apart on Render', async () => {
+    process.env.RENDER = 'true'
+    try {
+      const app = createApp(ai, { perMinute: 1 })
+      const from = (ip: string) => request(app).post('/api/brief').set('CF-Connecting-IP', ip).send({ message: 'logo' })
+      expect((await from('1.1.1.1')).status).toBe(200)
+      expect((await from('2.2.2.2')).status).toBe(200)
+      expect((await from('1.1.1.1')).status).toBe(429)
+    } finally { delete process.env.RENDER }
+  })
   it('limits repeated use', async () => {
     const app = createApp(ai, { perMinute: 2 })
     await post(app, { message: 'logo' }); await post(app, { message: 'logo' })

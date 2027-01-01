@@ -2,6 +2,10 @@
 
 Paste a vague client message. Get a clear draft brief that shows what is **Confirmed**, **Unclear** and **Missing**, and the questions to ask before you quote a price.
 
+**Try it: https://askfirst-irxm.onrender.com** (no login)
+
+The free server sleeps after 15 minutes without visitors. The first visit after that can take about a minute.
+
 Made by team Synaptec for the MeetAndHack Hackathon (BriefReady problem statement).
 
 ## The problem
@@ -66,7 +70,7 @@ npm run typecheck
 npm run eval
 ```
 
-- `npm test` runs 41 automatic tests with a stand-in AI. They need no key.
+- `npm test` runs 44 automatic tests with a stand-in AI. They need no key.
 - `npm run eval` sends 25 written requests to the real AI and saves every result in `eval/results.json`. It takes about 6 minutes, because it waits between requests to stay inside the free limits. With a paid key, `npm run eval -- --fast` takes under a minute.
 
 **Real AI results, 1 January 2027**
@@ -117,6 +121,7 @@ All 37 requests are invented. Their expected labels were drafted with AI help an
 
 - The two rounds were joined, so three planned extras moved to the roadmap.
 - The second AI check also sees the sentence around the quote. With the quote alone, "in March" from "I am opening a gym in March" became a deadline.
+- The page and the API run together on Render, instead of the page on Vercel. One address means one thing to check and nothing to connect.
 - Missing topics get fixed questions. The AI writes only the questions about unclear words.
 - The "Checks by code" box shows what was checked and removed in words, instead of a "4 of 4" count.
 

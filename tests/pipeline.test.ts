@@ -87,6 +87,10 @@ describe('makeBrief', () => {
     expect(await field('Something professional', 'website', false)).toBe('design')
     expect(await field('60 products', 'website')).toBe('other')
   })
+  it('shows the client’s words when the AI only repeats the name of the line', async () => {
+    const b = await makeBrief(fake([raw('other', 'Iron Lane', 'Gym name', true, 'Gym name')]), 'My gym is called Iron Lane.')
+    expect(b.items.find(i => i.quote)!.value).toBe('Iron Lane')
+  })
   it('files a rate for writing under budget, not online payment', async () => {
     const b = await makeBrief(fake([raw('payment', 'Rs. 1000 per post')], {}, 'writing'), 'Rs. 1000 per post.')
     expect(b.items[0]).toMatchObject({ field: 'budget', status: 'confirmed' })
