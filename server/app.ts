@@ -15,7 +15,7 @@ const onlyRealTries = { skipFailedRequests: true, requestWasSuccessful: (_req: R
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url))
 
-export function createApp(ai: AI, { perMinute = 6, perDay = Number(process.env.DAILY_LIMIT) || 300 } = {}) {
+export function createApp(ai: AI, { perMinute = 10, perVisitor = 60, perDay = Number(process.env.DAILY_LIMIT) || 300 } = {}) {
   const app = express()
   app.disable('x-powered-by')
   app.set('trust proxy', 1)
@@ -34,12 +34,17 @@ export function createApp(ai: AI, { perMinute = 6, perDay = Number(process.env.D
     windowMs: 60_000, limit: perMinute, keyGenerator: visitor, ...onlyRealTries, standardHeaders: 'draft-8', legacyHeaders: false,
     message: { error: 'You have made several briefs in the last minute. Please wait a minute and try again. Your text is still here.' },
   })
+  // One visitor cannot use up the whole day's limit for everyone else.
+  const visitorDay = rateLimit({
+    windowMs: 24 * 60 * 60_000, limit: perVisitor, standardHeaders: false, legacyHeaders: false, keyGenerator: visitor, ...onlyRealTries,
+    message: { error: 'You have reached your limit of briefs for today. Your text is still here. Please try again tomorrow.' },
+  })
   // One shared count for all visitors, so a public link cannot run up the AI bill.
   const daily = rateLimit({
     windowMs: 24 * 60 * 60_000, limit: perDay, standardHeaders: false, legacyHeaders: false, keyGenerator: () => 'everyone', ...onlyRealTries,
     message: { error: 'AskFirst has reached its limit for today. Your text is still here. Please try again tomorrow.' },
   })
-  app.post('/api/brief', limit, daily, express.json({ limit: '40kb' }), async (req, res) => {
+  app.post('/api/brief', limit, visitorDay, daily, express.json({ limit: '40kb' }), async (req, res) => {
     const message = typeof req.body?.message === 'string' ? req.body.message.trim() : ''
     if (!/[\p{L}\p{N}]/u.test(message)) {
       res.status(400).json({ error: 'Please paste the client\u2019s message first.' }); return

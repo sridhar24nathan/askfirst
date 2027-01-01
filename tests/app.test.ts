@@ -43,6 +43,18 @@ describe('API', () => {
     expect(r.status).toBe(429)
     expect(r.body.error).toContain('today')
   })
+  it('stops one visitor before they use up the limit for everyone', async () => {
+    process.env.RENDER = 'true'
+    try {
+      const app = createApp(ai, { perVisitor: 1 })
+      const from = (ip: string) => request(app).post('/api/brief').set('CF-Connecting-IP', ip).send({ message: 'logo' })
+      await from('1.1.1.1')
+      const r = await from('1.1.1.1')
+      expect(r.status).toBe(429)
+      expect(r.body.error).toContain('your limit')
+      expect((await from('2.2.2.2')).status).toBe(200)
+    } finally { delete process.env.RENDER }
+  })
   it('does not count empty messages towards the limit', async () => {
     const app = createApp(ai, { perMinute: 1 })
     for (let i = 0; i < 3; i++) await post(app, { message: '' })

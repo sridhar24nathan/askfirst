@@ -10,6 +10,7 @@ import { Landing } from './Landing.tsx'
 import { Message } from './Message.tsx'
 import { Nav } from './Nav.tsx'
 import { Row } from './Row.tsx'
+import { askForBrief } from './request.ts'
 import { SAMPLES } from './samples.ts'
 import { Sorter } from './Sorter.tsx'
 import { useDrafts } from './useDrafts.ts'
@@ -60,13 +61,10 @@ export function App() {
     if (able && !gaveUp) window.scrollTo(0, 0)
     const timer = setTimeout(() => setSlow(true), 9000)
     try {
-      const res = await fetch(`${API}/api/brief`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message }), signal: AbortSignal.timeout(120_000) })
-      const body = await res.json().catch(() => null)
-      if (!res.ok || !body?.items) { setError(body?.error ?? 'The server did not answer properly. Your text is still here. Please try again.'); return }
-      const d: Draft = { id: newId(), title: titleFor(body), at: Date.now(), brief: body }
+      const answer = await askForBrief(`${API}/api/brief`, message)
+      if ('error' in answer) { setError(answer.error); return }
+      const d: Draft = { id: newId(), title: titleFor(answer.brief), at: Date.now(), brief: answer.brief }
       setDrafts(list => [d, ...list]); setText(''); go(`brief-${d.id}`)
-    } catch {
-      setError('We could not reach the server. Check your internet and try again. Your text is still here.')
     } finally { clearTimeout(timer); setSlow(false); setBusy(false) }
   }
 

@@ -31,8 +31,10 @@ Only for people who choose an account:
 | `web/src/scene.ts` | The 3D engine (Three.js): one scene sorts any message into blocks, one floats vague words behind the other pages. Loaded after the text. People who ask for less motion, or have no WebGL, get a still version |
 | `web/src/Landing.tsx`, `Sorter.tsx` | The first page, and the 3D stage at the top of every brief |
 | `web/src/cloud.ts` | Keeps the briefs on screen and in the account the same, and retries failed saves |
+| `web/src/request.ts` | Asks for a brief, and tries again twice if the connection drops or the server is restarting |
 | `web/src/account.ts` | Talks to the account service. Loaded only when someone uses an account |
 | `supabase/` | Database tables and rules, and the `account` function |
+| `.github/workflows/stay-awake.yml` | Opens the site every few minutes until 17 January 2027, so the free server rarely sleeps during judging |
 | `eval/accounts.ts` | 27 checks on the real account service |
 | `eval/` | 25 written requests, 12 unseen ones, 24 in Tamil and Hindi, the scoring script and every saved result |
 

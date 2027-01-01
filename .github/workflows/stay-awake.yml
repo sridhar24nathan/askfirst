@@ -1,0 +1,19 @@
+# Opens the health page so the free server stays awake while the hackathon is judged.
+# It also sends one guest request to the login service, which pauses after a quiet week. That request is refused and reads nothing.
+# It does nothing after 17 January 2027. GitHub can start scheduled jobs late, so the server may still sleep now and then.
+name: Stay awake
+on:
+  schedule:
+    - cron: '3/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the site
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20270117 ]; then echo 'Judging is over.'; exit 0; fi
+          curl -fsS --retry 3 --retry-all-errors --max-time 90 https://askfirst-irxm.onrender.com/api/health
+          curl -sS --max-time 30 -o /dev/null -w '\nlogin service answered %{http_code}\n' -H 'apikey: sb_publishable_Bl4KA7B-MN1KSkXRahckvw_sn_JhY1s' 'https://zclphtdfblovublrtaxm.supabase.co/rest/v1/briefs?select=id&limit=1'
