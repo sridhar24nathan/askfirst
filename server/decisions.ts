@@ -1,3 +1,4 @@
+import { PAY_WORDS, SELL_WORDS } from './languages.ts'
 import type { Field, Item, ProjectType } from '../shared/types.ts'
 
 interface Decision { field: Field; label: string; ask: string; only?: ProjectType[]; byType?: Partial<Record<ProjectType, { label?: string; ask?: string }>> }
@@ -40,7 +41,8 @@ export function findGaps(type: ProjectType, message: string, items: Item[]): Fie
     if (known.has(d.field)) return false
     if (d.only && !d.only.includes(type)) return false
     // Payment is only worth asking when something is ordered, booked or sold.
-    if (d.field === 'payment') return !PAYS.test(message) && items.some(i => i.field === 'features' && SELLS.test(i.quote))
+    if (d.field === 'payment') return !PAYS.test(message) && !PAY_WORDS.test(message) &&
+      items.some(i => i.field === 'features' && (SELLS.test(i.quote) || SELL_WORDS.test(i.quote)))
     return true
   }).map(d => d.field)
 }

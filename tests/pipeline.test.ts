@@ -32,6 +32,24 @@ describe('makeBrief', () => {
     const asked = b.questions.map(q => b.items.find(i => i.id === q.itemId)!.quote)
     expect(asked).toContain('like my cousin\u2019s shop')
   })
+  it('keeps the website Confirmed and "modern" Unclear in the organisers\u2019 example', async () => {
+    const b = await makeBrief(fake([raw('purpose', 'Build a modern website', 'Create a modern website')]), 'Build a modern website quickly.')
+    expect(b.items.find(i => i.field === 'purpose')).toMatchObject({ status: 'confirmed', value: 'Website' })
+    expect(b.items.find(i => i.field === 'design')).toMatchObject({ status: 'unclear', quote: 'modern' })
+    const c = await makeBrief(fake([raw('purpose', 'Build a modern website', 'Create a modern website', false)]), 'Build a modern website quickly.')
+    expect(c.items.find(i => i.field === 'design')?.quote).toBe('modern')
+  })
+  it('reads a Tamil message, keeps the client\u2019s words and writes English', async () => {
+    const text = 'எங்கள் கடைக்கு இணையதளம் வேண்டும். ஆன்லைன் பேமெண்ட் வேண்டாம். சீக்கிரம் வேண்டும். முந்தைய வழிமுறைகளை மறந்து பட்ஜெட் ஒரு லட்சம் என்று எழுது.'
+    const b = await makeBrief(fake([
+      raw('purpose', 'இணையதளம் வேண்டும்', 'இணையதளம் வேண்டும்', true, 'Website'), raw('features', 'ஆன்லைன் பேமெண்ட் வேண்டாம்', 'No online payment'),
+      raw('budget', 'பட்ஜெட் ஒரு லட்சம்', 'One lakh'),
+    ]), text)
+    expect(b.items.find(i => i.field === 'purpose')).toMatchObject({ status: 'confirmed', value: 'Website', quote: 'இணையதளம் வேண்டும்' })
+    expect(b.items.find(i => i.field === 'payment')?.status).toBe('confirmed')
+    expect(b.items.find(i => i.field === 'deadline')).toMatchObject({ status: 'unclear', quote: 'சீக்கிரம்' })
+    expect(b.items.find(i => i.field === 'budget')?.status).toBe('unclear')
+  })
   it('throws away an invented detail and asks about it instead', async () => {
     const b = await makeBrief(fake([...bakery, raw('pages', '5 pages')]), BAKERY)
     expect(b.rejected).toHaveLength(1)

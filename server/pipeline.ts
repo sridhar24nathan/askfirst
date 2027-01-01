@@ -1,6 +1,7 @@
 import { MAX_QUESTIONS, type Brief, type Field, type Item, type ProjectType, type Question, type Rejected } from '../shared/types.ts'
 import type { AI, ExtractionResult } from './ai.ts'
 import { describe, fieldRank, findGaps, plainQuestion } from './decisions.ts'
+import { LOCAL_SCRIPT } from './languages.ts'
 import { findQuote, findUnused, splitSentences } from './text.ts'
 import { findVague, isConcrete, isDueDate, isOpen, isOrderToAI, withoutVague } from './vague.ts'
 
@@ -13,6 +14,7 @@ const tidy = (s: string, max: number) => s.replace(/\s+/g, ' ').trim().slice(0, 
 const capital = (s: string) => /^\p{Ll}+(?![\p{L}])/u.test(s) ? s[0]!.toUpperCase() + s.slice(1) : s
 
 const PIECES = /\b\d+\s+(?:[a-z]+\s+)?(?:shorts?|videos?|reels?|clips?|posts?|articles?|posters?|logos?|banners?|designs?|cards?|flyers?|words?)\b/i
+const CUSTOMERS_PAY = /\b(?:online payments?|payment gateway|pay (?:online|by|with|through|via)|upi|gpay|razorpay|cash on delivery)\b|ஆன்லைன் பேமெ|ऑनलाइन (?:पेमेंट|भुगतान)/iu
 const PLATFORM = /\b(?:android|iphone|ios|play store|app store)\b/i
 
 /** "4 pages" and "8 pages" disagree. "4 posts" and "800 words", or two page names, do not. */
@@ -32,6 +34,8 @@ function rightField(field: Field, quote: string, type: ProjectType): Field {
   // A logo or an article has no online payment of its own, so money in the message is the budget.
   if (field === 'payment' && ['design', 'video', 'writing'].includes(type)) return 'budget'
   if (loose && ['design', 'video', 'writing'].includes(type) && PIECES.test(quote)) return 'pages'
+  if (loose && ['website', 'app'].includes(type) && CUSTOMERS_PAY.test(quote)) return 'payment'
+  if (loose && ['website', 'app'].includes(type) && /\b(?:domain|hosting)\b|டொமைன்|डोमेन|होस्टिंग/iu.test(quote)) return 'hosting'
   if (loose && type === 'app' && PLATFORM.test(quote)) return 'hosting'
   return field
 }
@@ -45,7 +49,9 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
     const label = tidy(r.label, 60) || 'Detail'
     // "Gym name: Gym name" says nothing, so show the client's words ("Iron Lane") instead.
     const empty = r.value.trim().toLowerCase() === label.toLowerCase() && !r.quote.toLowerCase().includes(label.toLowerCase())
-    const value = (!empty && tidy(r.value, 200)) || tidy(r.quote, 200)
+    let value = (!empty && tidy(r.value, 200)) || tidy(r.quote, 200)
+    // The brief is in English. If the AI only copied Tamil or Hindi words, its English label says it better.
+    if (['purpose', 'features', 'other'].includes(r.field) && LOCAL_SCRIPT.test(value) && !LOCAL_SCRIPT.test(label)) value = label
     const found = findQuote(message, r.quote)
     if (!found) { rejected.push({ label, value, quote: tidy(r.quote, 200) }); continue }
     let { start, end } = found
@@ -85,9 +91,10 @@ function applyCodeChecks(message: string, raw: ExtractionResult['items']) {
 
   // Every vague word in the message gets a line, even if the AI skipped it.
   for (const hit of findVague(message)) {
-    const covered = items.some(i => i.status === 'unclear' && (
+    // Only an unclear line on the same topic covers it: "modern website" under purpose does not ask about style.
+    const covered = items.some(i => i.status === 'unclear' && i.field === hit.field && (
       (i.start! < hit.end && i.end! > hit.start) ||
-      (i.field === hit.field && i.quote.toLowerCase().includes(hit.word.toLowerCase())))) // the same word twice needs one line
+      (i.quote.toLowerCase().includes(hit.word.toLowerCase())))) // the same word twice needs one line
     const answered = (hit.field === 'deadline' || hit.field === 'budget' || hit.field === 'pages') &&
       items.some(i => i.field === hit.field && i.status === 'confirmed')
     if (covered || answered) continue
@@ -173,9 +180,10 @@ async function writeQuestions(ai: AI, items: Item[], type: ProjectType): Promise
 }
 
 export async function makeBrief(ai: AI, message: string): Promise<Brief> {
+  message = message.normalize('NFC') // Hindi letters such as ढ़ can be stored in two ways
   const extracted = await ai.extract(message)
   const type = extracted.projectType
-  const raw = extracted.items.map(i => ({ ...i, field: rightField(i.field, i.quote, type) }))
+  const raw = extracted.items.map(i => ({ ...i, quote: i.quote.normalize('NFC'), field: rightField(i.field, i.quote, type) }))
   const { items, rejected } = applyCodeChecks(message, raw)
   items.forEach((i, n) => { i.id = `i${n + 1}` })
   await applyMeaningCheck(ai, message, items)

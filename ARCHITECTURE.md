@@ -22,6 +22,7 @@ Only for people who choose an account:
 | `server/ai.ts` | The three AI calls, their prompts and strict JSON shapes |
 | `server/text.ts` | Finds quotes, splits sentences, lists unused ones |
 | `server/vague.ts` | Fixed lists: vague words, examples to follow, orders to an AI |
+| `server/languages.ts` | The Tamil and Hindi words used by these checks. The AI gets extra language instructions only for such messages, so English ones are read as before |
 | `server/decisions.ts` | Fixed decision list, question order and plain fallback questions |
 | `server/pipeline.ts` | Runs the steps in order and sets each label |
 | `server/app.ts` | The API, input limits, rate limit and error messages |
@@ -33,7 +34,7 @@ Only for people who choose an account:
 | `web/src/account.ts` | Talks to the account service. Loaded only when someone uses an account |
 | `supabase/` | Database tables and rules, and the `account` function |
 | `eval/accounts.ts` | 27 checks on the real account service |
-| `eval/` | 25 written requests, 12 unseen ones, the scoring script and every saved result |
+| `eval/` | 25 written requests, 12 unseen ones, 24 in Tamil and Hindi, the scoring script and every saved result |
 
 ## Choices and reasons
 

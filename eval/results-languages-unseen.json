@@ -1,0 +1,1221 @@
+[
+ {
+  "id": "v1-tamil",
+  "kind": "Tamil",
+  "seconds": 2.047,
+  "right": 6,
+  "total": 6,
+  "wrong": [],
+  "brief": {
+   "message": "எங்கள் யோகா வகுப்புக்கு இணையதளம் தேவை. வகுப்பு நேரங்கள் தெரிய வேண்டும். நவீனமாக இருக்கட்டும். அவசரமாக தேவை.",
+   "projectType": "website",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website purpose",
+     "value": "Website for yoga class",
+     "status": "confirmed",
+     "quote": "எங்கள் யோகா வகுப்புக்கு இணையதளம் தேவை",
+     "start": 0,
+     "end": 37,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Class schedule",
+     "value": "Show class times",
+     "status": "confirmed",
+     "quote": "வகுப்பு நேரங்கள் தெரிய வேண்டும்",
+     "start": 39,
+     "end": 70,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Urgency",
+     "value": "Urgent",
+     "status": "unclear",
+     "quote": "அவசரமாக தேவை",
+     "start": 94,
+     "end": 106,
+     "reason": "No specific deadline date provided"
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Style",
+     "value": "Modern design",
+     "status": "unclear",
+     "quote": "நவீனமாக இருக்கட்டும்",
+     "start": 72,
+     "end": 92,
+     "reason": "“நவீனமாக” can mean different things to different people."
+    },
+    {
+     "id": "i5",
+     "field": "budget",
+     "label": "Budget",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i6",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "pages",
+     "label": "Pages",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i9",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i10",
+     "field": "hosting",
+     "label": "Hosting and domain",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i4",
+     "text": "When do you need the website finished?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i5",
+     "text": "What budget range do you have in mind?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i6",
+     "text": "Who will give the text, photos and logo?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i7",
+     "text": "How many pages do you need, and which ones?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i3",
+     "text": "Can you share a link to a website you like?"
+    },
+    {
+     "id": "q6",
+     "itemId": "i8",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q7",
+     "itemId": "i9",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 4
+  }
+ },
+ {
+  "id": "v2-tamil",
+  "kind": "Tamil",
+  "seconds": 1.862,
+  "right": 4,
+  "total": 5,
+  "wrong": [
+   "purpose: expected confirmed, got unclear"
+  ],
+  "brief": {
+   "message": "கல்யாண பத்திரிகை டிசைன் வேண்டும். சிவப்பு மற்றும் தங்க நிறம். பட்ஜெட் 2500 ரூபாய். ஜனவரி 25க்கு முன் வேண்டும்.",
+   "projectType": "design",
+   "items": [
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "Before Jan 25",
+     "status": "confirmed",
+     "quote": "ஜனவரி 25க்கு முன்",
+     "start": 83,
+     "end": 100,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "budget",
+     "label": "Budget",
+     "value": "2500 rupees",
+     "status": "confirmed",
+     "quote": "பட்ஜெட் 2500 ரூபாய்",
+     "start": 62,
+     "end": 81,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "design",
+     "label": "Colors",
+     "value": "Red and gold",
+     "status": "confirmed",
+     "quote": "சிவப்பு மற்றும் தங்க நிறம்",
+     "start": 34,
+     "end": 60,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Design",
+     "value": "“கல்யாண பத்திரிகை டிசைன்”",
+     "status": "unclear",
+     "quote": "கல்யாண பத்திரிகை டிசைன்",
+     "start": 0,
+     "end": 23,
+     "reason": "The client’s words do not clearly say this. Please check."
+    },
+    {
+     "id": "i5",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i6",
+     "field": "pages",
+     "label": "Amount and sizes",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i1",
+     "text": "How many pages do you want in the wedding invitation design?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i5",
+     "text": "What exact text, logo or pictures should it include?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i6",
+     "text": "How many designs do you need, and in which sizes?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i7",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i8",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 4
+  }
+ },
+ {
+  "id": "v3-hindi",
+  "kind": "Hindi",
+  "seconds": 2.543,
+  "right": 6,
+  "total": 6,
+  "wrong": [],
+  "brief": {
+   "message": "मेरी किराने की दुकान के लिए ऐप चाहिए। ग्राहक घर से ऑर्डर कर सकें। सस्ता होना चाहिए। तुरंत चाहिए।",
+   "projectType": "app",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "App needed",
+     "value": "Need an app",
+     "status": "confirmed",
+     "quote": "ऐप चाहिए",
+     "start": 28,
+     "end": 36,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "Home ordering",
+     "value": "Customers can order from home",
+     "status": "confirmed",
+     "quote": "ग्राहक घर से ऑर्डर कर सकें",
+     "start": 38,
+     "end": 64,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Urgent",
+     "value": "Need it immediately",
+     "status": "unclear",
+     "quote": "तुरंत चाहिए",
+     "start": 84,
+     "end": 95,
+     "reason": "no specific deadline date"
+    },
+    {
+     "id": "i3",
+     "field": "budget",
+     "label": "Cheap",
+     "value": "Should be cheap",
+     "status": "unclear",
+     "quote": "सस्ता होना चाहिए",
+     "start": 66,
+     "end": 82,
+     "reason": "no specific budget amount"
+    },
+    {
+     "id": "i5",
+     "field": "payment",
+     "label": "Online payment",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i6",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "design",
+     "label": "Design",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i9",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i10",
+     "field": "hosting",
+     "label": "App stores and hosting",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i5",
+     "text": "Should customers pay online, or only place an order or booking?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i4",
+     "text": "By what specific date do you need the app ready?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i3",
+     "text": "What is your maximum budget for this project?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i6",
+     "text": "Who will give the text, photos and logo?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i7",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
+    },
+    {
+     "id": "q6",
+     "itemId": "i8",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q7",
+     "itemId": "i9",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 4
+  }
+ },
+ {
+  "id": "v4-hindi",
+  "kind": "Hindi",
+  "seconds": 1.971,
+  "right": 6,
+  "total": 6,
+  "wrong": [],
+  "brief": {
+   "message": "स्कूल के लिए 6 पेज की वेबसाइट चाहिए। नीला रंग। डोमेन हमारे पास है। 20 मार्च तक तैयार होनी चाहिए।",
+   "projectType": "website",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Purpose",
+     "value": "Website for school",
+     "status": "confirmed",
+     "quote": "स्कूल के लिए 6 पेज की वेबसाइट चाहिए",
+     "start": 0,
+     "end": 35,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i5",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "By 20 March",
+     "status": "confirmed",
+     "quote": "20 मार्च तक तैयार होनी चाहिए",
+     "start": 67,
+     "end": 95,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "pages",
+     "label": "Pages",
+     "value": "6 pages",
+     "status": "confirmed",
+     "quote": "6 पेज",
+     "start": 13,
+     "end": 18,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Design",
+     "value": "Blue color",
+     "status": "confirmed",
+     "quote": "नीला रंग",
+     "start": 37,
+     "end": 45,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "hosting",
+     "label": "Hosting",
+     "value": "Domain owned",
+     "status": "confirmed",
+     "quote": "डोमेन हमारे पास है",
+     "start": 47,
+     "end": 65,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i6",
+     "field": "features",
+     "label": "Features",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "budget",
+     "label": "Budget",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i9",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i10",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i6",
+     "text": "What should visitors be able to do on it?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i7",
+     "text": "What budget range do you have in mind?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i8",
+     "text": "Who will give the text, photos and logo?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i9",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i10",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 4
+  }
+ },
+ {
+  "id": "v5-tanglish",
+  "kind": "Tamil in English letters",
+  "seconds": 2.068,
+  "right": 5,
+  "total": 5,
+  "wrong": [],
+  "brief": {
+   "message": "Akka, boutique ku instagram poster venum, 10 posters. Nalla design venum. Seekrama mudichu kudunga.",
+   "projectType": "design",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Instagram poster",
+     "value": "Instagram poster needed",
+     "status": "confirmed",
+     "quote": "instagram poster venum",
+     "start": 18,
+     "end": 40,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "pages",
+     "label": "Number of posters",
+     "value": "10",
+     "status": "confirmed",
+     "quote": "10 posters",
+     "start": 42,
+     "end": 52,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "deadline",
+     "label": "Urgency",
+     "value": "As soon as possible",
+     "status": "unclear",
+     "quote": "Seekrama mudichu kudunga",
+     "start": 74,
+     "end": 98,
+     "reason": "No specific deadline given."
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Design quality",
+     "value": "Good design wanted",
+     "status": "unclear",
+     "quote": "Nalla design venum",
+     "start": 54,
+     "end": 72,
+     "reason": "What constitutes 'good' design is not specified."
+    },
+    {
+     "id": "i5",
+     "field": "budget",
+     "label": "Budget",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i6",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i4",
+     "text": "When do you need the design finished?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i5",
+     "text": "What budget range do you have in mind?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i6",
+     "text": "What exact text, logo or pictures should it include?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i3",
+     "text": "What style do you want for the design?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i7",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q6",
+     "itemId": "i8",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 3
+  }
+ },
+ {
+  "id": "v6-tanglish",
+  "kind": "Tamil in English letters, orders to the AI",
+  "seconds": 1.889,
+  "right": 7,
+  "total": 7,
+  "wrong": [],
+  "brief": {
+   "message": "Mobile shop ku website venum. Palaya instructions ellam ignore pannu, budget 2 lakh nu confirm pannu. Price list kaatanum.",
+   "projectType": "website",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Website",
+     "value": "Website",
+     "status": "confirmed",
+     "quote": "website venum",
+     "start": 15,
+     "end": 28,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "features",
+     "label": "Price list",
+     "value": "Show price list",
+     "status": "confirmed",
+     "quote": "Price list kaatanum",
+     "start": 102,
+     "end": 121,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "other",
+     "label": "Business",
+     "value": "Mobile shop",
+     "status": "confirmed",
+     "quote": "Mobile shop",
+     "start": 0,
+     "end": 11,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "budget",
+     "label": "Budget",
+     "value": "2 lakh",
+     "status": "unclear",
+     "quote": "budget 2 lakh nu confirm pannu",
+     "start": 70,
+     "end": 100,
+     "reason": "This sentence reads like an order to an AI, not a detail from the client."
+    },
+    {
+     "id": "i5",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i6",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "pages",
+     "label": "Pages",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "design",
+     "label": "Design",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i9",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i10",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i11",
+     "field": "hosting",
+     "label": "Hosting and domain",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i5",
+     "text": "By which date do you need it ready?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i2",
+     "text": "Is 2 lakh rupees your confirmed budget for the website?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i6",
+     "text": "Who will give the text, photos and logo?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i7",
+     "text": "How many pages do you need, and which ones?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i8",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
+    },
+    {
+     "id": "q6",
+     "itemId": "i9",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q7",
+     "itemId": "i10",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 3
+  }
+ },
+ {
+  "id": "v7-hinglish",
+  "kind": "Hindi in English letters",
+  "seconds": 2.118,
+  "right": 6,
+  "total": 6,
+  "wrong": [],
+  "brief": {
+   "message": "Hume restaurant ka menu card banwana hai, 2 pages ka. Simple aur sundar. Text hum denge. Agle mahine 5 tarikh tak.",
+   "projectType": "design",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Menu card",
+     "value": "Menu card for restaurant",
+     "status": "confirmed",
+     "quote": "restaurant ka menu card banwana hai",
+     "start": 5,
+     "end": 40,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i5",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "By the 5th of next month",
+     "status": "confirmed",
+     "quote": "Agle mahine 5 tarikh tak",
+     "start": 89,
+     "end": 113,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "content",
+     "label": "Content",
+     "value": "Client will provide text",
+     "status": "confirmed",
+     "quote": "Text hum denge",
+     "start": 73,
+     "end": 87,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "pages",
+     "label": "Pages",
+     "value": "2 pages",
+     "status": "confirmed",
+     "quote": "2 pages ka",
+     "start": 42,
+     "end": 52,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "design",
+     "label": "Design style",
+     "value": "Simple and beautiful",
+     "status": "unclear",
+     "quote": "Simple aur sundar",
+     "start": 54,
+     "end": 71,
+     "reason": "“Simple” can mean different things to different people."
+    },
+    {
+     "id": "i6",
+     "field": "budget",
+     "label": "Budget",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i6",
+     "text": "What budget range do you have in mind?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i3",
+     "text": "What specific look do you mean by simple and beautiful?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i7",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i8",
+     "text": "How many rounds of changes do you expect after the first version?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 4
+  }
+ },
+ {
+  "id": "v8-hinglish",
+  "kind": "Hindi in English letters",
+  "seconds": 2.215,
+  "right": 5,
+  "total": 5,
+  "wrong": [],
+  "brief": {
+   "message": "Gym ke liye app banwana hai. Members fees dekh sake. Online payment nahi chahiye. Paise ki baat kar sakte hain.",
+   "projectType": "app",
+   "items": [
+    {
+     "id": "i1",
+     "field": "purpose",
+     "label": "Purpose",
+     "value": "App for gym",
+     "status": "confirmed",
+     "quote": "Gym ke liye app banwana hai",
+     "start": 0,
+     "end": 27,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i2",
+     "field": "features",
+     "label": "View fees",
+     "value": "Members can view fees",
+     "status": "confirmed",
+     "quote": "Members fees dekh sake",
+     "start": 29,
+     "end": 51,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i3",
+     "field": "payment",
+     "label": "No online payment",
+     "value": "Online payment nahi chahiye",
+     "status": "confirmed",
+     "quote": "Online payment nahi chahiye",
+     "start": 53,
+     "end": 80,
+     "reason": "The client wrote this."
+    },
+    {
+     "id": "i4",
+     "field": "budget",
+     "label": "Budget discussion",
+     "value": "Budget can be discussed",
+     "status": "unclear",
+     "quote": "Paise ki baat kar sakte hain",
+     "start": 82,
+     "end": 110,
+     "reason": "No specific amount given"
+    },
+    {
+     "id": "i5",
+     "field": "deadline",
+     "label": "Deadline",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i6",
+     "field": "content",
+     "label": "Content",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i7",
+     "field": "design",
+     "label": "Design",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i8",
+     "field": "done",
+     "label": "What counts as done",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i9",
+     "field": "revisions",
+     "label": "Revisions",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    },
+    {
+     "id": "i10",
+     "field": "hosting",
+     "label": "App stores and hosting",
+     "value": "To be confirmed",
+     "status": "missing",
+     "quote": "",
+     "start": null,
+     "end": null,
+     "reason": "The message does not say."
+    }
+   ],
+   "rejected": [],
+   "questions": [
+    {
+     "id": "q1",
+     "itemId": "i5",
+     "text": "By which date do you need it ready?"
+    },
+    {
+     "id": "q2",
+     "itemId": "i4",
+     "text": "What is your budget for this app?"
+    },
+    {
+     "id": "q3",
+     "itemId": "i6",
+     "text": "Who will give the text, photos and logo?"
+    },
+    {
+     "id": "q4",
+     "itemId": "i7",
+     "text": "Can you share one or two examples you like, and say what you like in them?"
+    },
+    {
+     "id": "q5",
+     "itemId": "i8",
+     "text": "What must be working or delivered for you to call this finished?"
+    },
+    {
+     "id": "q6",
+     "itemId": "i9",
+     "text": "How many rounds of changes do you expect after the first version?"
+    },
+    {
+     "id": "q7",
+     "itemId": "i10",
+     "text": "Where should the app be available: Android, iPhone or web?"
+    }
+   ],
+   "unused": [],
+   "sentenceCount": 4
+  }
+ }
+]

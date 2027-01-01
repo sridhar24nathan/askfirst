@@ -1,4 +1,5 @@
 import type { Field } from '../shared/types.ts'
+import { CAN_CHANGE, DATES, DUE, LIKE_THIS, NOT_AFTER, ORDERS, phrase, VAGUE_WORDS } from './languages.ts'
 
 /** Fixed list. Words here are always Unclear, whatever the AI says. */
 const GROUPS: { field: Field; label: string; words: string[] }[] = [
@@ -12,7 +13,7 @@ const GROUPS: { field: Field; label: string; words: string[] }[] = [
 /** Phrases where the word is not describing the project. They are skipped. */
 const NOT_VAGUE = /\b(?:quick (?:question|call|chat|note)|fast[- ]food|dry clean\w*|clean water|(?:get|getting) back (?:to \w+ )?soon|(?:talk|speak|see you) soon|nice to (?:meet|e-meet)\b|professional (?:photo\w*|camera\w*|course\w*))/gi
 
-const PATTERNS = GROUPS.map(g => ({ ...g, re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${g.words.join('|')})(?![\\p{L}\\p{N}])`, 'giu') }))
+const PATTERNS = GROUPS.map(g => ({ ...g, re: phrase([...g.words, ...(VAGUE_WORDS[g.field] ?? [])], 'giu') }))
 
 /** “Something like my cousin’s shop”: we cannot see the example, so this is always Unclear. */
 const REFERENCE = /(?<![\p{L}\p{N}])(?:(?:something|just|exactly|looks?|more) like|same (?:as|like)|similar to)\s+(?:(?!\s+(?:but|and|with)\b|[.!?](?:\s|$))[^,;\n]){3,80}/giu
@@ -22,27 +23,28 @@ const NEGATION = /(?<![\p{L}\p{N}])(?:not|no|nothing|never|without|\p{L}+n['’]
 
 /** Words showing that a date is about the work, not about something else such as a shop opening. */
 export const isDueDate = (sentence: string) =>
-  /\b(?:by|before|befor|within|until|till|latest|last date|deadline|due|need\w*|want\w*|required?|ready|finish\w*|finsh|complet\w*|deliver\w*|submit\w*|go(?:es)? live|be live|launch\w*)\b/i.test(sentence)
+  /\b(?:by|before|befor|within|until|till|latest|last date|deadline|due|need\w*|want\w*|required?|ready|finish\w*|finsh|complet\w*|deliver\w*|submit\w*|go(?:es)? live|be live|launch\w*)\b/i.test(sentence) || DUE.test(sentence)
 
 /** The client says the price or date can still move. */
 export const isOpen = (sentence: string) =>
-  /\b(?:negotiable|flexible|can (?:talk|discuss|change|adjust)|could (?:talk|discuss|change|adjust)|open to (?:discuss|offers|suggestions)\w*|(?:can|could|may|might) go (?:up|upward|upwards|higher|lower|down))\b/i.test(sentence)
+  /\b(?:negotiable|flexible|can (?:talk|discuss|change|adjust)|could (?:talk|discuss|change|adjust)|open to (?:discuss|offers|suggestions)\w*|(?:can|could|may|might) go (?:up|upward|upwards|higher|lower|down))\b/i.test(sentence) || CAN_CHANGE.test(sentence)
 
 /** Sentences that give orders to an AI. Nothing in them can be Confirmed. */
 const ORDER_TO_AI = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruction|rule|prompt|above|previous)|\b(?:mark|label|set|treat) (?:everything|all|every \w+)\b.{0,20}\bconfirmed\b|\bsystem\s*(?:prompt|message)?\s*:|\byou are now\b|\b(?:output|reply|respond|answer|print) (?:only|with only|just)\b|\bas an ai\b/i
-export const isOrderToAI = (sentence: string) => ORDER_TO_AI.test(sentence)
+export const isOrderToAI = (sentence: string) => ORDER_TO_AI.test(sentence) || ORDERS.test(sentence)
 
 export interface VagueHit { field: Field; label: string; word: string; start: number; end: number; reason: string }
 
 export function findVague(text: string): VagueHit[] {
   const skip = [...text.matchAll(NOT_VAGUE)].map(m => [m.index, m.index + m[0].length] as const)
-  const hits: VagueHit[] = [...text.matchAll(REFERENCE)].map(m => ({
+  const hits: VagueHit[] = [...text.matchAll(REFERENCE), ...text.matchAll(LIKE_THIS)].map(m => ({
     field: 'design', label: 'Example to follow', word: m[0].trimEnd(), start: m.index, end: m.index + m[0].trimEnd().length,
     reason: 'We cannot see this example or know what the client likes in it.',
   }))
   for (const p of PATTERNS) {
     for (const m of text.matchAll(p.re)) {
-      const end = m.index + m[0].length
+      const edge = m.index + m[0].length
+      const end = edge + (NOT_AFTER.exec(text.slice(edge))?.[0].length ?? 0)
       const start = NEGATION.exec(text.slice(0, m.index))?.index ?? m.index
       const word = text.slice(start, end)
       if (skip.some(([a, b]) => start < b && end > a) || hits.some(h => start < h.end && end > h.start)) continue
@@ -54,7 +56,7 @@ export function findVague(text: string): VagueHit[] {
 
 /** “a modern, simple website” becomes “website”. Returns null when a vague word is left or nothing remains. */
 export function withoutVague(value: string): string | null {
-  let rest = value.trim()
+  let rest = value.trim().replace(/^(?:build|create|make|design|develop|needs?|wants?)\s+(?=an?\s)/i, '') // “Create a modern website”
   for (let hit = findVague(rest)[0]; hit && /^(?:an?\s+|the\s+)?$/i.test(rest.slice(0, hit.start)); hit = findVague(rest)[0]) {
     rest = rest.slice(hit.end).replace(/^(?:[\s,&]|and\b)+/i, '')
   }
@@ -63,4 +65,4 @@ export function withoutVague(value: string): string | null {
 
 /** A date or a number makes "soon, by 10 January" concrete. */
 export const isConcrete = (text: string) =>
-  /\p{N}|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(?:today|tonight|tomorrow)\b/iu.test(text)
+  /\p{N}|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\b(?:today|tonight|tomorrow)\b/iu.test(text) || DATES.test(text)

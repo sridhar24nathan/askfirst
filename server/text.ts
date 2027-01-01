@@ -1,4 +1,5 @@
 /** Plain text checks. No AI is used in this file. */
+import { GREETINGS } from './languages.ts'
 
 const SAME: Record<string, string> = { '\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"', '\u2013': '-', '\u2014': '-' }
 
@@ -36,7 +37,7 @@ export function findQuote(message: string, quote: string): { start: number; end:
 
 export interface Span { text: string; start: number; end: number }
 
-const ABBREVIATION = /(?:^|[\s(])(?:rs|e\.g|i\.e|mr|mrs|ms|dr|approx|vs|no|st|etc)$/i
+const ABBREVIATION = /(?:^|[\s(])(?:rs|ரூ|रु|रू|e\.g|i\.e|mr|mrs|ms|dr|approx|vs|no|st|etc)$/i
 
 export function splitSentences(message: string): Span[] {
   const spans: Span[] = []
@@ -65,7 +66,7 @@ export function splitSentences(message: string): Span[] {
   return spans
 }
 
-const SMALL_TALK = /^(?:(?:hi|hii+|hello|hey|dear|thanks|thank you|thank u|thx|regards|best regards|good (?:morning|afternoon|evening)|hope you are (?:well|doing well|fine)|how are you|namaste|vanakkam|please|pls|sir|madam|ma'am|bro|there|team|all|so much|a lot|very much|in advance)[\s,!.?]*)+$/i
+const SMALL_TALK = new RegExp(`^(?:(?:${GREETINGS.join('|')}|${/hi|hii+|hello|hey|dear|thanks|thank you|thank u|thx|regards|best regards|good (?:morning|afternoon|evening)|hope you are (?:well|doing well|fine)|how are you|namaste|vanakkam|please|pls|sir|madam|ma'am|bro|there|team|all|so much|a lot|very much|in advance/.source})(?:[\\s,!.?\u0964]+|$))+$`, 'i')
 
 /** Sentences that no item quoted, leaving out greetings and thanks. */
 export function findUnused(message: string, used: { start: number | null; end: number | null }[]): Span[] {
