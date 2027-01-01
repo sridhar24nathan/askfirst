@@ -11,5 +11,3 @@ services:
         value: 24.21.0
       - key: GROQ_API_KEY
         sync: false
-      - key: ALLOWED_ORIGIN
-        sync: false
