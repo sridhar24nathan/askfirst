@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { briefText, deliverables } from '../shared/brief.ts'
+import { briefText, deliverables, questionsText } from '../shared/brief.ts'
 import type { AI, ExtractionResult } from '../server/ai.ts'
 import { makeBrief } from '../server/pipeline.ts'
 
@@ -143,5 +143,27 @@ describe('copying', () => {
     const t = briefText(b, 'Bakery')
     expect(t).toContain('Bakery site with blog (edited by us)')
     expect(t).toContain('not an agreement')
+  })
+})
+
+describe('copied text after a person empties things', () => {
+  it('leaves no empty lines, boxes or numbers', async () => {
+    const b = await makeBrief(fake(bakery), BAKERY)
+    const [first, second] = b.items.filter(i => i.status === 'confirmed')
+    Object.assign(first!, { label: 'Purpose', value: '  ', edited: true })
+    Object.assign(second!, { label: ' ', value: '', edited: true })
+    b.questions[0]!.text = ' '
+    const text = briefText(b, 'Test')
+    expect(text).toContain('- Purpose: to be confirmed')
+    expect(text).not.toContain('CHECKLIST')
+    for (const t of [text, questionsText(b)]) {
+      expect(t).not.toMatch(/^- *:|^- *$|^\[ \] *$|^\d+\. *$/m)
+      expect(t).toMatch(/^1\. \S/m)
+    }
+  })
+  it('keeps a detail that has no name', async () => {
+    const b = await makeBrief(fake(bakery), BAKERY)
+    Object.assign(b.items[0]!, { label: '', value: 'Two photos', status: 'confirmed', edited: true })
+    expect(briefText(b, 'Test')).toContain('- Two photos (edited by us)')
   })
 })

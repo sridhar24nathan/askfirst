@@ -101,9 +101,9 @@ export function App() {
         {draft
           ? <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0"><h1 className="display text-4xl leading-none font-bold break-words sm:text-5xl">{draft.title}</h1><p className="mt-2 text-white/85">Draft for your review. Nothing is sent to the client.</p>
-                {draft.brief.items.every(i => i.status === 'missing') && <p role="status" className="mt-3 rounded-lg bg-orange p-3 font-semibold text-ink">We found no project details in this message. Check that you pasted the right text.</p>}</div>
+                {draft.brief.items.length > 0 && draft.brief.items.every(i => i.status === 'missing') && <p role="status" className="mt-3 rounded-lg bg-orange p-3 font-semibold text-ink">We found no project details in this message. Check that you pasted the right text.</p>}</div>
               <div className="flex flex-wrap gap-2">
-                {draft.brief.questions.length > 0 && <CopyButton label="Copy questions" text={questionsText(draft.brief)} />}
+                {draft.brief.questions.some(q => q.text.trim()) && <CopyButton label="Copy questions" text={questionsText(draft.brief)} />}
                 <CopyButton main label="Copy brief" text={briefText(draft.brief, draft.title)} />
               </div>
             </div>

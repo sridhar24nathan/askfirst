@@ -75,7 +75,7 @@ npm run typecheck
 npm run eval
 ```
 
-- `npm test` runs 52 automatic tests with a stand-in AI. They need no key.
+- `npm test` runs 54 automatic tests with a stand-in AI. They need no key.
 - `npm run test:accounts` makes two throwaway accounts on the real account service and runs 27 checks. For example, one person cannot read, change or delete the other's briefs, and an old password stops working after a reset. It then deletes both accounts.
 - `npm run eval` sends 25 written requests to the real AI and saves every result in `eval/results.json`. It takes about 6 minutes, because it waits between requests to stay inside the free limits. With a paid key, `npm run eval -- --fast` takes under a minute.
 
@@ -116,7 +116,7 @@ Three people, freelancers or classmates, tried the live site. They told me it is
 
 ### Opened cold, like a judge
 
-On 1 January 2027 the live site was opened as a new visitor with no saved data, at phone size, by a script. It tried an empty message, a message over the limit, random letters, a double click, an unknown page address and an empty login form. Broken data and the same message twice were sent straight to the server. Nothing crashed and no screen was blank. It also showed two weak messages, which were fixed: text over the limit now says how many characters to remove, and a message with no project details now says so.
+On 1 January 2027 the live site was opened as a new visitor with no saved data, at phone size, by a script. It tried an empty message, a message over the limit, random letters, a double click, an unknown page address and an empty login form. Broken data and the same message twice were sent straight to the server. Nothing crashed and no screen was blank. Every field in the brief, the history search and the sign-up form was also given empty or wrong values on a local copy. That showed one fault: an emptied line left a blank point in the copied text. It is fixed and has a test. The live check also showed two weak messages, which were fixed: text over the limit now says how many characters to remove, and a message with no project details now says so.
 
 Every brief from the invented requests is saved in `eval/`, in `results-first-run.json`, `results.json` and `results-unseen.json`.
 
@@ -143,6 +143,7 @@ All 37 requests are invented. Their expected labels were drafted with AI help an
 - The page and the API run together on Render, instead of the page on Vercel. One address means one thing to check and nothing to connect.
 - The proposal said drafts stay only on the device, with no login. That is still how it works unless you choose to create an account. We added accounts because freelancers use both a phone and a computer.
 - Missing topics get fixed questions. The AI writes only the questions about unclear words.
+- The proposal said we would measure how many Confirmed items a person agrees with, which gaps they had missed, and their time from paste to questions. We did not do this. We only have label tests, the time the AI takes, and the opinion of three people who tried it.
 - The "Checks by code" box shows what was checked and removed in words, instead of a "4 of 4" count.
 
 ## Roadmap
